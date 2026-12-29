@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-activation-transaction-v0.1.schema.json",
+  "title": "Neural Observatory B0.21 invented activation transaction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_uri", "schema_version", "transaction_id", "transaction_class", "fixture_id", "run_id", "receipt_binding", "authenticated_decision_binding", "transaction_policy", "authority", "claim_ceiling", "content_sha256"],
+  "properties": {
+    "schema_uri": {"const": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-activation-transaction-v0.1.schema.json"},
+    "schema_version": {"const": "0.1"},
+    "transaction_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"},
+    "transaction_class": {"const": "INVENTED_ACTIVATION_TRANSACTION_CONFORMANCE_FIXTURE"},
+    "fixture_id": {"type": "string", "minLength": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "receipt_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["receipt_id", "receipt_sha256", "receipt_class", "actual_receipt_issued"],
+      "properties": {
+        "receipt_id": {"type": "string", "minLength": 1},
+        "receipt_sha256": {"$ref": "#/$defs/sha256"},
+        "receipt_class": {"const": "INVENTED_CONFORMANCE_FIXTURE"},
+        "actual_receipt_issued": {"const": false}
+      }
+    },
+    "authenticated_decision_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["envelope_id", "envelope_sha256", "token_id", "envelope_class", "actual_identity_verified", "actual_decision_effective"],
+      "properties": {
+        "envelope_id": {"type": "string", "minLength": 1},
+        "envelope_sha256": {"$ref": "#/$defs/sha256"},
+        "token_id": {"type": "string", "minLength": 1},
+        "envelope_class": {"const": "INVENTED_AUTHENTICATED_DECISION_CONFORMANCE_FIXTURE"},
+        "actual_identity_verified": {"const": false},
+        "actual_decision_effective": {"const": false}
+      }
+    },
+    "transaction_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["initial_state", "allowed_path", "single_start_claim", "automatic_retry", "failure_path_only"],
+      "properties": {
+        "initial_state": {"const": "PREPARED"},
+        "allowed_path": {"const": ["PREPARED", "START_RECORDED", "FAILURE_RECORDED", "RETENTION_DISPOSITION_RECORDED"]},
+        "single_start_claim": {"const": true},
+        "automatic_retry": {"const": false},
+        "failure_path_only": {"const": true}
+      }
+    },
+    "authority": {"$ref": "#/$defs/authority"},
+    "claim_ceiling": {"$ref": "#/$defs/claimCeiling"},
+    "content_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["actual_receipt_issued", "actual_identity_verified", "actual_decision_effective", "execution_authorized", "retention_authorized", "development_split_consumed", "reserved_splits_consumed"],
+      "properties": {
+        "actual_receipt_issued": {"const": false},
+        "actual_identity_verified": {"const": false},
+        "actual_decision_effective": {"const": false},
+        "execution_authorized": {"const": false},
+        "retention_authorized": {"const": false},
+        "development_split_consumed": {"const": false},
+        "reserved_splits_consumed": {"const": false}
+      }
+    },
+    "claimCeiling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scientific_claim_ready", "scientific_claim_authority", "authorization_is_scientific_evidence", "B1_support", "neuroscience_support", "BCI_support", "clinical_support", "OFS_general_support", "cross_domain_support"],
+      "properties": {
+        "scientific_claim_ready": {"const": false},
+        "scientific_claim_authority": {"const": "NONE"},
+        "authorization_is_scientific_evidence": {"const": false},
+        "B1_support": {"const": "NOT_AUTHORIZED"},
+        "neuroscience_support": {"const": "NOT_AUTHORIZED"},
+        "BCI_support": {"const": "NOT_AUTHORIZED"},
+        "clinical_support": {"const": "NOT_AUTHORIZED"},
+        "OFS_general_support": {"const": "NOT_AUTHORIZED"},
+        "cross_domain_support": {"const": "NOT_AUTHORIZED"}
+      }
+    }
+  }
+}

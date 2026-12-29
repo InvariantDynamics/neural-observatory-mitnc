@@ -1,0 +1,325 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/bci-dataset-manifest-v0.1.schema.json",
+  "title": "Neural Observatory BCI Dataset Manifest v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_uri",
+    "schema_version",
+    "manifest_id",
+    "status",
+    "phase",
+    "acquired_at",
+    "storage_binding",
+    "datasets",
+    "assets",
+    "deferred_datasets",
+    "split_policy",
+    "authority",
+    "evidence_policy"
+  ],
+  "properties": {
+    "schema_uri": {
+      "const": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/bci-dataset-manifest-v0.1.schema.json"
+    },
+    "schema_version": {"const": "0.1"},
+    "manifest_id": {"const": "bci-public-candidate-manifest-v0.1"},
+    "status": {"const": "FROZEN_SOURCE_INTAKE_CONTRACT"},
+    "phase": {"const": "B0_DATASET_INTAKE_METADATA_ONLY"},
+    "acquired_at": {"type": "string", "format": "date-time"},
+    "storage_binding": {"$ref": "#/$defs/storageBinding"},
+    "datasets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/dataset"}
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/asset"}
+    },
+    "deferred_datasets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/deferredDataset"}
+    },
+    "split_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "roles",
+        "all_roles_unconsumed",
+        "all_analysis_requires_separate_authorization",
+        "subject_session_separation_required",
+        "reserved_role_access"
+      ],
+      "properties": {
+        "roles": {
+          "const": [
+            "development_calibration",
+            "non_primary_minival",
+            "reserved_held_out_calibration_no_analysis",
+            "reserved_test_no_analysis",
+            "unopened_transfer_candidate"
+          ]
+        },
+        "all_roles_unconsumed": {"const": true},
+        "all_analysis_requires_separate_authorization": {"const": true},
+        "subject_session_separation_required": {"const": true},
+        "reserved_role_access": {"const": "DENIED"}
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "allowed_operations",
+        "denied_operations",
+        "payload_access_authority",
+        "analysis_authority"
+      ],
+      "properties": {
+        "allowed_operations": {
+          "const": [
+            "validate_committed_metadata",
+            "verify_external_acquisition_manifest_digest",
+            "compare_declared_asset_metadata_without_opening_payloads"
+          ]
+        },
+        "denied_operations": {
+          "const": [
+            "open_or_parse_neural_payload",
+            "derive_channel_roster_from_payload",
+            "preprocess",
+            "fit_metric",
+            "fit_decoder",
+            "select_threshold",
+            "score_any_split",
+            "submit_held_out_evaluation",
+            "persist_result"
+          ]
+        },
+        "payload_access_authority": {"const": "NONE"},
+        "analysis_authority": {"const": "NONE"}
+      }
+    },
+    "evidence_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_class",
+        "scientific_claim_authority",
+        "claim_ceiling",
+        "payload_embedded",
+        "clinical_closed_loop_or_safety_claims"
+      ],
+      "properties": {
+        "evidence_class": {"const": "SOURCE_SNAPSHOT_METADATA_ONLY"},
+        "scientific_claim_authority": {"const": "NONE"},
+        "claim_ceiling": {"const": "NO_EMPIRICAL_BCI_CLAIM"},
+        "payload_embedded": {"const": false},
+        "clinical_closed_loop_or_safety_claims": {"const": "PROHIBITED"}
+      }
+    }
+  },
+  "$defs": {
+    "storageBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "root_environment_variable",
+        "required_root_basename",
+        "payload_relative_root",
+        "outside_git_required",
+        "acquisition_manifest_relative_path",
+        "acquisition_manifest_sha256",
+        "expected_dataset_count",
+        "expected_asset_count",
+        "expected_total_bytes"
+      ],
+      "properties": {
+        "root_environment_variable": {"const": "NEURAL_OBSERVATORY_DATA_ROOT"},
+        "required_root_basename": {"const": "public-candidates"},
+        "payload_relative_root": {"const": "payloads"},
+        "outside_git_required": {"const": true},
+        "acquisition_manifest_relative_path": {"const": "acquisition-manifest-v0.1.json"},
+        "acquisition_manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "expected_dataset_count": {"type": "integer", "minimum": 1},
+        "expected_asset_count": {"type": "integer", "minimum": 1},
+        "expected_total_bytes": {"type": "integer", "minimum": 1}
+      }
+    },
+    "dataset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataset_id",
+        "source_platform",
+        "source_identifier",
+        "version",
+        "doi",
+        "title",
+        "source_url",
+        "license",
+        "access",
+        "species",
+        "human_subject_data",
+        "subject_structure",
+        "session_structure",
+        "modality",
+        "task",
+        "preprocessing",
+        "channel_roster",
+        "intended_stage",
+        "intended_use",
+        "consent_and_use",
+        "leakage_risks",
+        "analysis_state"
+      ],
+      "properties": {
+        "dataset_id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+        "source_platform": {"enum": ["DANDI", "Zenodo"]},
+        "source_identifier": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1},
+        "doi": {"type": "string", "minLength": 1},
+        "title": {"type": "string", "minLength": 1},
+        "source_url": {"type": "string", "pattern": "^https://"},
+        "license": {"const": "CC-BY-4.0"},
+        "access": {"const": "OPEN"},
+        "species": {"type": "string", "minLength": 1},
+        "human_subject_data": {"type": "boolean"},
+        "subject_structure": {"$ref": "#/$defs/subjectStructure"},
+        "session_structure": {"$ref": "#/$defs/sessionStructure"},
+        "modality": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "task": {"type": "string", "minLength": 1},
+        "preprocessing": {"$ref": "#/$defs/preprocessing"},
+        "channel_roster": {"$ref": "#/$defs/channelRoster"},
+        "intended_stage": {"type": "string", "minLength": 1},
+        "intended_use": {"type": "string", "minLength": 1},
+        "consent_and_use": {"type": "string", "minLength": 1},
+        "leakage_risks": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "analysis_state": {
+          "const": "BLOCKED_PENDING_SEPARATE_PREREGISTRATION_AND_AUTHORIZATION"
+        }
+      }
+    },
+    "subjectStructure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["count", "identifier_policy", "identifiers"],
+      "properties": {
+        "count": {"type": "integer", "minimum": 1},
+        "identifier_policy": {"type": "string", "minLength": 1},
+        "identifiers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "sessionStructure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["declared_count", "identifiers", "cross_session_role"],
+      "properties": {
+        "declared_count": {"type": "integer", "minimum": 1},
+        "identifiers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "cross_session_role": {"type": "string", "minLength": 1}
+      }
+    },
+    "preprocessing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "description", "payload_parsed"],
+      "properties": {
+        "status": {"const": "SOURCE_PROVIDED_UNINSPECTED"},
+        "description": {"type": "string", "minLength": 1},
+        "payload_parsed": {"const": false}
+      }
+    },
+    "channelRoster": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "channel_ids", "unit"],
+      "properties": {
+        "status": {"const": "UNINSPECTED_REQUIRED_BEFORE_ANALYSIS"},
+        "channel_ids": {"const": []},
+        "unit": {"const": "neural_units_or_electrodes_as_source_declares"}
+      }
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataset_id",
+        "source_path",
+        "source_url",
+        "size_bytes",
+        "digest_algorithm",
+        "digest",
+        "acquisition_path",
+        "split_role",
+        "analysis_authorized",
+        "payload_opened"
+      ],
+      "properties": {
+        "dataset_id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+        "source_path": {"type": "string", "minLength": 1},
+        "source_url": {"type": "string", "pattern": "^https://"},
+        "size_bytes": {"type": "integer", "minimum": 1},
+        "digest_algorithm": {"enum": ["sha256", "md5"]},
+        "digest": {"type": "string", "pattern": "^[0-9a-f]{32,64}$"},
+        "acquisition_path": {"type": "string", "pattern": "^payloads/"},
+        "split_role": {
+          "enum": [
+            "development_calibration",
+            "non_primary_minival",
+            "reserved_held_out_calibration_no_analysis",
+            "reserved_test_no_analysis",
+            "unopened_transfer_candidate"
+          ]
+        },
+        "analysis_authorized": {"const": false},
+        "payload_opened": {"const": false}
+      }
+    },
+    "deferredDataset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataset_id",
+        "source_identifier",
+        "status",
+        "reason",
+        "payload_downloaded",
+        "analysis_authorized"
+      ],
+      "properties": {
+        "dataset_id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+        "source_identifier": {"type": "string", "minLength": 1},
+        "status": {"type": "string", "minLength": 1},
+        "reason": {"type": "string", "minLength": 1},
+        "payload_downloaded": {"const": false},
+        "analysis_authorized": {"const": false}
+      }
+    }
+  }
+}

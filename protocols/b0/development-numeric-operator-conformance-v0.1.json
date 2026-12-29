@@ -1,0 +1,184 @@
+{
+  "schema_uri": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-numeric-operator-conformance-v0.1.schema.json",
+  "schema_version": "0.1",
+  "contract_id": "b0-development-numeric-operator-conformance-v0.1",
+  "status": "FROZEN_FIXTURE_NUMERIC_OPERATOR_CONFORMANCE_CONTRACT",
+  "phase": "B0.12_NUMERIC_OPERATOR_FIXTURE_CONFORMANCE_ONLY",
+  "bindings": {
+    "pilot_preregistration": {
+      "path": "protocols/b0/development-pilot-preregistration-v0.1.json",
+      "sha256": "a64c05ad2fce11441acab7cc89480c4491f2afed48f516ef764ab63247a9026e"
+    },
+    "seed_fold_contract": {
+      "path": "protocols/b0/development-seed-fold-conformance-v0.1.json",
+      "sha256": "44479e0f3cea47d44147f5266ded5c49a4a7b55fb01a1ce46c0a8d7b5417ba5b"
+    }
+  },
+  "fixture_scope": {
+    "source": "invented_non_neural_non_system_aggregate_fixture_values",
+    "training_row_ids": [
+      "fixture-train-01",
+      "fixture-train-02",
+      "fixture-train-03",
+      "fixture-train-04",
+      "fixture-train-05",
+      "fixture-train-06"
+    ],
+    "probe_row_ids": ["fixture-probe-01", "fixture-probe-02"],
+    "baseline_feature_ids": [
+      "fixture_baseline_1",
+      "fixture_baseline_2",
+      "fixture_constant_baseline"
+    ],
+    "structural_metrics": [
+      "projection_shadow_fidelity",
+      "local_geodesic_distortion",
+      "distinguishability_collapse_rate"
+    ],
+    "decoder_families": ["ridge_linear", "kalman_filter"],
+    "expected_case_count": 6,
+    "development_seed_ids_used": false,
+    "synthetic_surfaces_generated": false
+  },
+  "numeric_policy": {
+    "M0": "three_standardized_fixture_baseline_features",
+    "M1": "M0_plus_one_standardized_fixture_structural_feature",
+    "comparison_rows": "M0_and_M1_use_identical_fixture_rows",
+    "feature_scaling": "training_rows_only_applied_forward_to_probe_rows",
+    "scale_estimator": "population_standard_deviation_ddof_0",
+    "zero_feature_scale": "use_scale_one_and_retain_constant_feature",
+    "estimator": "ridge_regression_with_unpenalized_intercept",
+    "ridge_alpha": 0.000001,
+    "alpha_selection": "fixed_no_selection",
+    "probe_rows_used_for_fit_or_scaling": false,
+    "probe_response_used_for_fit_or_scaling": false,
+    "probe_prediction": "computed_only_to_check_forward_application_no_loss",
+    "fold_loss": "NOT_COMPUTED",
+    "estimand": "NOT_COMPUTED"
+  },
+  "fixtures": {
+    "baseline_columns": {
+      "fixture_baseline_1": [-2.0, -1.0, 0.0, 1.0, 2.0, 3.0, 4.0, 5.0],
+      "fixture_baseline_2": [0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0],
+      "fixture_constant_baseline": [7.0, 7.0, 7.0, 7.0, 7.0, 7.0, 7.0, 7.0]
+    },
+    "fixture_response": [-1.0, -0.4, 0.1, 0.7, 1.3, 2.1, 2.8, 3.6],
+    "structural_columns": {
+      "projection_shadow_fidelity_x_ridge_linear": [0.2, 0.4, 0.9, 1.5, 2.3, 3.4, 4.8, 6.5],
+      "projection_shadow_fidelity_x_kalman_filter": [1.1, 0.7, 1.5, 1.2, 2.8, 2.2, 3.6, 3.1],
+      "local_geodesic_distortion_x_ridge_linear": [3.0, 2.5, 2.2, 1.8, 1.4, 1.0, 0.8, 0.5],
+      "local_geodesic_distortion_x_kalman_filter": [2.1, 2.3, 1.9, 2.6, 1.5, 1.8, 1.0, 1.2],
+      "distinguishability_collapse_rate_x_ridge_linear": [0.0, 0.0, 0.1, 0.2, 0.4, 0.7, 1.0, 1.0],
+      "distinguishability_collapse_rate_x_kalman_filter": [0.1, 0.0, 0.2, 0.1, 0.5, 0.6, 0.9, 0.8]
+    }
+  },
+  "reference_oracle": {
+    "source": "numpy.linalg.solve_v2.3.5_contract_freeze_cross_check_only",
+    "absolute_tolerance": 0.0000000001,
+    "maximum_observed_parameter_or_prediction_delta": 0.000000000000032,
+    "cases": {
+      "projection_shadow_fidelity_x_ridge_linear": {
+        "M0_parameters": [0.4666666666666668, 1.0246948915816074, 0.033333381944425644, 0.0],
+        "M0_probe_predictions": [2.5333329055556493, 3.1999995611111887],
+        "M1_parameters": [0.4666666666666667, 0.7554106358919207, 0.033848650954810114, 0.0, 0.27643793906671654],
+        "M1_probe_predictions": [2.8095249637552073, 3.740016758794315]
+      },
+      "projection_shadow_fidelity_x_kalman_filter": {
+        "M0_parameters": [0.4666666666666668, 1.0246948915816074, 0.033333381944425644, 0.0],
+        "M0_probe_predictions": [2.5333329055556493, 3.1999995611111887],
+        "M1_parameters": [0.4666666666666667, 0.9149043195012737, 0.10029877032872916, 0.0, 0.11417945458834243],
+        "M1_probe_predictions": [2.5654763670594787, 3.2214285352610608]
+      },
+      "local_geodesic_distortion_x_ridge_linear": {
+        "M0_parameters": [0.4666666666666668, 1.0246948915816074, 0.033333381944425644, 0.0],
+        "M0_probe_predictions": [2.5333329055556493, 3.1999995611111887],
+        "M1_parameters": [0.4666666666666668, 1.0245870881717185, 0.033329648845416796, 0.0, -0.00010903938761471995],
+        "M1_probe_predictions": [2.533308470803916, 3.1999534065414363]
+      },
+      "local_geodesic_distortion_x_kalman_filter": {
+        "M0_parameters": [0.4666666666666668, 1.0246948915816074, 0.033333381944425644, 0.0],
+        "M0_probe_predictions": [2.5333329055556493, 3.1999995611111887],
+        "M1_parameters": [0.4666666666666666, 0.9652921061348179, 0.10131776985350893, 0.0, -0.08963523992596266],
+        "M1_probe_predictions": [2.6050064303766063, 3.3222661077152376]
+      },
+      "distinguishability_collapse_rate_x_ridge_linear": {
+        "M0_parameters": [0.4666666666666668, 1.0246948915816074, 0.033333381944425644, 0.0],
+        "M0_probe_predictions": [2.5333329055556493, 3.1999995611111887],
+        "M1_parameters": [0.4666666666666667, 0.8474669800652028, 0.03490570641184946, 0.0, 0.18826034947567047],
+        "M1_probe_predictions": [2.747170434598686, 3.313207700022647]
+      },
+      "distinguishability_collapse_rate_x_kalman_filter": {
+        "M0_parameters": [0.4666666666666668, 1.0246948915816074, 0.033333381944425644, 0.0],
+        "M0_probe_predictions": [2.5333329055556493, 3.1999995611111887],
+        "M1_parameters": [0.4666666666666667, 0.8604802883030593, 0.09423105084676116, 0.0, 0.17056653768778884],
+        "M1_probe_predictions": [2.6358975218805027, 3.251281892911531]
+      }
+    }
+  },
+  "validation": {
+    "case_order": "structural_metric_then_decoder_family_in_fixture_scope_order",
+    "row_identity": "exact_ordered_row_id_equality_before_fit",
+    "training_isolation_check": "replace_every_probe_feature_and_response_with_large_finite_values_and_require_unchanged_training_statistics_and_coefficients",
+    "probe_mutation_value": 10000.0,
+    "constant_feature_check": "fixture_constant_baseline_training_scale_is_one_and_column_is_retained",
+    "independent_reference_check": "all_parameters_and_probe_predictions_match_the_frozen_independent_oracle_within_absolute_tolerance",
+    "determinism_check": "repeat_run_must_have_identical_case_and_content_digests",
+    "atomic_failure": true,
+    "reserved_splits": "FORBIDDEN_AND_UNCONSUMED"
+  },
+  "authority": {
+    "execution_authority": "INVENTED_FIXTURE_NUMERIC_OPERATOR_CONFORMANCE_ONLY",
+    "allowed_operations": [
+      "validate_numeric_operator_contract",
+      "standardize_invented_fixture_features_from_training_rows_only",
+      "fit_fixed_alpha_M0_and_M1_ridge_on_invented_training_rows",
+      "predict_invented_probe_rows_without_scoring",
+      "run_probe_mutation_isolation_check",
+      "emit_ephemeral_digest_and_count_only_numeric_sentinel"
+    ],
+    "denied_operations": [
+      "generate_development_surface",
+      "read_B0.10_feature_or_outcome_values",
+      "execute_metric_provider",
+      "measure_feature_values",
+      "fit_or_score_decoder",
+      "compute_decoder_or_control_outcome",
+      "execute_seed_permutation_control",
+      "fit_incremental_prediction_meta_model_on_development_records",
+      "compute_fold_loss",
+      "estimate_incremental_predictive_value",
+      "run_complete_12_seed_development_pilot",
+      "compute_significance_or_confidence_claim",
+      "select_threshold",
+      "score_calibration",
+      "score_primary",
+      "score_replication",
+      "persist_fixture_or_result_payload",
+      "claim_scientific_B1_neuroscience_BCI_clinical_OFS_or_cross_domain_support"
+    ]
+  },
+  "output_policy": {
+    "location": "IN_MEMORY_ONLY",
+    "payload": "CASE_IDS_COUNTS_BOOLEAN_CHECKS_AND_DIGESTS_ONLY",
+    "fixture_rows_embedded": false,
+    "fixture_values_embedded": false,
+    "responses_embedded": false,
+    "predictions_embedded": false,
+    "standardization_values_embedded": false,
+    "model_parameters_embedded": false,
+    "probe_losses_embedded": false,
+    "fold_losses_embedded": false,
+    "estimands_embedded": false,
+    "formal_reports_embedded": false,
+    "scientific_claim_ready": false
+  },
+  "evidence_policy": {
+    "evidence_class": "E1_NUMERIC_OPERATOR_FIXTURE_BEHAVIOR_ONLY",
+    "scientific_claim_authority": "NONE",
+    "claim_ceiling": "INVENTED_AGGREGATE_FIXTURE_CONFORMANCE_NOT_PILOT_EVIDENCE",
+    "incremental_prediction_support": "NOT_AUTHORIZED",
+    "B1_support": "NOT_AUTHORIZED",
+    "neuroscience_support": "NOT_AUTHORIZED",
+    "OFS_general_support": "NOT_AUTHORIZED"
+  }
+}

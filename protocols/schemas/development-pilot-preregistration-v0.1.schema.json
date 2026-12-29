@@ -1,0 +1,264 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-pilot-preregistration-v0.1.schema.json",
+  "title": "Neural Observatory B0.6 development pilot preregistration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_uri",
+    "schema_version",
+    "contract_id",
+    "status",
+    "phase",
+    "bindings",
+    "hypothesis",
+    "measurement_bundle",
+    "decoder_pilot",
+    "meta_model",
+    "controls",
+    "split_policy",
+    "authority",
+    "evidence_policy"
+  ],
+  "properties": {
+    "schema_uri": {
+      "const": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-pilot-preregistration-v0.1.schema.json"
+    },
+    "schema_version": {"const": "0.1"},
+    "contract_id": {"const": "b0-development-pilot-preregistration-v0.1"},
+    "status": {"const": "FROZEN_PREREGISTRATION_CONTRACT"},
+    "phase": {"const": "B0.6_DEVELOPMENT_PILOT_PREREGISTRATION_ONLY"},
+    "bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observer_surface_protocol",
+        "split_manifest",
+        "development_execution_contract",
+        "metric_provider_adapter_contract",
+        "distinguishability_collapse_contract",
+        "measurement_baseline_contract"
+      ],
+      "properties": {
+        "observer_surface_protocol": {"$ref": "#/$defs/artifactBinding"},
+        "split_manifest": {"$ref": "#/$defs/artifactBinding"},
+        "development_execution_contract": {"$ref": "#/$defs/artifactBinding"},
+        "metric_provider_adapter_contract": {"$ref": "#/$defs/artifactBinding"},
+        "distinguishability_collapse_contract": {"$ref": "#/$defs/artifactBinding"},
+        "measurement_baseline_contract": {"$ref": "#/$defs/artifactBinding"}
+      }
+    },
+    "hypothesis": {
+      "const": {
+        "question": "Within the frozen development synthetic family, does an eligible prespecified structural metric add seed-blocked out-of-sample prediction of held-out decoder-score loss beyond the three simple measurement baselines?",
+        "direction": "positive_incremental_predictive_value_means_lower_meta_model_error_with_structural_metric",
+        "unit_of_generalization": "synthetic_system_seed",
+        "development_interpretation": "implementation_and_design_diagnostic_only_not_scientific_support"
+      }
+    },
+    "measurement_bundle": {
+      "const": {
+        "record_unit": "synthetic_system_seed_x_degradation_artifact_x_decoder_family",
+        "join_keys": [
+          "source_seed",
+          "source_generation_payload_sha256",
+          "observer_artifact_id"
+        ],
+        "analysis_artifacts": "degradation_artifacts_only",
+        "feature_estimation_indices": "[0,48)",
+        "future_execution_requirement": "separate_block_scoped_adapters_preserving_B0.3_through_B0.5_equations_status_and_lineage",
+        "matched_undegraded_control_use": "decoder_loss_reference_only",
+        "randomized_observer_control_use": "destructive_control_only",
+        "structural_features": {
+          "projection_shadow_fidelity": {
+            "source_contract": "b0-metric-provider-adapter-v0.1",
+            "required_status": "ADAPTED_PROVIDER_METRIC",
+            "direction": "higher_is_better",
+            "eligibility": "validated_provider_result_for_exact_artifact_lineage"
+          },
+          "local_geodesic_distortion": {
+            "source_contract": "b0-metric-provider-adapter-v0.1",
+            "required_status": "ADAPTED_PROVIDER_METRIC",
+            "direction": "lower_is_better",
+            "eligibility": "validated_provider_result_for_exact_artifact_lineage"
+          },
+          "distinguishability_collapse_rate": {
+            "source_contract": "b0-distinguishability-collapse-v0.1",
+            "required_status": "MEASURED_DEVELOPMENT_SENTINEL",
+            "direction": "higher_is_worse",
+            "eligibility": "static_linear_noiseless_complete_orthonormal_observer_decomposition"
+          }
+        },
+        "baseline_features": [
+          "signal_to_noise_ratio",
+          "effective_rank",
+          "random_projection_reconstruction_error"
+        ],
+        "outcome": "held_out_decoder_score_loss",
+        "oracle_reference_policy": {
+          "provider_expected_distance_reference": "PERMITTED_SYNTHETIC_ORACLE_ONLY",
+          "distinguishability_task_projection": "PERMITTED_SYNTHETIC_ORACLE_ONLY",
+          "task_target_samples": "FORBIDDEN_TO_ALL_MEASUREMENT_FEATURES",
+          "deployment_interpretation": "FORBIDDEN"
+        },
+        "missingness_policy": {
+          "baseline_abstention": "ABSTAIN_RECORD",
+          "structural_abstention": "EXCLUDE_ONLY_THAT_METRIC_ANALYSIS",
+          "imputation": "FORBIDDEN",
+          "unavailable_metric_test": "ABSTAIN_WITHOUT_ESTIMAND",
+          "combined_structural_model": "NOT_PREREGISTERED"
+        }
+      }
+    },
+    "decoder_pilot": {
+      "const": {
+        "required_surface_steps": 96,
+        "task_target": "two_dimensional_linear_task_projection",
+        "temporal_partition": {
+          "train_indices": "[0,48)",
+          "train_validation_purge_indices": "[48,56)",
+          "validation_indices": "[56,72)",
+          "validation_test_purge_indices": "[72,80)",
+          "test_indices": "[80,96)",
+          "chronology": "strictly_forward",
+          "purged_samples_used": false,
+          "maximum_observation_window_steps": 8,
+          "purge_width_steps": 8,
+          "purge_rule": "each_purge_width_not_less_than_maximum_observation_window_steps"
+        },
+        "target_preprocessing": "training_block_mean_and_scale_only_applied_forward",
+        "models": {
+          "ridge_linear": {
+            "input": "current_observation_vector",
+            "output": "current_two_dimensional_task_target",
+            "intercept": true,
+            "feature_scaling": "training_block_mean_and_scale_only",
+            "zero_feature_scale": "use_scale_one_and_retain_constant_feature",
+            "regularization_grid": [0.000001, 0.0001, 0.01, 1.0, 100.0],
+            "selection": "lowest_validation_normalized_squared_error_then_smallest_regularization"
+          },
+          "kalman_filter": {
+            "state": "two_dimensional_task_target",
+            "measurement": "current_observation_vector",
+            "fit": "linear_gaussian_dynamics_and_measurement_from_training_block_only",
+            "decode": "causal_filtering_without_smoothing",
+            "covariance_floor_grid": [0.000001, 0.0001, 0.01],
+            "selection": "lowest_validation_normalized_squared_error_then_largest_covariance_floor"
+          }
+        },
+        "prediction_score_space": "original_task_units_after_inverse_training_transform",
+        "score": {
+          "per_artifact": "test_sum_squared_error_divided_by_test_sum_squared_deviation_from_training_target_mean",
+          "loss": "artifact_normalized_squared_error_minus_matched_undegraded_normalized_squared_error",
+          "direction": "higher_is_worse",
+          "clipping": "NONE",
+          "zero_test_target_variance": "ABSTAIN_RECORD"
+        }
+      }
+    },
+    "meta_model": {
+      "const": {
+        "comparison_unit": "one_structural_metric_x_one_decoder_family",
+        "baseline_model": "M0_decoder_loss_from_three_standardized_measurement_baselines",
+        "candidate_model": "M1_M0_plus_one_standardized_structural_metric",
+        "estimator": "ridge_regression_with_intercept_and_fixed_alpha_0.000001",
+        "feature_scaling": "training_seeds_only_within_each_fold",
+        "cross_validation": "leave_one_synthetic_system_seed_out",
+        "fold_count": 12,
+        "fold_loss": "mean_squared_prediction_error_over_eligible_held_out_seed_records",
+        "estimand": "macro_mean_over_seeds_of_M0_fold_loss_minus_M1_fold_loss",
+        "direction": "higher_is_better",
+        "comparison_rows": "M0_and_M1_use_identical_metric_specific_complete_case_records",
+        "eligible_seed_requirement": "all_12_development_seeds_must_have_at_least_one_eligible_record_or_abstain_without_estimand",
+        "fold_training_requirement": "each_fold_must_include_eligible_records_from_all_11_training_seeds",
+        "zero_feature_scale": "use_scale_one_and_retain_constant_feature",
+        "uncertainty": "report_all_seed_level_differences_without_development_significance_claim",
+        "multiplicity": "no_hypothesis_promotion_or_thresholding_in_development",
+        "failure_behavior": "preserve_nonpositive_and_abstained_estimands"
+      }
+    },
+    "controls": {
+      "const": {
+        "required": [
+          "baseline_only_M0",
+          "deterministic_seed_permuted_structural_feature",
+          "training_target_circular_shift_by_17_steps",
+          "matched_randomized_observer",
+          "duplicate_join_key_rejection",
+          "metric_direction_and_unit_validation",
+          "canonical_surface_regeneration",
+          "aggregate_output_only"
+        ],
+        "leakage_prohibitions": [
+          "metric_or_baseline_access_to_task_target_samples",
+          "metric_or_baseline_access_to_decoder_outcomes",
+          "measurement_feature_access_to_validation_or_test_observations",
+          "test_block_use_for_decoder_selection",
+          "held_out_seed_use_for_meta_model_scaling_or_fitting",
+          "artifact_overlap_across_meta_model_folds",
+          "post_outcome_eligibility_changes",
+          "imputation_after_observing_decoder_loss"
+        ],
+        "seed_permutation_material": "contract_id_x_metric_id_x_decoder_family",
+        "seed_permutation_algorithm": "cyclic_rotation_of_sorted_development_seed_ids_by_1_plus_uint64_be_first_8_sha256_bytes_mod_11",
+        "seed_permutation_scope": "within_metric_decoder_and_artifact_condition_preserving_nonseed_lineage_fields",
+        "training_target_shift": "circular_rotate_training_targets_forward_by_17_with_wrap_confined_to_[0,48)_while_observations_remain_fixed",
+        "shifted_target_evaluation": "select_on_unshifted_validation_targets_and_score_unshifted_test_targets"
+      }
+    },
+    "split_policy": {
+      "const": {
+        "future_pilot_role": "development",
+        "development_seeds": [1101, 1102, 1103, 1104, 1105, 1106, 1107, 1108, 1109, 1110, 1111, 1112],
+        "calibration": "FORBIDDEN_AND_UNCONSUMED",
+        "primary": "FORBIDDEN_AND_UNCONSUMED",
+        "replication": "FORBIDDEN_AND_UNCONSUMED",
+        "threshold_selection": "FORBIDDEN",
+        "result_retention": "NO_RESULT_AUTHORIZED_BY_THIS_CONTRACT"
+      }
+    },
+    "authority": {
+      "const": {
+        "execution_authority": "PREREGISTRATION_ONLY_NO_PILOT_EXECUTION",
+        "allowed_operations": [
+          "validate_preregistration_contract",
+          "inspect_frozen_design"
+        ],
+        "denied_operations": [
+          "execute_metric_provider",
+          "compose_measurement_bundle",
+          "fit_decoder",
+          "compute_decoder_outcome",
+          "fit_meta_model",
+          "run_development_pilot",
+          "select_threshold",
+          "score_calibration",
+          "score_primary",
+          "score_replication",
+          "persist_result_package"
+        ],
+        "execution_prerequisite": "separate_digest_bound_complete_development_pilot_execution_contract"
+      }
+    },
+    "evidence_policy": {
+      "const": {
+        "evidence_class": "E1_PREREGISTRATION_CONFORMANCE_ONLY",
+        "scientific_claim_authority": "NONE",
+        "claim_ceiling": "CONTRACT_ONLY_NO_EMPIRICAL_SUPPORT",
+        "positive_development_result_ceiling": "implementation_diagnostic_not_B1_support",
+        "B1_promotion_requires": "separate_authorized_execution_and_second_synthetic_system_family"
+      }
+    }
+  },
+  "$defs": {
+    "artifactBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    }
+  }
+}

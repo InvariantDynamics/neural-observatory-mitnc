@@ -1,0 +1,74 @@
+{
+  "schema_uri": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/metric-provider-adapter-v0.1.schema.json",
+  "schema_version": "0.1",
+  "adapter_id": "b0-metric-provider-adapter-v0.1",
+  "status": "FROZEN_ADAPTER_CONTRACT",
+  "phase": "B0.3_PROVIDER_CONFORMANCE_ONLY",
+  "bindings": {
+    "development_execution_contract": {
+      "path": "protocols/b0/development-execution-v0.1.json",
+      "sha256": "7c8460109d291f8eeee8a1573e6daf48b346eaee1d5e325dd3e95eba3ad0c313"
+    }
+  },
+  "provider": {
+    "owner_repository": "git@github.com:InvariantDynamics/neural-geometry.git",
+    "reference_revision": "cf67b127c4bad0c18ee480664aa2079fb4b6fb68",
+    "implementation_path": "src/neural_geometry/formal_metrics.py",
+    "implementation_sha256": "0b4e0400a096a7f838a7e8bc479258ef94bc3d7a5f55435ab35c8853df48ce52",
+    "protocol_path": "protocols/metric_contracts/sno_formal_metrics_v1.json",
+    "protocol_file_sha256": "1c3b85a21040b1e4441d99062192423cecdcefbcc121e0b244e0288b79053ead",
+    "protocol_canonical_sha256": "de241a2a32e0799ea6e9555e82d4a607a6e19d2035f7bc82bf88596c4cb5fbe1",
+    "protocol_id": "sno_formal_metrics_v1_reference_contract",
+    "metric_schema_version": "sno.formal_metrics.v1",
+    "metric_ids": ["PSE_v1", "PS_v1", "SO_v1", "LGD_v1", "LGDisc_v1"]
+  },
+  "bci_metric_mappings": {
+    "projection_shadow_fidelity": {
+      "status": "ADAPTED_PROVIDER_METRIC",
+      "provider_metric_id": "PS_v1",
+      "direction": "higher_is_better",
+      "unit": "dimensionless_bounded_preservation_score"
+    },
+    "local_geodesic_distortion": {
+      "status": "ADAPTED_PROVIDER_METRIC",
+      "provider_metric_id": "LGD_v1",
+      "direction": "lower_is_better",
+      "unit": "dimensionless_mean_relative_local_geodesic_error"
+    },
+    "distinguishability_collapse_rate": {
+      "status": "ABSTAIN_NO_CANONICAL_PROVIDER_MAPPING",
+      "provider_metric_id": null,
+      "direction": "higher_is_worse",
+      "unit": "UNDEFINED_PENDING_SEPARATE_BCI_CONTRACT"
+    }
+  },
+  "authority": {
+    "execution_authority": "DEVELOPMENT_PROVIDER_ADAPTER_CONFORMANCE_ONLY",
+    "allowed_role": "development",
+    "allowed_operations": [
+      "validate_provider_identity",
+      "adapt_externally_validated_in_memory_report"
+    ],
+    "denied_operations": [
+      "execute_provider",
+      "fit_metric",
+      "select_threshold",
+      "score_calibration",
+      "score_primary",
+      "score_replication"
+    ]
+  },
+  "report_policy": {
+    "provider_validation_required": true,
+    "input_location": "IN_MEMORY_ONLY",
+    "output_payload": "AGGREGATE_SCALARS_STATUS_AND_DIGESTS_ONLY",
+    "raw_calculation_inputs_in_output": false,
+    "scientific_claim_ready": false,
+    "invalid_or_mismatched_provider_behavior": "ABSTAIN_ALL_BCI_METRICS"
+  },
+  "evidence_policy": {
+    "evidence_class": "E1_ADAPTER_CONFORMANCE_ONLY",
+    "scientific_claim_authority": "NONE",
+    "claim_ceiling": "SYNTHETIC_ORACLE_FAMILY_ONLY"
+  }
+}

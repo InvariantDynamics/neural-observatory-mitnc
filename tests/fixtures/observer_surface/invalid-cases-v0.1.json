@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "claim-inflation",
+      "target": "protocol",
+      "path": ["claim_ceiling"],
+      "operation": "set",
+      "value": "HUMAN_BCI_GENERALIZATION",
+      "expected_code": "CLAIM_CEILING_INVALID"
+    },
+    {
+      "id": "execution-authority-inflation",
+      "target": "protocol",
+      "path": ["execution_authority"],
+      "operation": "set",
+      "value": "GENERATE_AND_SCORE_PRIMARY",
+      "expected_code": "EXECUTION_AUTHORITY_INVALID"
+    },
+    {
+      "id": "missing-measurement-baseline",
+      "target": "protocol",
+      "path": ["measurements", "measurement_baselines"],
+      "operation": "remove_value",
+      "value": "random_projection_reconstruction_error",
+      "expected_code": "MEASUREMENT_BASELINE_COVERAGE"
+    },
+    {
+      "id": "primary-replication-seed-overlap",
+      "target": "split",
+      "path": ["splits", "replication", "seeds", 0],
+      "operation": "copy_from",
+      "copy_from": ["splits", "primary", "seeds", 0],
+      "expected_code": "SPLIT_SEED_OVERLAP"
+    },
+    {
+      "id": "primary-marked-consumed",
+      "target": "split",
+      "path": ["splits", "primary", "consumed"],
+      "operation": "set",
+      "value": true,
+      "expected_code": "SPLIT_CONSUMED"
+    },
+    {
+      "id": "primary-refit-enabled",
+      "target": "protocol",
+      "path": ["decoder_policy", "primary_refit"],
+      "operation": "set",
+      "value": true,
+      "expected_code": "DECODER_SPLIT_POLICY"
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "schema_uri": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-operational-authorization-workflow-design-v0.1.schema.json",
+  "schema_version": "0.1",
+  "contract_id": "b0-development-operational-authorization-workflow-design-v0.1",
+  "status": "FROZEN_WORKFLOW_DESIGN_DECISION_REQUIRED",
+  "phase": "B0.22_OPERATIONAL_AUTHORIZATION_WORKFLOW_DESIGN_NO_AUTHORITY",
+  "bindings": {
+    "activation_transaction_contract": {
+      "path": "protocols/b0/development-activation-transaction-coordinator-conformance-v0.1.json",
+      "sha256": "07658bf2889220ddae9213142655a82dad4cae98e16f090248282f25a0863665"
+    },
+    "pilot_execution_plan_contract": {
+      "path": "protocols/b0/development-pilot-execution-plan-v0.1.json",
+      "sha256": "66f5f9b74fa213d290650d0e17806380da1c000ce7aef239a693d371f1936c6b"
+    },
+    "runtime_preflight_contract": {
+      "path": "protocols/b0/development-runtime-preflight-conformance-v0.1.json",
+      "sha256": "5ea163db195ee59e53b07730a8e1bb8e989b771a7542878259ad299a83983660"
+    },
+    "split_manifest": {
+      "path": "protocols/b0/split-manifest-v0.1.json",
+      "sha256": "4608bdf36edcda2c968e9db95463d7e6dee3fa4915e98c25209cf9142e57d70d"
+    },
+    "result_package_schema": {
+      "path": "protocols/schemas/development-pilot-result-package-v0.1.schema.json",
+      "sha256": "b02409deb472b24786153c5d6da8bca6a4add3c9ae16ee79656222bd3bae250e"
+    },
+    "workflow_design_schema": {
+      "path": "protocols/schemas/development-operational-authorization-workflow-design-v0.1.schema.json",
+      "sha256": "afd55feb02f4f0ad97b0aa63c3892f44c45e4f9a71ff66f37c481d6191c8bbf3"
+    },
+    "prospective_decision_schema": {
+      "path": "protocols/schemas/development-operational-authorization-decision-v0.1.schema.json",
+      "sha256": "72adc3e06c94fd604411c1be68fdebe8f8e3f4d5a397140db592d4c619b311e2"
+    }
+  },
+  "decision_surface": {
+    "decision_class": "DEVELOPMENT_OPERATIONAL_AUTHORIZATION_DECISION",
+    "decision_schema_uri": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-operational-authorization-decision-v0.1.schema.json",
+    "allowed_statuses": ["DRAFT", "APPROVED", "DENIED", "REVOKED"],
+    "repository_contains_decision_record": false,
+    "approved_decision_present": false,
+    "schema_validity_is_authority": false,
+    "decision_record_storage": "EXTERNAL_CONTROLLED_STORE_OUTSIDE_GIT",
+    "independent_signature_verification_required": true,
+    "independent_revocation_verification_required": true
+  },
+  "role_policy": {
+    "issuer_subject": "UNRESOLVED_NAMED_HUMAN_REQUIRED",
+    "revoker_subject": "UNRESOLVED_NAMED_HUMAN_REQUIRED",
+    "runner_subject": "UNRESOLVED_NAMED_HUMAN_REQUIRED",
+    "issuer_and_revoker_must_be_distinct": true,
+    "self_approval_authorized": false,
+    "service_account_may_self_authorize": false,
+    "delegation_policy": "EXPLICIT_NAMED_DELEGATION_ONLY",
+    "role_assignments_effective": false
+  },
+  "identity_policy": {
+    "identity_provider": "UNRESOLVED",
+    "minimum_assurance": "PHISHING_RESISTANT_MFA_FRESH_SESSION",
+    "maximum_authentication_age_seconds": 900,
+    "authentication_event_digest_required": true,
+    "session_identifier_required": true,
+    "approval_evidence_digest_required": true,
+    "credential_material_allowed_in_git": false,
+    "identity_adapter_implemented": false,
+    "actual_identity_verified": false
+  },
+  "scope_policy": {
+    "repository_origin": "git@github.com:InvariantDynamics/neural-observatory.git",
+    "exact_clean_commit_required": true,
+    "candidate_split_role": "development",
+    "allowed_development_seed_ids": [1101, 1102, 1103, 1104, 1105, 1106, 1107, 1108, 1109, 1110, 1111, 1112],
+    "approved_development_seed_ids": [],
+    "calibration_access_authorized": false,
+    "primary_access_authorized": false,
+    "replication_access_authorized": false,
+    "output_root": "UNRESOLVED_EXTERNAL_ABSOLUTE_PATH",
+    "output_root_identity_required": true,
+    "run_id": "UNRESOLVED",
+    "scope_approved": false
+  },
+  "approval_policy": {
+    "run_bound_receipt_required": true,
+    "execution_and_retention_decided_separately": true,
+    "execution_authorized": false,
+    "retention_authorized": false,
+    "retention_policy": "UNRESOLVED",
+    "automatic_retry_authorized": false,
+    "approval_expiry_required": true,
+    "revocation_channel_required": true,
+    "decision_effective": false
+  },
+  "failure_policy": {
+    "abort_runbook_id": "UNRESOLVED",
+    "abort_runbook_digest_required": true,
+    "incident_destination_id": "UNRESOLVED",
+    "ambiguous_commit_action": "STOP_AND_RECONCILE_NO_RETRY",
+    "resume_after_failure": false,
+    "partial_result_promotion_authorized": false,
+    "automatic_threshold_relaxation_authorized": false,
+    "failure_policy_approved": false
+  },
+  "evidence_package_policy": {
+    "required_records": [
+      "SOURCE_AND_CONTRACT_DIGEST_MANIFEST",
+      "AUTHENTICATION_AND_APPROVAL_EVIDENCE_DIGESTS",
+      "RUN_BOUND_PREFLIGHT_RECEIPT_DIGEST",
+      "EXECUTION_EVENT_JOURNAL",
+      "FAILURE_AND_COUNTEREVIDENCE_RECORDS",
+      "RESULT_RETENTION_DISPOSITION",
+      "DATASET_SPLIT_CONSUMPTION_READBACK"
+    ],
+    "storage_class": "EXTERNAL_CONTROLLED_STORE_OUTSIDE_GIT",
+    "storage_destination": "UNRESOLVED",
+    "raw_neural_payload_embedded": false,
+    "authorization_is_scientific_evidence": false,
+    "scientific_claim_ready": false,
+    "evidence_package_policy_approved": false
+  },
+  "current_gate": {
+    "readiness_status": "DECISION_REQUIRED",
+    "unresolved_decisions": [
+      "issuer_subject_not_designated",
+      "revoker_subject_not_designated",
+      "runner_subject_not_designated",
+      "identity_provider_not_selected",
+      "approval_evidence_verifier_not_implemented",
+      "development_seed_scope_not_approved",
+      "external_output_root_not_designated",
+      "abort_runbook_not_approved",
+      "incident_destination_not_designated",
+      "evidence_package_destination_not_designated"
+    ],
+    "operational_blockers": [
+      "run_bound_preflight_receipt_not_issued",
+      "execution_authorization_not_granted",
+      "result_retention_not_authorized"
+    ],
+    "task_level_authorization_recorded": false,
+    "execution_ready": false,
+    "retention_ready": false,
+    "development_split_consumed": false,
+    "reserved_splits_consumed": false
+  },
+  "authority": {
+    "execution_authority": "WORKFLOW_DESIGN_ONLY_NO_OPERATIONAL_AUTHORITY",
+    "allowed_operations": [
+      "validate_B0_22_workflow_design_and_bound_artifacts",
+      "load_typed_workflow_design",
+      "render_deterministic_readiness_assessment",
+      "inspect_prospective_decision_schema",
+      "reject_claim_that_schema_or_design_grants_authority"
+    ],
+    "denied_operations": [
+      "store_credentials_secrets_or_identity_tokens",
+      "connect_identity_provider_or_verify_actual_identity",
+      "construct_issue_sign_accept_or_revoke_operational_decision",
+      "construct_issue_or_consume_run_bound_preflight_receipt",
+      "grant_execution_or_result_retention_authority",
+      "expose_or_run_complete_development_pilot_command",
+      "generate_or_measure_development_surfaces",
+      "write_retain_or_interpret_development_pilot_result",
+      "consume_any_dataset_split",
+      "retry_resume_or_relax_failed_execution",
+      "claim_scientific_B1_neuroscience_BCI_clinical_OFS_or_cross_domain_support"
+    ]
+  },
+  "evidence_policy": {
+    "evidence_class": "E0_OPERATIONAL_AUTHORIZATION_WORKFLOW_DESIGN_ONLY",
+    "scientific_claim_authority": "NONE",
+    "claim_ceiling": "TYPED_DECISION_SURFACE_AND_READINESS_GAPS_ONLY_NO_IDENTITY_RECEIPT_AUTHORITY_EXECUTION_RETENTION_DATA_OR_SCIENTIFIC_EVIDENCE",
+    "authorization_is_scientific_evidence": false,
+    "runtime_performance_support": "NOT_EXECUTED",
+    "primary_incremental_prediction_support": "NOT_EXECUTED",
+    "B1_support": "NOT_AUTHORIZED",
+    "neuroscience_support": "NOT_AUTHORIZED",
+    "BCI_support": "NOT_AUTHORIZED",
+    "clinical_support": "NOT_AUTHORIZED",
+    "OFS_general_support": "NOT_AUTHORIZED",
+    "cross_domain_support": "NOT_AUTHORIZED"
+  }
+}

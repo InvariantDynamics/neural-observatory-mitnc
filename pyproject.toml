@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neural-observatory"
+version = "0.0.0"
+description = "Research software for structural observability in brain-computer interfaces"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT + No Capture License (MITNC-1.1) (LicenseRef-MITNC-1.1)" }
+dependencies = []
+
+[project.scripts]
+neural-observatory = "neural_observatory.cli:main"
+neural-observatory-validate = "neural_observatory.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

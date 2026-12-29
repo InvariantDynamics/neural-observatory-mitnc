@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-measurement-baselines-v0.1.schema.json",
+  "title": "Neural Observatory B0.5 development measurement baselines",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_uri",
+    "schema_version",
+    "contract_id",
+    "status",
+    "phase",
+    "bindings",
+    "baseline_definitions",
+    "authority",
+    "output_policy",
+    "evidence_policy"
+  ],
+  "properties": {
+    "schema_uri": {"const": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-measurement-baselines-v0.1.schema.json"},
+    "schema_version": {"const": "0.1"},
+    "contract_id": {"const": "b0-development-measurement-baselines-v0.1"},
+    "status": {"const": "FROZEN_DEVELOPMENT_BASELINE_CONTRACT"},
+    "phase": {"const": "B0.5_DEVELOPMENT_MEASUREMENT_BASELINES_ONLY"},
+    "bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["observer_surface_protocol", "development_execution_contract"],
+      "properties": {
+        "observer_surface_protocol": {"$ref": "#/$defs/artifactBinding"},
+        "development_execution_contract": {"$ref": "#/$defs/artifactBinding"}
+      }
+    },
+    "baseline_definitions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["signal_to_noise_ratio", "effective_rank", "random_projection_reconstruction_error"],
+      "properties": {
+        "signal_to_noise_ratio": {"$ref": "#/$defs/signalToNoise"},
+        "effective_rank": {"$ref": "#/$defs/effectiveRank"},
+        "random_projection_reconstruction_error": {"$ref": "#/$defs/randomProjection"}
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["execution_authority", "allowed_role", "allowed_operations", "denied_operations"],
+      "properties": {
+        "execution_authority": {"const": "DEVELOPMENT_MEASUREMENT_BASELINES_ONLY"},
+        "allowed_role": {"const": "development"},
+        "allowed_operations": {"const": ["measure_complete_surface_in_memory", "emit_aggregate_digest_bound_result"]},
+        "denied_operations": {"const": ["use_latent_states", "use_task_targets", "use_decoder_outcomes", "use_structural_metrics", "fit_baseline", "select_threshold", "score_calibration", "score_primary", "score_replication"]}
+      }
+    },
+    "output_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["location", "payload", "raw_observations_embedded", "latent_states_embedded", "task_targets_embedded", "decoder_outcomes_embedded", "structural_metrics_embedded"],
+      "properties": {
+        "location": {"const": "IN_MEMORY_ONLY"},
+        "payload": {"const": "AGGREGATE_VALUES_STATUS_SUPPORT_AND_DIGESTS_ONLY"},
+        "raw_observations_embedded": {"const": false},
+        "latent_states_embedded": {"const": false},
+        "task_targets_embedded": {"const": false},
+        "decoder_outcomes_embedded": {"const": false},
+        "structural_metrics_embedded": {"const": false}
+      }
+    },
+    "evidence_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_class", "scientific_claim_authority", "claim_ceiling"],
+      "properties": {
+        "evidence_class": {"const": "E1_BASELINE_IMPLEMENTATION_BEHAVIOR_ONLY"},
+        "scientific_claim_authority": {"const": "NONE"},
+        "claim_ceiling": {"const": "SYNTHETIC_ORACLE_FAMILY_ONLY"}
+      }
+    }
+  },
+  "$defs": {
+    "artifactBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "signalToNoise": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["estimator", "equation", "direction", "unit", "range", "zero_energy_policy"],
+      "properties": {
+        "estimator": {"const": "declared_noise_signal_fraction"},
+        "equation": {"const": "max(centered_observation_power-declared_noise_variance,0)/(max(centered_observation_power-declared_noise_variance,0)+declared_noise_variance)"},
+        "direction": {"const": "higher_is_better"},
+        "unit": {"const": "dimensionless_bounded_signal_fraction"},
+        "range": {"const": "[0,1]"},
+        "zero_energy_policy": {"const": "ABSTAIN"}
+      }
+    },
+    "effectiveRank": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["estimator", "equation", "direction", "unit", "range", "eigenvalue_tolerance", "zero_energy_policy"],
+      "properties": {
+        "estimator": {"const": "spectral_entropy_of_population_covariance"},
+        "equation": {"const": "exp(-sum(p_i*log(p_i)))_over_positive_covariance_eigenvalues"},
+        "direction": {"const": "higher_is_better"},
+        "unit": {"const": "effective_dimensions"},
+        "range": {"const": "[1,channel_count]"},
+        "eigenvalue_tolerance": {"const": "max_eigenvalue_times_1e-12"},
+        "zero_energy_policy": {"const": "ABSTAIN"}
+      }
+    },
+    "randomProjection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["estimator", "equation", "direction", "unit", "range", "projection_dimension", "basis_seed", "channel_order", "zero_energy_policy"],
+      "properties": {
+        "estimator": {"const": "deterministic_random_orthogonal_subspace_residual"},
+        "equation": {"const": "sum_squared_centered_residual/sum_squared_centered_observation"},
+        "direction": {"const": "lower_is_better"},
+        "unit": {"const": "dimensionless_normalized_squared_error"},
+        "range": {"const": "[0,1]"},
+        "projection_dimension": {"const": "max(1,floor(channel_count/2))"},
+        "basis_seed": {"const": "contract_id_x_source_seed_x_channel_count"},
+        "channel_order": {"const": "lexicographic_channel_id"},
+        "zero_energy_policy": {"const": "ABSTAIN"}
+      }
+    }
+  }
+}

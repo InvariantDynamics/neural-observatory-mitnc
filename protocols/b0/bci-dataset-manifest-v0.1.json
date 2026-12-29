@@ -1,0 +1,867 @@
+{
+  "acquired_at": "2026-08-07T23:39:39.866505+00:00",
+  "assets": [
+    {
+      "acquisition_path": "payloads/dandi/000941/0.241029.1405/sub-MonkeyL-held-in-calib/sub-MonkeyL-held-in-calib_ses-20120924_behavior+ecephys.nwb",
+      "analysis_authorized": false,
+      "dataset_id": "falcon-m1",
+      "digest": "63ee25782c62ff2275dcfbdcaa56552ec4c26fcde00f5a74e5be54785b5c25eb",
+      "digest_algorithm": "sha256",
+      "payload_opened": false,
+      "size_bytes": 73077382,
+      "source_path": "sub-MonkeyL-held-in-calib/sub-MonkeyL-held-in-calib_ses-20120924_behavior+ecephys.nwb",
+      "source_url": "https://api.dandiarchive.org/api/assets/13163b3c-95b7-4b0e-8181-72d7bd658e0b/download/",
+      "split_role": "development_calibration"
+    },
+    {
+      "acquisition_path": "payloads/dandi/000941/0.241029.1405/sub-MonkeyL-held-in-calib/sub-MonkeyL-held-in-calib_ses-20120926_behavior+ecephys.nwb",
+      "analysis_authorized": false,
+      "dataset_id": "falcon-m1",
+      "digest": "9c72512308194b93cc19b51733514eb9721152ffe4dd357ee93aabd4be5caa91",
+      "digest_algorithm": "sha256",
+      "payload_opened": false,
+      "size_bytes": 80268327,
+      "source_path": "sub-MonkeyL-held-in-calib/sub-MonkeyL-held-in-calib_ses-20120926_behavior+ecephys.nwb",
+      "source_url": "https://api.dandiarchive.org/api/assets/66b503dd-c311-42ce-983f-0810ed8c01ff/download/",
+      "split_role": "development_calibration"
+    },
+    {
+      "acquisition_path": "payloads/dandi/000941/0.241029.1405/sub-MonkeyL-held-in-calib/sub-MonkeyL-held-in-calib_ses-20120927_behavior+ecephys.nwb",
+      "analysis_authorized": false,
+      "dataset_id": "falcon-m1",
+      "digest": "2d2fdc9be5ccb7a47969894ff1da43a994da11bfff298353f94d489c4af37b3a",
+      "digest_algorithm": "sha256",
+      "payload_opened": false,
+      "size_bytes": 78481526,
+      "source_path": "sub-MonkeyL-held-in-calib/sub-MonkeyL-held-in-calib_ses-20120927_behavior+ecephys.nwb",
+      "source_url": "https://api.dandiarchive.org/api/assets/478c68a5-2434-428c-91f9-d678c8760dd6/download/",
+      "split_role": "development_calibration"
+    },
+    {
+      "acquisition_path": "payloads/dandi/000941/0.241029.1405/sub-MonkeyL-held-in-calib/sub-MonkeyL-held-in-calib_ses-20120928_behavior+ecephys.nwb",
+      "analysis_authorized": false,
+      "dataset_id": "falcon-m1",
+      "digest": "96e7f078c6acb89b802b6241a36b9c9e2d04df82c180a63354fd3f7e74357254",
+      "digest_algorithm": "sha256",
+      "payload_opened": false,
+      "size_bytes": 68337100,
+      "source_path": "sub-MonkeyL-held-in-calib/sub-MonkeyL-held-in-calib_ses-20120928_behavior+ecephys.nwb",
+      "source_url": "https://api.dandiarchive.org/api/assets/61dbe78b-58da-4089-b308-96378c5a95b9/download/",
+      "split_role": "development_calibration"
+    },
+    {
+      "acquisition_path": "payloads/dandi/000941/0.241029.1405/sub-MonkeyL-held-in-minival/sub-MonkeyL-held-in-minival_ses-20120924_behavior+ecephys.nwb",
+      "analysis_authorized": false,
+      "dataset_id": "falcon-m1",
+      "digest": "9b3c8d80c699bf123be10d9fbff6799923ee3f00e4de34a18e899d4a66ab136a",
+      "digest_algorithm": "sha256",
+      "payload_opened": false,
+      "size_bytes": 600470,
+      "source_path": "sub-MonkeyL-held-in-minival/sub-MonkeyL-held-in-minival_ses-20120924_behavior+ecephys.nwb",
+      "source_url": "https://api.dandiarchive.org/api/assets/ddd0a953-4515-414c-8298-8bcab813cbd0/download/",
+      "split_role": "non_primary_minival"
+    },
+    {
+      "acquisition_path": "payloads/dandi/000941/0.241029.1405/sub-MonkeyL-held-in-minival/sub-MonkeyL-held-in-minival_ses-20120926_behavior+ecephys.nwb",
+      "analysis_authorized": false,
+      "dataset_id": "falcon-m1",
+      "digest": "6fb0cdb4397a58d5a8187000194df83c10df54ef1f0b11f656b0ad96da365494",
+      "digest_algorithm": "sha256",
+      "payload_opened": false,
+      "size_bytes": 584940,
+      "source_path": "sub-MonkeyL-held-in-minival/sub-MonkeyL-held-in-minival_ses-20120926_behavior+ecephys.nwb",
+      "source_url": "https://api.dandiarchive.org/api/assets/63c004fa-8d41-45e9-a299-7d93430cf908/download/",
+      "split_role": "non_primary_minival"
+    },
+    {
+      "acquisition_path": "payloads/dandi/000941/0.241029.1405/sub-MonkeyL-held-in-minival/sub-MonkeyL-held-in-minival_ses-20120927_behavior+ecephys.nwb",
+      "analysis_authorized": false,
+      "dataset_id": "falcon-m1",
+      "digest": "037436d215f547228f36d9b8783c4d803169574cec61e3e315e4a3dee1799e88",
+      "digest_algorithm": "sha256",
+      "payload_opened": false,
+      "size_bytes": 748719,
+      "source_path": "sub-MonkeyL-held-in-minival/sub-MonkeyL-held-in-minival_ses-20120927_behavior+ecephys.nwb",
+      "source_url": "https://api.dandiarchive.org/api/assets/957bba0f-1554-44bd-a1f5-1871743dbeef/download/",
+      "split_role": "non_primary_minival"
+    },
+    {
+      "acquisition_path": "payloads/dandi/000941/0.241029.1405/sub-MonkeyL-held-in-minival/sub-MonkeyL-held-in-minival_ses-20120928_behavior+ecephys.nwb",
+      "analysis_authorized": false,
+      "dataset_id": "falcon-m1",
+      "digest": "31b277b158f495f63f880049450c2cd7d8acdd6f0e954887058d6304333453e3",
+      "digest_algorithm": "sha256",
+      "payload_opened": false,
+      "size_bytes": 599583,
+      "source_path": "sub-MonkeyL-held-in-minival/sub-MonkeyL-held-in-minival_ses-20120928_behavior+ecephys.nwb",
+      "source_url": "https://api.dandiarchive.org/api/assets/335c4811-f96e-4e8b-8865-40c2894ae000/download/",
+      "split_role": "non_primary_minival"
+    },
+    {
+      "acquisition_path": "payloads/dandi/000941/0.241029.1405/sub-MonkeyL-held-out-calib/sub-MonkeyL-held-out-calib_ses-20121004_behavior+ecephys.nwb",
+      "analysis_authorized": false,
+      "dataset_id": "falcon-m1",
+      "digest": "782c1fd090facfb3c50b6a85da8209ca3aea71f66bd4edc13d61fe4a55a3429d",
+      "digest_algorithm": "sha256",
+      "payload_opened": false,
+      "size_bytes": 2605922,
+      "source_path": "sub-MonkeyL-held-out-calib/sub-MonkeyL-held-out-calib_ses-20121004_behavior+ecephys.nwb",
+      "source_url": "https://api.dandiarchive.org/api/assets/1b2e1931-9b22-42bd-b947-a14bd2f81d1b/download/",
+      "split_role": "reserved_held_out_calibration_no_analysis"
+    },
+    {
+      "acquisition_path": "payloads/dandi/000941/0.241029.1405/sub-MonkeyL-held-out-calib/sub-MonkeyL-held-out-calib_ses-20121017_behavior+ecephys.nwb",
+      "analysis_authorized": false,
+      "dataset_id": "falcon-m1",
+      "digest": "8dd22c67500445ec1e0c11980475badbba9e960a05db16b78aaaad5502b3c652",
+      "digest_algorithm": "sha256",
+      "payload_opened": false,
+      "size_bytes": 2710214,
+      "source_path": "sub-MonkeyL-held-out-calib/sub-MonkeyL-held-out-calib_ses-20121017_behavior+ecephys.nwb",
+      "source_url": "https://api.dandiarchive.org/api/assets/0b466412-4fb5-4210-96a1-5d913f8e55b4/download/",
+      "split_role": "reserved_held_out_calibration_no_analysis"
+    },
+    {
+      "acquisition_path": "payloads/dandi/000941/0.241029.1405/sub-MonkeyL-held-out-calib/sub-MonkeyL-held-out-calib_ses-20121024_behavior+ecephys.nwb",
+      "analysis_authorized": false,
+      "dataset_id": "falcon-m1",
+      "digest": "bbeb6c7d66e2c2e9b76506021a6cf8800bc19021b6d1fd03c4eb6de71490bafb",
+      "digest_algorithm": "sha256",
+      "payload_opened": false,
+      "size_bytes": 3778095,
+      "source_path": "sub-MonkeyL-held-out-calib/sub-MonkeyL-held-out-calib_ses-20121024_behavior+ecephys.nwb",
+      "source_url": "https://api.dandiarchive.org/api/assets/3760e2e5-cb9f-40ae-8749-1b249d2e537d/download/",
+      "split_role": "reserved_held_out_calibration_no_analysis"
+    },
+    {
+      "acquisition_path": "payloads/zenodo/10694880/Online_Offline_Race.zip",
+      "analysis_authorized": false,
+      "dataset_id": "moabb-kumar2024",
+      "digest": "89f4befec61d2bb82d09c1b6b2f43f01",
+      "digest_algorithm": "md5",
+      "payload_opened": false,
+      "size_bytes": 4470654230,
+      "source_path": "Online_Offline_Race.zip",
+      "source_url": "https://zenodo.org/api/records/10694880/files/Online_Offline_Race.zip/content",
+      "split_role": "unopened_transfer_candidate"
+    },
+    {
+      "acquisition_path": "payloads/dandi/000127/0.220113.0359/sub-Han/sub-Han_desc-test_ecephys.nwb",
+      "analysis_authorized": false,
+      "dataset_id": "nlb-area2-bump",
+      "digest": "adde1de7bb83d36d93d0a524ccf4ac77cdf370ec826c3acc1d2fc16a21237617",
+      "digest_algorithm": "sha256",
+      "payload_opened": false,
+      "size_bytes": 492576,
+      "source_path": "sub-Han/sub-Han_desc-test_ecephys.nwb",
+      "source_url": "https://api.dandiarchive.org/api/assets/f907b288-a9b4-4c6e-9d66-6812f306e253/download/",
+      "split_role": "reserved_test_no_analysis"
+    },
+    {
+      "acquisition_path": "payloads/dandi/000127/0.220113.0359/sub-Han/sub-Han_desc-train_behavior+ecephys.nwb",
+      "analysis_authorized": false,
+      "dataset_id": "nlb-area2-bump",
+      "digest": "639b1a03ab813f96fec76681110a1634942476badc0fd4c93d406c24701f5db2",
+      "digest_algorithm": "sha256",
+      "payload_opened": false,
+      "size_bytes": 1822876234,
+      "source_path": "sub-Han/sub-Han_desc-train_behavior+ecephys.nwb",
+      "source_url": "https://api.dandiarchive.org/api/assets/ded26b6c-418d-43f5-8a37-dfd072c2dbd4/download/",
+      "split_role": "development_calibration"
+    },
+    {
+      "acquisition_path": "payloads/dandi/000130/0.241017.1448/sub-Haydn/sub-Haydn_desc-test_ecephys.nwb",
+      "analysis_authorized": false,
+      "dataset_id": "nlb-dmfc-rsg",
+      "digest": "4b4e9118d833876a9643dd38df1d3d0c53737811720705e5cfad50d6de0bec3a",
+      "digest_algorithm": "sha256",
+      "payload_opened": false,
+      "size_bytes": 1553584,
+      "source_path": "sub-Haydn/sub-Haydn_desc-test_ecephys.nwb",
+      "source_url": "https://api.dandiarchive.org/api/assets/a2c3ced1-2869-4483-aa19-8815c2d18c91/download/",
+      "split_role": "reserved_test_no_analysis"
+    },
+    {
+      "acquisition_path": "payloads/dandi/000130/0.241017.1448/sub-Haydn/sub-Haydn_desc-train_ecephys.nwb",
+      "analysis_authorized": false,
+      "dataset_id": "nlb-dmfc-rsg",
+      "digest": "6212aaee2c978d1cd53fbfb433d11f418ed27cd83017b8b2befa4a1d7add5198",
+      "digest_algorithm": "sha256",
+      "payload_opened": false,
+      "size_bytes": 14119912,
+      "source_path": "sub-Haydn/sub-Haydn_desc-train_ecephys.nwb",
+      "source_url": "https://api.dandiarchive.org/api/assets/c90cbccc-31a5-4815-88e6-822d8c5ca68c/download/",
+      "split_role": "development_calibration"
+    },
+    {
+      "acquisition_path": "payloads/dandi/000128/0.220113.0400/sub-Jenkins/sub-Jenkins_ses-full_desc-test_ecephys.nwb",
+      "analysis_authorized": false,
+      "dataset_id": "nlb-mc-maze",
+      "digest": "ad802feb85beb41660550ee9820ad42e9e591dd61c10d401d1cf2eab3ab5de10",
+      "digest_algorithm": "sha256",
+      "payload_opened": false,
+      "size_bytes": 3392688,
+      "source_path": "sub-Jenkins/sub-Jenkins_ses-full_desc-test_ecephys.nwb",
+      "source_url": "https://api.dandiarchive.org/api/assets/1bd112a4-5ec5-4033-ac30-d88e70e993d9/download/",
+      "split_role": "reserved_test_no_analysis"
+    },
+    {
+      "acquisition_path": "payloads/dandi/000128/0.220113.0400/sub-Jenkins/sub-Jenkins_ses-full_desc-train_behavior+ecephys.nwb",
+      "analysis_authorized": false,
+      "dataset_id": "nlb-mc-maze",
+      "digest": "a27f84f9c31f077011062fd99a6ced199fdf19e656151f056c3c6244a408a3c4",
+      "digest_algorithm": "sha256",
+      "payload_opened": false,
+      "size_bytes": 690612247,
+      "source_path": "sub-Jenkins/sub-Jenkins_ses-full_desc-train_behavior+ecephys.nwb",
+      "source_url": "https://api.dandiarchive.org/api/assets/26e85f09-39b7-480f-b337-278a8f034007/download/",
+      "split_role": "development_calibration"
+    },
+    {
+      "acquisition_path": "payloads/dandi/000138/0.220113.0407/sub-Jenkins/sub-Jenkins_ses-large_desc-test_ecephys.nwb",
+      "analysis_authorized": false,
+      "dataset_id": "nlb-mc-maze-large",
+      "digest": "c65e12e9f484653ec8d85b265fc7e0e93789fd5f760c6adddd54759ac48974f1",
+      "digest_algorithm": "sha256",
+      "payload_opened": false,
+      "size_bytes": 802352,
+      "source_path": "sub-Jenkins/sub-Jenkins_ses-large_desc-test_ecephys.nwb",
+      "source_url": "https://api.dandiarchive.org/api/assets/f42a7bd1-71f4-4972-84a7-2cd1dfbed8a1/download/",
+      "split_role": "reserved_test_no_analysis"
+    },
+    {
+      "acquisition_path": "payloads/dandi/000138/0.220113.0407/sub-Jenkins/sub-Jenkins_ses-large_desc-train_behavior+ecephys.nwb",
+      "analysis_authorized": false,
+      "dataset_id": "nlb-mc-maze-large",
+      "digest": "1188ddf5b822dd9ac49afb8916f4b42a85867613cf7f169d0b04a1d1aeecd700",
+      "digest_algorithm": "sha256",
+      "payload_opened": false,
+      "size_bytes": 148590536,
+      "source_path": "sub-Jenkins/sub-Jenkins_ses-large_desc-train_behavior+ecephys.nwb",
+      "source_url": "https://api.dandiarchive.org/api/assets/e67b57b2-e9ad-4d95-b9e3-1262997360dc/download/",
+      "split_role": "development_calibration"
+    },
+    {
+      "acquisition_path": "payloads/dandi/000139/0.220113.0408/sub-Jenkins/sub-Jenkins_ses-medium_desc-test_ecephys.nwb",
+      "analysis_authorized": false,
+      "dataset_id": "nlb-mc-maze-medium",
+      "digest": "4021be45ae55f3a8278d1dd6c1237a13d0f3972bed9bc2e543360403118a4a99",
+      "digest_algorithm": "sha256",
+      "payload_opened": false,
+      "size_bytes": 695928,
+      "source_path": "sub-Jenkins/sub-Jenkins_ses-medium_desc-test_ecephys.nwb",
+      "source_url": "https://api.dandiarchive.org/api/assets/ac554f8e-7008-4030-9640-6f1cf838a23c/download/",
+      "split_role": "reserved_test_no_analysis"
+    },
+    {
+      "acquisition_path": "payloads/dandi/000139/0.220113.0408/sub-Jenkins/sub-Jenkins_ses-medium_desc-train_behavior+ecephys.nwb",
+      "analysis_authorized": false,
+      "dataset_id": "nlb-mc-maze-medium",
+      "digest": "3852799f85f662f1cacadb0d758ba8fa0dc6cca318f46c9b131978adf1baffb6",
+      "digest_algorithm": "sha256",
+      "payload_opened": false,
+      "size_bytes": 76604764,
+      "source_path": "sub-Jenkins/sub-Jenkins_ses-medium_desc-train_behavior+ecephys.nwb",
+      "source_url": "https://api.dandiarchive.org/api/assets/7ef450a8-8684-42e2-8598-cd38ca2b2e50/download/",
+      "split_role": "development_calibration"
+    },
+    {
+      "acquisition_path": "payloads/dandi/000140/0.220113.0408/sub-Jenkins/sub-Jenkins_ses-small_desc-test_ecephys.nwb",
+      "analysis_authorized": false,
+      "dataset_id": "nlb-mc-maze-small",
+      "digest": "ca8a0bef5f189eafb9db1961d617e065cb461360718fde1c16a538922a6fa5fe",
+      "digest_algorithm": "sha256",
+      "payload_opened": false,
+      "size_bytes": 689312,
+      "source_path": "sub-Jenkins/sub-Jenkins_ses-small_desc-test_ecephys.nwb",
+      "source_url": "https://api.dandiarchive.org/api/assets/544a660e-a173-46f3-985a-60fd67e6ae1f/download/",
+      "split_role": "reserved_test_no_analysis"
+    },
+    {
+      "acquisition_path": "payloads/dandi/000140/0.220113.0408/sub-Jenkins/sub-Jenkins_ses-small_desc-train_behavior+ecephys.nwb",
+      "analysis_authorized": false,
+      "dataset_id": "nlb-mc-maze-small",
+      "digest": "dcaf3a524e2b2f65f163ee3b07789b8474bdfc6ca66098bc542ab93dff489884",
+      "digest_algorithm": "sha256",
+      "payload_opened": false,
+      "size_bytes": 29207528,
+      "source_path": "sub-Jenkins/sub-Jenkins_ses-small_desc-train_behavior+ecephys.nwb",
+      "source_url": "https://api.dandiarchive.org/api/assets/7821971e-c6a4-4568-8773-1bfa205c13f8/download/",
+      "split_role": "development_calibration"
+    },
+    {
+      "acquisition_path": "payloads/dandi/000129/0.241017.1444/sub-Indy/sub-Indy_desc-test_ecephys.nwb",
+      "analysis_authorized": false,
+      "dataset_id": "nlb-mc-rtt",
+      "digest": "7d5e2125fa3afc0fc170b0c867a920f85fabe0f1a751da5dcb49351ccd943add",
+      "digest_algorithm": "sha256",
+      "payload_opened": false,
+      "size_bytes": 1201344,
+      "source_path": "sub-Indy/sub-Indy_desc-test_ecephys.nwb",
+      "source_url": "https://api.dandiarchive.org/api/assets/648a7418-98e8-4413-ba97-3772dd325ecc/download/",
+      "split_role": "reserved_test_no_analysis"
+    },
+    {
+      "acquisition_path": "payloads/dandi/000129/0.241017.1444/sub-Indy/sub-Indy_desc-train_behavior+ecephys.nwb",
+      "analysis_authorized": false,
+      "dataset_id": "nlb-mc-rtt",
+      "digest": "2f78db62bd4d68b9bc737444f72bc2dfe475d7390dd7a54848aaf6a6a6ba8da5",
+      "digest_algorithm": "sha256",
+      "payload_opened": false,
+      "size_bytes": 49764168,
+      "source_path": "sub-Indy/sub-Indy_desc-train_behavior+ecephys.nwb",
+      "source_url": "https://api.dandiarchive.org/api/assets/2ae6bf3c-788b-4ece-8c01-4b4a5680b25b/download/",
+      "split_role": "development_calibration"
+    }
+  ],
+  "authority": {
+    "allowed_operations": [
+      "validate_committed_metadata",
+      "verify_external_acquisition_manifest_digest",
+      "compare_declared_asset_metadata_without_opening_payloads"
+    ],
+    "analysis_authority": "NONE",
+    "denied_operations": [
+      "open_or_parse_neural_payload",
+      "derive_channel_roster_from_payload",
+      "preprocess",
+      "fit_metric",
+      "fit_decoder",
+      "select_threshold",
+      "score_any_split",
+      "submit_held_out_evaluation",
+      "persist_result"
+    ],
+    "payload_access_authority": "NONE"
+  },
+  "datasets": [
+    {
+      "access": "OPEN",
+      "analysis_state": "BLOCKED_PENDING_SEPARATE_PREREGISTRATION_AND_AUTHORIZATION",
+      "channel_roster": {
+        "channel_ids": [],
+        "status": "UNINSPECTED_REQUIRED_BEFORE_ANALYSIS",
+        "unit": "neural_units_or_electrodes_as_source_declares"
+      },
+      "consent_and_use": "NONHUMAN_SOURCE_ETHICS_AND_ATTRIBUTION_APPLY",
+      "dataset_id": "falcon-m1",
+      "doi": "10.48324/dandi.000941/0.241029.1405",
+      "human_subject_data": false,
+      "intended_stage": "B3_CONFIRMATION_CANDIDATE",
+      "intended_use": "future session-drift and calibration analysis under a separate frozen authorization",
+      "leakage_risks": [
+        "held-out calibration leakage",
+        "minival leakage",
+        "session identity leakage",
+        "split-duplicated calibration content"
+      ],
+      "license": "CC-BY-4.0",
+      "modality": [
+        "multiunit_spiking",
+        "behavioral_kinematics",
+        "electromyography",
+        "NWB"
+      ],
+      "preprocessing": {
+        "description": "Source-distributed representation; no payload was parsed during intake.",
+        "payload_parsed": false,
+        "status": "SOURCE_PROVIDED_UNINSPECTED"
+      },
+      "session_structure": {
+        "cross_session_role": "HELD_IN_AND_HELD_OUT_CALIBRATION",
+        "declared_count": 7,
+        "identifiers": [
+          "20120924",
+          "20120926",
+          "20120927",
+          "20120928",
+          "20121004",
+          "20121017",
+          "20121024"
+        ]
+      },
+      "source_identifier": "DANDI:000941",
+      "source_platform": "DANDI",
+      "source_url": "https://dandiarchive.org/dandiset/000941/0.241029.1405",
+      "species": "Macaca mulatta",
+      "subject_structure": {
+        "count": 1,
+        "identifier_policy": "PUBLIC_NONHUMAN_SOURCE_PSEUDONYM",
+        "identifiers": [
+          "MonkeyL"
+        ]
+      },
+      "task": "reach_to_grasp",
+      "title": "FALCON Benchmark M1-A: primary motor cortex recordings in primate during reach-to-grasp task",
+      "version": "0.241029.1405"
+    },
+    {
+      "access": "OPEN",
+      "analysis_state": "BLOCKED_PENDING_SEPARATE_PREREGISTRATION_AND_AUTHORIZATION",
+      "channel_roster": {
+        "channel_ids": [],
+        "status": "UNINSPECTED_REQUIRED_BEFORE_ANALYSIS",
+        "unit": "neural_units_or_electrodes_as_source_declares"
+      },
+      "consent_and_use": "PUBLIC_HUMAN_DATA_LOCAL_MANAGEMENT_PLAN_REQUIRED",
+      "dataset_id": "moabb-kumar2024",
+      "doi": "10.5281/zenodo.10694880",
+      "human_subject_data": true,
+      "intended_stage": "B5_PROVISIONAL_TRANSFER_CANDIDATE",
+      "intended_use": "future noninvasive transfer only after a human-data plan and separate modality contract",
+      "leakage_risks": [
+        "subject leakage",
+        "session leakage",
+        "feedback-condition leakage",
+        "transfer-protocol group leakage"
+      ],
+      "license": "CC-BY-4.0",
+      "modality": [
+        "EEG",
+        "EOG",
+        "GDF_archive"
+      ],
+      "preprocessing": {
+        "description": "Source-distributed representation; no payload was parsed during intake.",
+        "payload_parsed": false,
+        "status": "SOURCE_PROVIDED_UNINSPECTED"
+      },
+      "session_structure": {
+        "cross_session_role": "MULTI_SESSION_UNASSIGNED",
+        "declared_count": 6,
+        "identifiers": []
+      },
+      "source_identifier": "Zenodo:10694880",
+      "source_platform": "Zenodo",
+      "source_url": "https://zenodo.org/records/10694880",
+      "species": "Homo sapiens",
+      "subject_structure": {
+        "count": 18,
+        "identifier_policy": "NO_PARTICIPANT_IDENTIFIERS_IN_GIT",
+        "identifiers": []
+      },
+      "task": "left_right_hand_motor_imagery_with_feedback",
+      "title": "Multi-Session longitudinal MI training dataset",
+      "version": "immutable-record-10694880"
+    },
+    {
+      "access": "OPEN",
+      "analysis_state": "BLOCKED_PENDING_SEPARATE_PREREGISTRATION_AND_AUTHORIZATION",
+      "channel_roster": {
+        "channel_ids": [],
+        "status": "UNINSPECTED_REQUIRED_BEFORE_ANALYSIS",
+        "unit": "neural_units_or_electrodes_as_source_declares"
+      },
+      "consent_and_use": "NONHUMAN_SOURCE_ETHICS_AND_ATTRIBUTION_APPLY",
+      "dataset_id": "nlb-area2-bump",
+      "doi": "10.48324/dandi.000127/0.220113.0359",
+      "human_subject_data": false,
+      "intended_stage": "B2_REPLICATION_CANDIDATE",
+      "intended_use": "future input-driven replication under a separate modality contract",
+      "leakage_risks": [
+        "source test asset leakage",
+        "perturbation-condition leakage",
+        "trial adjacency leakage"
+      ],
+      "license": "CC-BY-4.0",
+      "modality": [
+        "sorted_unit_spiking",
+        "behavioral_kinematics",
+        "mechanical_perturbation",
+        "NWB"
+      ],
+      "preprocessing": {
+        "description": "Source-distributed representation; no payload was parsed during intake.",
+        "payload_parsed": false,
+        "status": "SOURCE_PROVIDED_UNINSPECTED"
+      },
+      "session_structure": {
+        "cross_session_role": "NONE_SINGLE_SESSION",
+        "declared_count": 1,
+        "identifiers": [
+          "source_release_session"
+        ]
+      },
+      "source_identifier": "DANDI:000127",
+      "source_platform": "DANDI",
+      "source_url": "https://dandiarchive.org/dandiset/000127/0.220113.0359",
+      "species": "Macaca mulatta",
+      "subject_structure": {
+        "count": 1,
+        "identifier_policy": "PUBLIC_NONHUMAN_SOURCE_PSEUDONYM",
+        "identifiers": [
+          "Han"
+        ]
+      },
+      "task": "reaching_with_arm_perturbations",
+      "title": "Area2_Bump: macaque somatosensory area 2 spiking activity during reaching with perturbations",
+      "version": "0.220113.0359"
+    },
+    {
+      "access": "OPEN",
+      "analysis_state": "BLOCKED_PENDING_SEPARATE_PREREGISTRATION_AND_AUTHORIZATION",
+      "channel_roster": {
+        "channel_ids": [],
+        "status": "UNINSPECTED_REQUIRED_BEFORE_ANALYSIS",
+        "unit": "neural_units_or_electrodes_as_source_declares"
+      },
+      "consent_and_use": "NONHUMAN_SOURCE_ETHICS_AND_ATTRIBUTION_APPLY",
+      "dataset_id": "nlb-dmfc-rsg",
+      "doi": "10.48324/dandi.000130/0.241017.1448",
+      "human_subject_data": false,
+      "intended_stage": "B2_TRANSFER_CANDIDATE",
+      "intended_use": "future task-and-region transfer under a separate modality contract",
+      "leakage_risks": [
+        "source test asset leakage",
+        "interval-condition leakage",
+        "trial adjacency leakage"
+      ],
+      "license": "CC-BY-4.0",
+      "modality": [
+        "sorted_unit_spiking",
+        "timing_events",
+        "NWB"
+      ],
+      "preprocessing": {
+        "description": "Source-distributed representation; no payload was parsed during intake.",
+        "payload_parsed": false,
+        "status": "SOURCE_PROVIDED_UNINSPECTED"
+      },
+      "session_structure": {
+        "cross_session_role": "NONE_SINGLE_SESSION",
+        "declared_count": 1,
+        "identifiers": [
+          "source_release_session"
+        ]
+      },
+      "source_identifier": "DANDI:000130",
+      "source_platform": "DANDI",
+      "source_url": "https://dandiarchive.org/dandiset/000130/0.241017.1448",
+      "species": "Macaca mulatta",
+      "subject_structure": {
+        "count": 1,
+        "identifier_policy": "PUBLIC_NONHUMAN_SOURCE_PSEUDONYM",
+        "identifiers": [
+          "Haydn"
+        ]
+      },
+      "task": "ready_set_go_interval_reproduction",
+      "title": "DMFC_RSG: macaque dorsomedial frontal cortex spiking activity during time interval reproduction task",
+      "version": "0.241017.1448"
+    },
+    {
+      "access": "OPEN",
+      "analysis_state": "BLOCKED_PENDING_SEPARATE_PREREGISTRATION_AND_AUTHORIZATION",
+      "channel_roster": {
+        "channel_ids": [],
+        "status": "UNINSPECTED_REQUIRED_BEFORE_ANALYSIS",
+        "unit": "neural_units_or_electrodes_as_source_declares"
+      },
+      "consent_and_use": "NONHUMAN_SOURCE_ETHICS_AND_ATTRIBUTION_APPLY",
+      "dataset_id": "nlb-mc-maze",
+      "doi": "10.48324/dandi.000128/0.220113.0400",
+      "human_subject_data": false,
+      "intended_stage": "B2_PRIMARY_CANDIDATE",
+      "intended_use": "future observer-surface development under a separate frozen authorization",
+      "leakage_risks": [
+        "source test asset leakage",
+        "unit identity leakage",
+        "trial adjacency leakage"
+      ],
+      "license": "CC-BY-4.0",
+      "modality": [
+        "sorted_unit_spiking",
+        "behavioral_kinematics",
+        "NWB"
+      ],
+      "preprocessing": {
+        "description": "Source-distributed representation; no payload was parsed during intake.",
+        "payload_parsed": false,
+        "status": "SOURCE_PROVIDED_UNINSPECTED"
+      },
+      "session_structure": {
+        "cross_session_role": "NONE_SINGLE_SESSION",
+        "declared_count": 1,
+        "identifiers": [
+          "full"
+        ]
+      },
+      "source_identifier": "DANDI:000128",
+      "source_platform": "DANDI",
+      "source_url": "https://dandiarchive.org/dandiset/000128/0.220113.0400",
+      "species": "Macaca mulatta",
+      "subject_structure": {
+        "count": 1,
+        "identifier_policy": "PUBLIC_NONHUMAN_SOURCE_PSEUDONYM",
+        "identifiers": [
+          "Jenkins"
+        ]
+      },
+      "task": "delayed_center_out_reaching_with_maze_barriers",
+      "title": "MC_Maze: macaque primary motor and dorsal premotor cortex spiking activity during delayed reaching",
+      "version": "0.220113.0400"
+    },
+    {
+      "access": "OPEN",
+      "analysis_state": "BLOCKED_PENDING_SEPARATE_PREREGISTRATION_AND_AUTHORIZATION",
+      "channel_roster": {
+        "channel_ids": [],
+        "status": "UNINSPECTED_REQUIRED_BEFORE_ANALYSIS",
+        "unit": "neural_units_or_electrodes_as_source_declares"
+      },
+      "consent_and_use": "NONHUMAN_SOURCE_ETHICS_AND_ATTRIBUTION_APPLY",
+      "dataset_id": "nlb-mc-maze-large",
+      "doi": "10.48324/dandi.000138/0.220113.0407",
+      "human_subject_data": false,
+      "intended_stage": "B2_SCALING_CANDIDATE",
+      "intended_use": "future sample-size sensitivity analysis under a separate frozen authorization",
+      "leakage_risks": [
+        "source test asset leakage",
+        "shared animal and task with MC_Maze variants",
+        "trial adjacency leakage"
+      ],
+      "license": "CC-BY-4.0",
+      "modality": [
+        "sorted_unit_spiking",
+        "behavioral_kinematics",
+        "NWB"
+      ],
+      "preprocessing": {
+        "description": "Source-distributed representation; no payload was parsed during intake.",
+        "payload_parsed": false,
+        "status": "SOURCE_PROVIDED_UNINSPECTED"
+      },
+      "session_structure": {
+        "cross_session_role": "NONE_SINGLE_SESSION",
+        "declared_count": 1,
+        "identifiers": [
+          "large"
+        ]
+      },
+      "source_identifier": "DANDI:000138",
+      "source_platform": "DANDI",
+      "source_url": "https://dandiarchive.org/dandiset/000138/0.220113.0407",
+      "species": "Macaca mulatta",
+      "subject_structure": {
+        "count": 1,
+        "identifier_policy": "PUBLIC_NONHUMAN_SOURCE_PSEUDONYM",
+        "identifiers": [
+          "Jenkins"
+        ]
+      },
+      "task": "delayed_center_out_reaching_with_maze_barriers",
+      "title": "MC_Maze_Large: macaque primary motor and dorsal premotor cortex spiking activity during delayed reaching",
+      "version": "0.220113.0407"
+    },
+    {
+      "access": "OPEN",
+      "analysis_state": "BLOCKED_PENDING_SEPARATE_PREREGISTRATION_AND_AUTHORIZATION",
+      "channel_roster": {
+        "channel_ids": [],
+        "status": "UNINSPECTED_REQUIRED_BEFORE_ANALYSIS",
+        "unit": "neural_units_or_electrodes_as_source_declares"
+      },
+      "consent_and_use": "NONHUMAN_SOURCE_ETHICS_AND_ATTRIBUTION_APPLY",
+      "dataset_id": "nlb-mc-maze-medium",
+      "doi": "10.48324/dandi.000139/0.220113.0408",
+      "human_subject_data": false,
+      "intended_stage": "B2_SCALING_CANDIDATE",
+      "intended_use": "future sample-size sensitivity analysis under a separate frozen authorization",
+      "leakage_risks": [
+        "source test asset leakage",
+        "shared animal and task with MC_Maze variants",
+        "trial adjacency leakage"
+      ],
+      "license": "CC-BY-4.0",
+      "modality": [
+        "sorted_unit_spiking",
+        "behavioral_kinematics",
+        "NWB"
+      ],
+      "preprocessing": {
+        "description": "Source-distributed representation; no payload was parsed during intake.",
+        "payload_parsed": false,
+        "status": "SOURCE_PROVIDED_UNINSPECTED"
+      },
+      "session_structure": {
+        "cross_session_role": "NONE_SINGLE_SESSION",
+        "declared_count": 1,
+        "identifiers": [
+          "medium"
+        ]
+      },
+      "source_identifier": "DANDI:000139",
+      "source_platform": "DANDI",
+      "source_url": "https://dandiarchive.org/dandiset/000139/0.220113.0408",
+      "species": "Macaca mulatta",
+      "subject_structure": {
+        "count": 1,
+        "identifier_policy": "PUBLIC_NONHUMAN_SOURCE_PSEUDONYM",
+        "identifiers": [
+          "Jenkins"
+        ]
+      },
+      "task": "delayed_center_out_reaching_with_maze_barriers",
+      "title": "MC_Maze_Medium: macaque primary motor and dorsal premotor cortex spiking activity during delayed reaching",
+      "version": "0.220113.0408"
+    },
+    {
+      "access": "OPEN",
+      "analysis_state": "BLOCKED_PENDING_SEPARATE_PREREGISTRATION_AND_AUTHORIZATION",
+      "channel_roster": {
+        "channel_ids": [],
+        "status": "UNINSPECTED_REQUIRED_BEFORE_ANALYSIS",
+        "unit": "neural_units_or_electrodes_as_source_declares"
+      },
+      "consent_and_use": "NONHUMAN_SOURCE_ETHICS_AND_ATTRIBUTION_APPLY",
+      "dataset_id": "nlb-mc-maze-small",
+      "doi": "10.48324/dandi.000140/0.220113.0408",
+      "human_subject_data": false,
+      "intended_stage": "B2_SCALING_CANDIDATE",
+      "intended_use": "future sample-size sensitivity analysis under a separate frozen authorization",
+      "leakage_risks": [
+        "source test asset leakage",
+        "shared animal and task with MC_Maze variants",
+        "trial adjacency leakage"
+      ],
+      "license": "CC-BY-4.0",
+      "modality": [
+        "sorted_unit_spiking",
+        "behavioral_kinematics",
+        "NWB"
+      ],
+      "preprocessing": {
+        "description": "Source-distributed representation; no payload was parsed during intake.",
+        "payload_parsed": false,
+        "status": "SOURCE_PROVIDED_UNINSPECTED"
+      },
+      "session_structure": {
+        "cross_session_role": "NONE_SINGLE_SESSION",
+        "declared_count": 1,
+        "identifiers": [
+          "small"
+        ]
+      },
+      "source_identifier": "DANDI:000140",
+      "source_platform": "DANDI",
+      "source_url": "https://dandiarchive.org/dandiset/000140/0.220113.0408",
+      "species": "Macaca mulatta",
+      "subject_structure": {
+        "count": 1,
+        "identifier_policy": "PUBLIC_NONHUMAN_SOURCE_PSEUDONYM",
+        "identifiers": [
+          "Jenkins"
+        ]
+      },
+      "task": "delayed_center_out_reaching_with_maze_barriers",
+      "title": "MC_Maze_Small: macaque primary motor and dorsal premotor cortex spiking activity during delayed reaching",
+      "version": "0.220113.0408"
+    },
+    {
+      "access": "OPEN",
+      "analysis_state": "BLOCKED_PENDING_SEPARATE_PREREGISTRATION_AND_AUTHORIZATION",
+      "channel_roster": {
+        "channel_ids": [],
+        "status": "UNINSPECTED_REQUIRED_BEFORE_ANALYSIS",
+        "unit": "neural_units_or_electrodes_as_source_declares"
+      },
+      "consent_and_use": "NONHUMAN_SOURCE_ETHICS_AND_ATTRIBUTION_APPLY",
+      "dataset_id": "nlb-mc-rtt",
+      "doi": "10.48324/dandi.000129/0.241017.1444",
+      "human_subject_data": false,
+      "intended_stage": "B2_REPLICATION_CANDIDATE",
+      "intended_use": "future less-stereotyped reaching replication under a separate frozen authorization",
+      "leakage_risks": [
+        "source test asset leakage",
+        "temporal dependence leakage",
+        "target-sequence leakage"
+      ],
+      "license": "CC-BY-4.0",
+      "modality": [
+        "sorted_unit_spiking",
+        "behavioral_kinematics",
+        "NWB"
+      ],
+      "preprocessing": {
+        "description": "Source-distributed representation; no payload was parsed during intake.",
+        "payload_parsed": false,
+        "status": "SOURCE_PROVIDED_UNINSPECTED"
+      },
+      "session_structure": {
+        "cross_session_role": "NONE_SINGLE_SESSION",
+        "declared_count": 1,
+        "identifiers": [
+          "source_release_session"
+        ]
+      },
+      "source_identifier": "DANDI:000129",
+      "source_platform": "DANDI",
+      "source_url": "https://dandiarchive.org/dandiset/000129/0.241017.1444",
+      "species": "Macaca mulatta",
+      "subject_structure": {
+        "count": 1,
+        "identifier_policy": "PUBLIC_NONHUMAN_SOURCE_PSEUDONYM",
+        "identifiers": [
+          "Indy"
+        ]
+      },
+      "task": "self_paced_random_target_reaching",
+      "title": "MC_RTT: macaque motor cortex spiking activity during self-paced reaching",
+      "version": "0.241017.1444"
+    }
+  ],
+  "deferred_datasets": [
+    {
+      "analysis_authorized": false,
+      "dataset_id": "falcon-m2",
+      "payload_downloaded": false,
+      "reason": "no published immutable DANDI version and draft metadata conflicts with its asset inventory",
+      "source_identifier": "DANDI:000953/draft",
+      "status": "INVALID_MUTABLE_DRAFT"
+    },
+    {
+      "analysis_authorized": false,
+      "dataset_id": "falcon-h1",
+      "payload_downloaded": false,
+      "reason": "explicit DUA acceptance and a human-data management plan are required before payload acquisition",
+      "source_identifier": "DANDI:000954/draft",
+      "status": "INVALID_MUTABLE_HUMAN_DATA_DRAFT_WITH_DUA"
+    }
+  ],
+  "evidence_policy": {
+    "claim_ceiling": "NO_EMPIRICAL_BCI_CLAIM",
+    "clinical_closed_loop_or_safety_claims": "PROHIBITED",
+    "evidence_class": "SOURCE_SNAPSHOT_METADATA_ONLY",
+    "payload_embedded": false,
+    "scientific_claim_authority": "NONE"
+  },
+  "manifest_id": "bci-public-candidate-manifest-v0.1",
+  "phase": "B0_DATASET_INTAKE_METADATA_ONLY",
+  "schema_uri": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/bci-dataset-manifest-v0.1.schema.json",
+  "schema_version": "0.1",
+  "split_policy": {
+    "all_analysis_requires_separate_authorization": true,
+    "all_roles_unconsumed": true,
+    "reserved_role_access": "DENIED",
+    "roles": [
+      "development_calibration",
+      "non_primary_minival",
+      "reserved_held_out_calibration_no_analysis",
+      "reserved_test_no_analysis",
+      "unopened_transfer_candidate"
+    ],
+    "subject_session_separation_required": true
+  },
+  "status": "FROZEN_SOURCE_INTAKE_CONTRACT",
+  "storage_binding": {
+    "acquisition_manifest_relative_path": "acquisition-manifest-v0.1.json",
+    "acquisition_manifest_sha256": "c897999bfe32a169453926bf816fc13eabb9fc837229534aac2611e732447a41",
+    "expected_asset_count": 26,
+    "expected_dataset_count": 9,
+    "expected_total_bytes": 7623049681,
+    "outside_git_required": true,
+    "payload_relative_root": "payloads",
+    "required_root_basename": "public-candidates",
+    "root_environment_variable": "NEURAL_OBSERVATORY_DATA_ROOT"
+  }
+}

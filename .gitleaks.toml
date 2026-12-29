@@ -1,0 +1,12 @@
+title = "Neural Observatory gitleaks configuration"
+
+[extend]
+useDefault = true
+
+# False positive: `key_fingerprint_sha256` field name in B0.20 conformance JSON.
+[allowlist]
+description = "False positive: key_fingerprint_sha256 field in B0.20 conformance contract"
+regexTarget = "match"
+regexes = [
+  'key_fingerprint_sha256',
+]

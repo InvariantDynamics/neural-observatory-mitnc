@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-runtime-preflight-receipt-v0.1.schema.json",
+  "title": "Neural Observatory B0.17 read-only development runtime preflight receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_uri",
+    "schema_version",
+    "contract_id",
+    "contract_sha256",
+    "status",
+    "preflight_id",
+    "run_bound",
+    "run_id",
+    "source_repository",
+    "runtime",
+    "provider",
+    "capacity",
+    "output_root",
+    "checks",
+    "run_blockers",
+    "read_only",
+    "receipt_persisted",
+    "development_split_consumed",
+    "reserved_splits_consumed",
+    "execution_ready",
+    "execution_command_available",
+    "evidence_class",
+    "scientific_claim_authority",
+    "content_sha256"
+  ],
+  "properties": {
+    "schema_uri": {"const": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-runtime-preflight-receipt-v0.1.schema.json"},
+    "schema_version": {"const": "0.1"},
+    "contract_id": {"const": "b0-development-runtime-preflight-conformance-v0.1"},
+    "contract_sha256": {"$ref": "#/$defs/sha256"},
+    "status": {"enum": ["PREFLIGHT_CONFORMANCE_PASS_RUN_NOT_AUTHORIZED", "PREFLIGHT_CONFORMANCE_FAIL_RUN_NOT_AUTHORIZED"]},
+    "preflight_id": {"const": "b0-17-read-only-conformance"},
+    "run_bound": {"const": false},
+    "run_id": {"type": "null"},
+    "source_repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["root", "origin", "branch", "head_revision", "working_tree_clean", "clean_revision_receipt_issued"],
+      "properties": {
+        "root": {"type": "string", "minLength": 1},
+        "origin": {"type": "string", "minLength": 1},
+        "branch": {"type": "string", "minLength": 1},
+        "head_revision": {"$ref": "#/$defs/gitSha"},
+        "working_tree_clean": {"type": "boolean"},
+        "clean_revision_receipt_issued": {"const": false}
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["python_implementation", "python_version", "system", "machine", "logical_cpu_count", "physical_memory_bytes"],
+      "properties": {
+        "python_implementation": {"type": "string", "minLength": 1},
+        "python_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+"},
+        "system": {"type": "string", "minLength": 1},
+        "machine": {"type": "string", "minLength": 1},
+        "logical_cpu_count": {"type": "integer", "minimum": 0},
+        "physical_memory_bytes": {"type": "integer", "minimum": 0}
+      }
+    },
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository_root", "owner_repository", "reference_revision", "implementation_sha256", "protocol_file_sha256", "protocol_canonical_sha256", "exact_revision_verified", "provider_executed", "verification_error"],
+      "properties": {
+        "repository_root": {"type": "string", "minLength": 1},
+        "owner_repository": {"type": "string", "minLength": 1},
+        "reference_revision": {"$ref": "#/$defs/gitSha"},
+        "implementation_sha256": {"$ref": "#/$defs/sha256"},
+        "protocol_file_sha256": {"$ref": "#/$defs/sha256"},
+        "protocol_canonical_sha256": {"$ref": "#/$defs/sha256"},
+        "exact_revision_verified": {"type": "boolean"},
+        "provider_executed": {"const": false},
+        "verification_error": {"type": ["string", "null"]}
+      }
+    },
+    "capacity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["classification", "estimated_peak_working_set_bytes", "minimum_physical_memory_bytes", "estimated_output_and_temp_bytes", "minimum_output_free_bytes", "observed_physical_memory_bytes", "observed_output_free_bytes", "guardrails_passed", "empirically_benchmarked"],
+      "properties": {
+        "classification": {"const": "TOPOLOGY_DERIVED_CONSERVATIVE_ADMISSION_GUARDRAIL_NOT_BENCHMARK"},
+        "estimated_peak_working_set_bytes": {"type": "integer", "minimum": 1},
+        "minimum_physical_memory_bytes": {"type": "integer", "minimum": 1},
+        "estimated_output_and_temp_bytes": {"type": "integer", "minimum": 1},
+        "minimum_output_free_bytes": {"type": "integer", "minimum": 1},
+        "observed_physical_memory_bytes": {"type": "integer", "minimum": 0},
+        "observed_output_free_bytes": {"type": "integer", "minimum": 0},
+        "guardrails_passed": {"type": "boolean"},
+        "empirically_benchmarked": {"const": false}
+      }
+    },
+    "output_root": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resolved_path", "exists", "is_directory", "is_symlink", "outside_repository", "permission_precheck_passed", "filesystem_device", "atomic_publish_capability" , "unchanged_during_preflight"],
+      "properties": {
+        "resolved_path": {"type": "string", "minLength": 1},
+        "exists": {"const": true},
+        "is_directory": {"const": true},
+        "is_symlink": {"const": false},
+        "outside_repository": {"const": true},
+        "permission_precheck_passed": {"type": "boolean"},
+        "filesystem_device": {"type": "integer", "minimum": 0},
+        "atomic_publish_capability": {"const": "NOT_PROBED_READ_ONLY"},
+        "unchanged_during_preflight": {"type": "boolean"}
+      }
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 13,
+      "maxItems": 13,
+      "uniqueItems": true,
+      "prefixItems": [
+        {"$ref": "#/$defs/sourceOriginCheck"},
+        {"$ref": "#/$defs/sourceBranchCheck"},
+        {"$ref": "#/$defs/sourceCleanlinessCheck"},
+        {"$ref": "#/$defs/pythonImplementationCheck"},
+        {"$ref": "#/$defs/pythonVersionCheck"},
+        {"$ref": "#/$defs/runtimeSystemCheck"},
+        {"$ref": "#/$defs/logicalCpuCheck"},
+        {"$ref": "#/$defs/physicalMemoryCheck"},
+        {"$ref": "#/$defs/providerIdentityCheck"},
+        {"$ref": "#/$defs/outputPermissionCheck"},
+        {"$ref": "#/$defs/outputFreeBytesCheck"},
+        {"$ref": "#/$defs/outputMutationCheck"},
+        {"$ref": "#/$defs/atomicPublishCheck"}
+      ],
+      "items": false
+    },
+    "run_blockers": {"type": "array", "minItems": 3, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "read_only": {"const": true},
+    "receipt_persisted": {"const": false},
+    "development_split_consumed": {"const": false},
+    "reserved_splits_consumed": {"const": false},
+    "execution_ready": {"const": false},
+    "execution_command_available": {"const": false},
+    "evidence_class": {"const": "E1_READ_ONLY_PREFLIGHT_CONFORMANCE_ONLY"},
+    "scientific_claim_authority": {"const": "NONE"},
+    "content_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "gitSha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["check_id", "status", "detail"],
+      "properties": {
+        "check_id": {"type": "string", "minLength": 1},
+        "status": {"enum": ["PASS", "FAIL", "BLOCKED_FOR_RUN", "NOT_PROBED_READ_ONLY"]},
+        "detail": {"type": "string", "minLength": 1}
+      }
+    },
+    "sourceOriginCheck": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"check_id": {"const": "source_repository_origin"}}}]},
+    "sourceBranchCheck": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"check_id": {"const": "source_repository_branch"}}}]},
+    "sourceCleanlinessCheck": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"check_id": {"const": "source_repository_cleanliness"}}}]},
+    "pythonImplementationCheck": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"check_id": {"const": "python_implementation"}}}]},
+    "pythonVersionCheck": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"check_id": {"const": "python_version"}}}]},
+    "runtimeSystemCheck": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"check_id": {"const": "runtime_system"}}}]},
+    "logicalCpuCheck": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"check_id": {"const": "logical_cpu_count"}}}]},
+    "physicalMemoryCheck": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"check_id": {"const": "physical_memory_guardrail"}}}]},
+    "providerIdentityCheck": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"check_id": {"const": "exact_provider_identity"}}}]},
+    "outputPermissionCheck": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"check_id": {"const": "output_root_permission_precheck"}}}]},
+    "outputFreeBytesCheck": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"check_id": {"const": "output_root_free_byte_guardrail"}}}]},
+    "outputMutationCheck": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"check_id": {"const": "output_root_mutation_sentinel"}}}]},
+    "atomicPublishCheck": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"check_id": {"const": "atomic_publish_capability"}, "status": {"const": "NOT_PROBED_READ_ONLY"}}}]}
+  }
+}

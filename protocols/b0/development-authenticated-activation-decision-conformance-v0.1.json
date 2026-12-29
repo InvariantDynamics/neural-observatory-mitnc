@@ -1,0 +1,181 @@
+{
+  "schema_uri": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-authenticated-activation-decision-conformance-v0.1.schema.json",
+  "schema_version": "0.1",
+  "contract_id": "b0-development-authenticated-activation-decision-conformance-v0.1",
+  "status": "FROZEN_INVENTED_AUTHENTICATED_DECISION_PERSISTENCE_AND_SINGLE_USE_AUTHORIZATION_CONFORMANCE",
+  "phase": "B0.20_AUTHENTICATED_DECISION_PERSISTENCE_NO_ACTUAL_AUTHORITY",
+  "bindings": {
+    "activation_conformance_contract": {
+      "path": "protocols/b0/development-pilot-activation-receipt-conformance-v0.1.json",
+      "sha256": "37342196128dfc7f20c93e4f200333d895f6ddaa980373584447935bd4a1ea55"
+    },
+    "activation_request_schema": {
+      "path": "protocols/schemas/development-pilot-activation-request-v0.1.schema.json",
+      "sha256": "096f8b5bef5928906f9108151d1fcc4264d883df09ad8479bc38933e9b3a5f95"
+    },
+    "activation_decision_schema": {
+      "path": "protocols/schemas/development-pilot-activation-decision-v0.1.schema.json",
+      "sha256": "6eb2b89afcb28b1ac9b3aab22b1dc7fd3cf4bdd400082e5f4cb8eb09d8a18ddb"
+    },
+    "run_bound_preflight_contract": {
+      "path": "protocols/b0/development-run-bound-preflight-lifecycle-conformance-v0.1.json",
+      "sha256": "237edbb460ce6e3277843f414a94c0bd5322445bfabfbd2869cb80b8e584adeb"
+    },
+    "run_bound_preflight_receipt_schema": {
+      "path": "protocols/schemas/development-run-bound-preflight-receipt-v0.1.schema.json",
+      "sha256": "9cc89918bae1d5d237302f9d870f67d376925cfe967ed6994298918f14a7c7b2"
+    },
+    "result_package_schema": {
+      "path": "protocols/schemas/development-pilot-result-package-v0.1.schema.json",
+      "sha256": "b02409deb472b24786153c5d6da8bca6a4add3c9ae16ee79656222bd3bae250e"
+    },
+    "authenticated_decision_envelope_schema": {
+      "path": "protocols/schemas/development-authenticated-activation-decision-envelope-v0.1.schema.json",
+      "sha256": "d673b332e024e5bcc0fe38b5674be8a16c9ce79f0a5c7fc52343b902b43f8de9"
+    },
+    "authenticated_decision_lifecycle_event_schema": {
+      "path": "protocols/schemas/development-authenticated-activation-decision-lifecycle-event-v0.1.schema.json",
+      "sha256": "6a6b5b4d34222a0ef7e9ab4d01906d4f7aa8f155b1a423b00b2bdc25724eac2f"
+    }
+  },
+  "invented_fixture": {
+    "fixture_id": "b0-20-invented-authenticated-decision-persistence-v0.1",
+    "envelope_id": "b0-20-invented-authenticated-decision-envelope",
+    "decision_id": "b0-18-invented-activation-decision",
+    "decision_sha256": "26f18abd204391c6c82c85a0818a02c1ad79564c902e49e0be2434edb9bcb7c1",
+    "run_bound_receipt_id": "b0-19-invented-run-bound-preflight-receipt",
+    "run_bound_receipt_sha256": "ca7d1cc0d01e1529546ea0918ff81d5ab4560bb492dcd5b0c28917c1b2b55232",
+    "run_id": "b0-19-invented-run",
+    "claimed_operator_id": "invented-b0-20-authenticating-operator",
+    "lifecycle_actor_id": "invented-b0-20-lifecycle-actor",
+    "credential_id": "b0-20-public-invented-test-credential",
+    "key_id": "b0-20-public-invented-test-key-v0.1",
+    "key_fingerprint_sha256": "e2c8580a206109dcb216d3ffe319801e5a50abdd9e60828e2310e654b3279eab",
+    "token_id": "b0-20-invented-single-use-conformance-token",
+    "authenticated_at_utc": "2000-01-01T00:02:30Z",
+    "valid_from_utc": "2000-01-01T00:02:30Z",
+    "valid_until_utc": "2000-01-01T00:04:30Z",
+    "consumed_at_utc": "2000-01-01T00:03:00Z",
+    "revoked_at_utc": "2000-01-01T00:03:30Z",
+    "envelope_filename": "b0-20-invented-authenticated-decision.json",
+    "terminal_event_filename": "b0-20-invented-authenticated-decision.terminal.json",
+    "envelope_class": "INVENTED_AUTHENTICATED_DECISION_CONFORMANCE_FIXTURE",
+    "actual_decision_issued": false,
+    "actual_identity_verified": false,
+    "actual_authority_effective": false
+  },
+  "authentication_policy": {
+    "algorithm": "HMAC-SHA256",
+    "credential_class": "PUBLIC_INVENTED_TEST_KEY_NOT_A_SECRET",
+    "key_material_committed_as_secret": false,
+    "public_invented_key_is_security_credential": false,
+    "exact_decision_digest_bound": true,
+    "exact_run_bound_receipt_digest_bound": true,
+    "constant_time_mac_comparison_required": true,
+    "tamper_behavior": "REJECT_FAIL_CLOSED",
+    "wrong_key_behavior": "REJECT_FAIL_CLOSED",
+    "actual_operator_authentication_provided": false,
+    "identity_assurance": "NONE",
+    "non_repudiation_provided": false,
+    "production_key_management_status": "OUTSIDE_B0_20_SCOPE"
+  },
+  "persistence_policy": {
+    "allowed_store": "CALLER_SUPPLIED_EXISTING_EXTERNAL_TEMPORARY_DIRECTORY_OUTSIDE_REPOSITORY",
+    "repository_internal_writes_authorized": false,
+    "symbolic_link_store_authorized": false,
+    "destination_mode_octal": "0600",
+    "atomic_publication": "SAME_DIRECTORY_TEMPORARY_FILE_FSYNC_HARD_LINK_NO_CLOBBER_DIRECTORY_FSYNC_POST_VERIFY",
+    "overwrite_authorized": false,
+    "post_publish_byte_and_digest_verification_required": true,
+    "unverified_publish_cleanup_required": true,
+    "envelope_persisted": true,
+    "lifecycle_terminal_event_persisted": true,
+    "actual_activation_decision_persisted": false,
+    "actual_result_persisted": false
+  },
+  "lifecycle_policy": {
+    "token_states": ["PERSISTED_UNUSED", "CONSUMED", "REVOKED", "EXPIRED"],
+    "initial_state": "PERSISTED_UNUSED",
+    "allowed_persisted_transitions": ["PERSISTED_UNUSED_TO_CONSUMED", "PERSISTED_UNUSED_TO_REVOKED"],
+    "terminal_marker_shared_by_all_transitions": true,
+    "persistent_atomicity_mechanism": "ONE_SHARED_TERMINAL_EVENT_FILE_PUBLISHED_BY_HARD_LINK_NO_CLOBBER",
+    "duplicate_or_competing_transition_behavior": "REJECT_FAIL_CLOSED",
+    "freshness_required": true,
+    "expired_token_behavior": "REJECT_WITHOUT_PERSISTING_TERMINAL_EVENT",
+    "consumption_means_invented_conformance_token_only": true,
+    "consumption_does_not_mean_dataset_split_consumption": true,
+    "automatic_retry": false
+  },
+  "activation_effect": {
+    "resolved_implementation_prerequisite": "prospective_authenticated_activation_decision_persistence_and_single_use_authorization_conformance_not_implemented",
+    "remaining_B0_13_blockers_after_B0_20": [
+      "run_bound_preflight_receipt_not_issued",
+      "execution_authorization_not_granted",
+      "result_retention_not_authorized"
+    ],
+    "actual_run_bound_receipt_present": false,
+    "actual_activation_request_present": false,
+    "actual_activation_decision_present": false,
+    "actual_retention_grant_present": false,
+    "execution_ready": false,
+    "execution_command_available": false,
+    "development_split_consumed": false,
+    "reserved_splits_consumed": false
+  },
+  "authority": {
+    "execution_authority": "INVENTED_AUTHENTICATED_DECISION_PERSISTENCE_AND_SINGLE_USE_TOKEN_CONFORMANCE_ONLY",
+    "allowed_operations": [
+      "validate_B0_20_contract_and_bound_schemas",
+      "build_one_deterministic_invented_authenticated_decision_envelope",
+      "authenticate_exact_invented_envelope_with_public_invented_test_key",
+      "verify_invented_envelope_mac_binding_and_claim_ceiling",
+      "atomically_persist_exact_invented_envelope_in_external_temporary_store",
+      "atomically_persist_one_consumed_or_revoked_terminal_event",
+      "exercise_concurrent_single_use_and_competing_transition_rejection",
+      "exercise_tamper_wrong_key_no_clobber_and_crash_cleanup_controls",
+      "emit_one_ephemeral_aggregate_only_conformance_result"
+    ],
+    "denied_operations": [
+      "use_or_store_actual_credentials_or_secrets",
+      "authenticate_or_impersonate_actual_operator",
+      "construct_issue_or_persist_actual_run_bound_preflight_receipt",
+      "submit_actual_development_pilot_activation_request",
+      "issue_approve_deny_or_persist_actual_activation_decision",
+      "grant_execution_or_result_retention_authority",
+      "write_inside_repository_or_non_temporary_production_store",
+      "generate_any_development_surface",
+      "execute_metric_provider_or_decoder",
+      "run_complete_12_seed_development_pilot",
+      "write_or_retain_development_pilot_result",
+      "consume_any_dataset_split",
+      "select_threshold_or_compute_significance",
+      "score_calibration_primary_or_replication",
+      "claim_scientific_B1_neuroscience_BCI_clinical_OFS_or_cross_domain_support"
+    ]
+  },
+  "output_policy": {
+    "persistent_conformance_outputs": ["EXACT_INVENTED_AUTHENTICATED_ENVELOPE", "ONE_EXACT_INVENTED_TERMINAL_EVENT"],
+    "persistent_output_location": "EXTERNAL_TEMPORARY_STORE_ONLY",
+    "conformance_result_location": "IN_MEMORY_ONLY",
+    "actual_authorization_receipt_embedded": false,
+    "raw_observations_embedded": false,
+    "latent_states_embedded": false,
+    "task_target_samples_embedded": false,
+    "features_predictions_or_model_parameters_embedded": false,
+    "scientific_claim_ready": false
+  },
+  "evidence_policy": {
+    "evidence_class": "E1_INVENTED_AUTHENTICATED_DECISION_PERSISTENCE_AND_SINGLE_USE_AUTHORIZATION_CONFORMANCE_ONLY",
+    "scientific_claim_authority": "NONE",
+    "claim_ceiling": "PUBLIC_INVENTED_HMAC_BINDING_EXTERNAL_ATOMIC_PERSISTENCE_AND_SINGLE_USE_TOKEN_ONLY_NO_IDENTITY_ACTUAL_AUTHORIZATION_RETENTION_PILOT_OR_SCIENTIFIC_EVIDENCE",
+    "authorization_is_scientific_evidence": false,
+    "runtime_performance_support": "NOT_BENCHMARKED",
+    "primary_incremental_prediction_support": "NOT_EXECUTED",
+    "B1_support": "NOT_AUTHORIZED",
+    "neuroscience_support": "NOT_AUTHORIZED",
+    "BCI_support": "NOT_AUTHORIZED",
+    "clinical_support": "NOT_AUTHORIZED",
+    "OFS_general_support": "NOT_AUTHORIZED",
+    "cross_domain_support": "NOT_AUTHORIZED"
+  }
+}

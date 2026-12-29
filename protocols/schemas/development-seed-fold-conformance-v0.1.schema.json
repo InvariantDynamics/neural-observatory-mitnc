@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-seed-fold-conformance-v0.1.schema.json",
+  "title": "Neural Observatory B0.11 two-seed fold construction conformance contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_uri", "schema_version", "contract_id", "status", "phase", "bindings", "sentinel_scope", "row_manifest", "fold_policy", "eligibility_policy", "permutation_policy", "validation", "authority", "output_policy", "evidence_policy"],
+  "properties": {
+    "schema_uri": {"const": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-seed-fold-conformance-v0.1.schema.json"},
+    "schema_version": {"const": "0.1"},
+    "contract_id": {"const": "b0-development-seed-fold-conformance-v0.1"},
+    "status": {"const": "FROZEN_TWO_SEED_FOLD_CONFORMANCE_CONTRACT"},
+    "phase": {"const": "B0.11_TWO_SEED_FOLD_CONSTRUCTION_CONFORMANCE_ONLY"},
+    "bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["split_manifest", "pilot_preregistration", "degradation_matrix_contract"],
+      "properties": {
+        "split_manifest": {"$ref": "#/$defs/artifactBinding"},
+        "pilot_preregistration": {"$ref": "#/$defs/artifactBinding"},
+        "degradation_matrix_contract": {"$ref": "#/$defs/artifactBinding"}
+      }
+    },
+    "sentinel_scope": {"const": {
+      "role": "development",
+      "seeds": [1101, 1102],
+      "surface_steps": 96,
+      "analysis_artifacts": "degradation_artifacts_only",
+      "artifact_count_per_seed": 22,
+      "decoder_families": ["ridge_linear", "kalman_filter"],
+      "structural_metrics": ["projection_shadow_fidelity", "local_geodesic_distortion", "distinguishability_collapse_rate"],
+      "row_count_per_seed": 44,
+      "total_row_manifest_count": 88,
+      "complete_pilot": false
+    }},
+    "row_manifest": {"const": {
+      "source": "canonical_B0.2_surface_metadata_and_frozen_B0.10_eligibility_policy_only",
+      "join_keys": ["source_seed", "source_generation_payload_sha256", "observer_artifact_id", "decoder_family"],
+      "artifact_condition_keys": ["degradation_kind", "degradation_level", "decoder_family"],
+      "included_fields": ["source_seed", "source_generation_payload_sha256", "observer_artifact_id", "degradation_kind", "degradation_level", "decoder_family", "metric_eligibility"],
+      "excluded_fields": ["feature_values", "decoder_outcomes", "control_outcomes", "observations", "latent_states", "task_targets", "predictions", "model_parameters", "formal_reports"],
+      "duplicate_join_key_behavior": "ABSTAIN_WITHOUT_FOLD_MANIFESTS"
+    }},
+    "fold_policy": {"const": {
+      "comparison_unit": "one_structural_metric_x_one_decoder_family",
+      "construction": "leave_one_authorized_seed_out",
+      "authorized_fold_count": 2,
+      "expected_metric_decoder_comparisons": 6,
+      "expected_fold_manifest_count": 12,
+      "training_seed_count_per_fold": 1,
+      "holdout_seed_count_per_fold": 1,
+      "comparison_rows": "M0_and_M1_would_use_identical_metric_specific_complete_case_records",
+      "training_holdout_seed_overlap": "FORBIDDEN",
+      "training_holdout_join_key_overlap": "FORBIDDEN",
+      "artifact_condition_policy": "eligible_condition_sets_must_match_between_authorized_seeds",
+      "meta_model_fit": "FORBIDDEN",
+      "fold_loss": "NOT_COMPUTED",
+      "estimand": "ABSTAIN_INSUFFICIENT_TRAINING_SEEDS",
+      "preregistered_training_seed_requirement": 11
+    }},
+    "eligibility_policy": {"const": {
+      "projection_shadow_fidelity": {"eligible_artifacts_per_seed": 22, "eligible_rows_per_seed": 44, "abstained_rows_per_seed": 0},
+      "local_geodesic_distortion": {"eligible_artifacts_per_seed": 22, "eligible_rows_per_seed": 44, "abstained_rows_per_seed": 0},
+      "distinguishability_collapse_rate": {"eligible_artifacts_per_seed": 8, "eligible_rows_per_seed": 16, "abstained_rows_per_seed": 28},
+      "structural_abstention": "EXCLUDE_ONLY_THAT_METRIC_FOLD_MANIFEST",
+      "imputation": "FORBIDDEN",
+      "post_outcome_eligibility_change": "FORBIDDEN"
+    }},
+    "permutation_policy": {"const": {
+      "source": "unchanged_B0.6_seed_permutation_contract",
+      "material_contract_id": "b0-development-pilot-preregistration-v0.1",
+      "material_format": "contract_id_x_metric_id_x_decoder_family",
+      "algorithm": "cyclic_rotation_of_sorted_development_seed_ids_by_1_plus_uint64_be_first_8_sha256_bytes_mod_11",
+      "development_seed_roster": [1101, 1102, 1103, 1104, 1105, 1106, 1107, 1108, 1109, 1110, 1111, 1112],
+      "scope": "within_metric_decoder_and_artifact_condition_preserving_nonseed_lineage_fields",
+      "expected_manifest_count": 6,
+      "mapping_requirements": ["deterministic", "nonidentity", "bijection_over_12_development_seeds"],
+      "feature_value_permutation": "NOT_EXECUTED"
+    }},
+    "validation": {"const": {
+      "surface_policy": "exact_complete_canonical_B0.2_surfaces_for_both_authorized_seeds",
+      "manifest_order": "seed_then_B0.10_artifact_order_then_decoder_order",
+      "atomic_failure": true,
+      "required_issue_on_success": "INSUFFICIENT_TRAINING_SEEDS_FOR_ESTIMAND",
+      "reserved_splits": "FORBIDDEN_AND_UNCONSUMED"
+    }},
+    "authority": {"const": {
+      "execution_authority": "TWO_DEVELOPMENT_SEED_FOLD_MANIFEST_CONFORMANCE_ONLY",
+      "allowed_operations": ["validate_seed_fold_contract", "generate_exact_seeds_1101_and_1102_surfaces_in_memory", "derive_metadata_only_row_manifests", "construct_two_seed_blocked_fold_manifests", "construct_full_roster_seed_permutation_manifests", "emit_ephemeral_digest_and_count_only_fold_sentinel"],
+      "denied_operations": ["execute_metric_provider", "measure_feature_values", "fit_or_score_decoder", "compute_decoder_or_control_outcome", "execute_feature_value_permutation", "fit_incremental_prediction_meta_model", "compute_fold_loss", "estimate_incremental_predictive_value", "run_complete_12_seed_development_pilot", "compute_significance_or_confidence_claim", "select_threshold", "score_calibration", "score_primary", "score_replication", "persist_row_fold_permutation_or_result_payload", "claim_scientific_B1_neuroscience_BCI_clinical_OFS_or_cross_domain_support"]
+    }},
+    "output_policy": {"const": {
+      "location": "IN_MEMORY_ONLY",
+      "payload": "SOURCE_DIGESTS_ROW_COUNTS_ELIGIBILITY_COUNTS_FOLD_DIGESTS_AND_PERMUTATION_MAPPINGS_ONLY",
+      "row_keys_embedded": false,
+      "feature_values_embedded": false,
+      "decoder_outcomes_embedded": false,
+      "control_outcomes_embedded": false,
+      "raw_observations_embedded": false,
+      "latent_states_embedded": false,
+      "task_targets_embedded": false,
+      "predictions_embedded": false,
+      "model_parameters_embedded": false,
+      "formal_reports_embedded": false,
+      "scientific_claim_ready": false
+    }},
+    "evidence_policy": {"const": {
+      "evidence_class": "E1_TWO_SEED_FOLD_MANIFEST_IMPLEMENTATION_BEHAVIOR_ONLY",
+      "scientific_claim_authority": "NONE",
+      "claim_ceiling": "TWO_EPHEMERAL_SYNTHETIC_SEED_METADATA_MANIFESTS_NOT_PILOT_EVIDENCE",
+      "incremental_prediction_support": "NOT_AUTHORIZED",
+      "B1_support": "NOT_AUTHORIZED",
+      "neuroscience_support": "NOT_AUTHORIZED",
+      "OFS_general_support": "NOT_AUTHORIZED"
+    }}
+  },
+  "$defs": {
+    "artifactBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    }
+  }
+}

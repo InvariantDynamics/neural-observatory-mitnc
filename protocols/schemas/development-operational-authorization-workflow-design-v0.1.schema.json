@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-operational-authorization-workflow-design-v0.1.schema.json",
+  "title": "Neural Observatory B0.22 operational authorization workflow design",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_uri", "schema_version", "contract_id", "status", "phase", "bindings", "decision_surface", "role_policy", "identity_policy", "scope_policy", "approval_policy", "failure_policy", "evidence_package_policy", "current_gate", "authority", "evidence_policy"],
+  "properties": {
+    "schema_uri": {"const": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-operational-authorization-workflow-design-v0.1.schema.json"},
+    "schema_version": {"const": "0.1"},
+    "contract_id": {"const": "b0-development-operational-authorization-workflow-design-v0.1"},
+    "status": {"const": "FROZEN_WORKFLOW_DESIGN_DECISION_REQUIRED"},
+    "phase": {"const": "B0.22_OPERATIONAL_AUTHORIZATION_WORKFLOW_DESIGN_NO_AUTHORITY"},
+    "bindings": {"type": "object", "additionalProperties": {"$ref": "#/$defs/artifactBinding"}, "minProperties": 1},
+    "decision_surface": {"type": "object"},
+    "role_policy": {"type": "object"},
+    "identity_policy": {"type": "object"},
+    "scope_policy": {"type": "object"},
+    "approval_policy": {"type": "object"},
+    "failure_policy": {"type": "object"},
+    "evidence_package_policy": {"type": "object"},
+    "current_gate": {"type": "object"},
+    "authority": {"type": "object"},
+    "evidence_policy": {"type": "object"}
+  },
+  "$defs": {
+    "artifactBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    }
+  }
+}

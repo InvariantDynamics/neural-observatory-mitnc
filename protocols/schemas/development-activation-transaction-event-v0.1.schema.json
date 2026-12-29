@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-activation-transaction-event-v0.1.schema.json",
+  "title": "Neural Observatory B0.21 invented activation transaction event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_uri", "schema_version", "event_id", "event_class", "fixture_id", "transaction_binding", "predecessor_binding", "event_type", "actor_id", "observed_at_utc", "prior_state", "resulting_state", "effect", "content_sha256"],
+  "properties": {
+    "schema_uri": {"const": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-activation-transaction-event-v0.1.schema.json"},
+    "schema_version": {"const": "0.1"},
+    "event_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"},
+    "event_class": {"const": "INVENTED_ACTIVATION_TRANSACTION_EVENT_CONFORMANCE_FIXTURE"},
+    "fixture_id": {"type": "string", "minLength": 1},
+    "transaction_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["transaction_id", "transaction_sha256", "run_id"],
+      "properties": {
+        "transaction_id": {"type": "string", "minLength": 1},
+        "transaction_sha256": {"$ref": "#/$defs/sha256"},
+        "run_id": {"type": "string", "minLength": 1}
+      }
+    },
+    "predecessor_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record_type", "record_id", "content_sha256"],
+      "properties": {
+        "record_type": {"enum": ["TRANSACTION", "START_EVENT", "FAILURE_EVENT"]},
+        "record_id": {"type": "string", "minLength": 1},
+        "content_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "event_type": {"enum": ["START_RECORDED", "FAILURE_RECORDED", "RETENTION_DISPOSITION_RECORDED"]},
+    "actor_id": {"type": "string", "minLength": 1},
+    "observed_at_utc": {"$ref": "#/$defs/utcTimestamp"},
+    "prior_state": {"enum": ["PREPARED", "START_RECORDED", "FAILURE_RECORDED"]},
+    "resulting_state": {"enum": ["START_RECORDED", "FAILURE_RECORDED", "RETENTION_DISPOSITION_RECORDED"]},
+    "effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["receipt_conformance_consumption_recorded", "decision_token_conformance_consumption_recorded", "execution_start_recorded", "actual_execution_started", "failure_recorded", "failure_code", "result_present", "retention_disposition", "result_retained", "event_persisted", "execution_authorized", "retention_authorized", "dataset_split_consumed"],
+      "properties": {
+        "receipt_conformance_consumption_recorded": {"type": "boolean"},
+        "decision_token_conformance_consumption_recorded": {"type": "boolean"},
+        "execution_start_recorded": {"type": "boolean"},
+        "actual_execution_started": {"const": false},
+        "failure_recorded": {"type": "boolean"},
+        "failure_code": {"enum": ["NONE", "AUTHORITY_BLOCKED_BEFORE_EXECUTION"]},
+        "result_present": {"const": false},
+        "retention_disposition": {"enum": ["NOT_EVALUATED", "NO_RESULT_NOT_RETAINED"]},
+        "result_retained": {"const": false},
+        "event_persisted": {"const": true},
+        "execution_authorized": {"const": false},
+        "retention_authorized": {"const": false},
+        "dataset_split_consumed": {"const": false}
+      }
+    },
+    "content_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"event_type": {"const": "START_RECORDED"}}},
+      "then": {"properties": {"prior_state": {"const": "PREPARED"}, "resulting_state": {"const": "START_RECORDED"}}}
+    },
+    {
+      "if": {"properties": {"event_type": {"const": "FAILURE_RECORDED"}}},
+      "then": {"properties": {"prior_state": {"const": "START_RECORDED"}, "resulting_state": {"const": "FAILURE_RECORDED"}}}
+    },
+    {
+      "if": {"properties": {"event_type": {"const": "RETENTION_DISPOSITION_RECORDED"}}},
+      "then": {"properties": {"prior_state": {"const": "FAILURE_RECORDED"}, "resulting_state": {"const": "RETENTION_DISPOSITION_RECORDED"}}}
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "utcTimestamp": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"}
+  }
+}

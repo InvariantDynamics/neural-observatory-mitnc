@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-runtime-preflight-conformance-v0.1.schema.json",
+  "title": "Neural Observatory B0.17 read-only runtime preflight conformance contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_uri", "schema_version", "contract_id", "status", "phase", "bindings", "preflight_scope", "source_repository_policy", "runtime_policy", "provider_policy", "capacity_model", "output_root_policy", "activation_effect", "authority", "evidence_policy"],
+  "properties": {
+    "schema_uri": {"const": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-runtime-preflight-conformance-v0.1.schema.json"},
+    "schema_version": {"const": "0.1"},
+    "contract_id": {"const": "b0-development-runtime-preflight-conformance-v0.1"},
+    "status": {"const": "FROZEN_READ_ONLY_RUNTIME_PROVIDER_CAPACITY_OUTPUT_ROOT_PREFLIGHT_CONFORMANCE"},
+    "phase": {"const": "B0.17_READ_ONLY_PREFLIGHT_CONFORMANCE_ONLY"},
+    "bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["execution_plan_contract", "result_package_contract", "multi_seed_runner_contract", "provider_bridge_contract", "metric_provider_adapter_contract", "preflight_receipt_schema"],
+      "properties": {
+        "execution_plan_contract": {"$ref": "#/$defs/artifactBinding"},
+        "result_package_contract": {"$ref": "#/$defs/artifactBinding"},
+        "multi_seed_runner_contract": {"$ref": "#/$defs/artifactBinding"},
+        "provider_bridge_contract": {"$ref": "#/$defs/artifactBinding"},
+        "metric_provider_adapter_contract": {"$ref": "#/$defs/artifactBinding"},
+        "preflight_receipt_schema": {"$ref": "#/$defs/artifactBinding"}
+      }
+    },
+    "preflight_scope": {"const": {
+      "preflight_id": "b0-17-read-only-conformance",
+      "run_bound": false,
+      "run_id": null,
+      "receipt_location": "EPHEMERAL_STDOUT_OR_IN_MEMORY_ONLY",
+      "caller_supplied_provider_repository": true,
+      "caller_supplied_existing_output_root": true,
+      "output_root_created": false,
+      "output_root_written": false,
+      "development_surface_generated": false,
+      "provider_executed": false,
+      "decoder_or_meta_model_executed": false,
+      "split_consumed": false
+    }},
+    "source_repository_policy": {"const": {
+      "required_origin": "git@github.com:InvariantDynamics/neural-observatory.git",
+      "required_branch": "main",
+      "record_current_head_revision": true,
+      "record_working_tree_cleanliness": true,
+      "clean_revision_required_for_run": true,
+      "dirty_tree_blocks_run_but_not_preflight_conformance": true,
+      "git_optional_locks": false,
+      "clean_revision_receipt_issued_by_B0.17": false
+    }},
+    "runtime_policy": {"const": {
+      "required_python_implementation": "CPython",
+      "minimum_python_version": [3, 11, 0],
+      "supported_systems": ["Darwin", "Linux"],
+      "minimum_logical_cpu_count": 1,
+      "record_machine_architecture": true,
+      "record_physical_memory_bytes": true,
+      "runtime_packages_imported_for_preflight": "STANDARD_LIBRARY_AND_EXISTING_NEURAL_OBSERVATORY_CODE_ONLY"
+    }},
+    "provider_policy": {"const": {
+      "identity_source": "exact_B0.3_metric_provider_adapter_identity",
+      "verification_implementation": "unchanged_B0.8_PinnedNeuralGeometryProvider_verify",
+      "verify_origin_revision_implementation_protocol_file_and_protocol_canonical_digests": true,
+      "read_exact_git_object_bytes_only": true,
+      "use_mutable_provider_working_tree_code": false,
+      "execute_provider_build_or_validation": false,
+      "persist_provider_bytes_or_report": false,
+      "verification_failure_behavior": "FAIL_PREFLIGHT_WITHOUT_PROVIDER_EXECUTION"
+    }},
+    "capacity_model": {"const": {
+      "classification": "TOPOLOGY_DERIVED_CONSERVATIVE_ADMISSION_GUARDRAIL_NOT_BENCHMARK",
+      "development_seed_count": 12,
+      "surface_steps": 96,
+      "state_dimension": 6,
+      "task_dimension": 2,
+      "observation_channel_count": 6,
+      "artifact_count_per_seed": 22,
+      "nominal_aggregate_row_count": 528,
+      "nominal_fold_count": 72,
+      "fold_row_visit_count": 14976,
+      "fold_scalar_upper_bound_per_row_visit": 8,
+      "floating_scalar_bytes": 8,
+      "base_numerical_payload_bytes": 2304000,
+      "working_set_headroom_multiplier": 256,
+      "estimated_peak_working_set_bytes": 589824000,
+      "minimum_physical_memory_multiplier": 4,
+      "minimum_physical_memory_bytes": 2359296000,
+      "estimated_output_and_temp_bytes": 67108864,
+      "minimum_output_free_bytes_multiplier": 16,
+      "minimum_output_free_bytes": 1073741824,
+      "capacity_values_empirically_benchmarked": false,
+      "capacity_pass_is_success_guarantee": false,
+      "capacity_failure_behavior": "FAIL_PREFLIGHT_AND_PRESERVE_BLOCKER"
+    }},
+    "output_root_policy": {"const": {
+      "root": "CALLER_SUPPLIED_EXISTING_DIRECTORY_OUTSIDE_REPOSITORY",
+      "missing_root": "REJECT_WITHOUT_CREATION",
+      "non_directory_root": "REJECT",
+      "symlink_root": "REJECT",
+      "repository_local_root": "REJECT",
+      "permission_check": "READ_ONLY_OS_ACCESS_WRITE_AND_SEARCH_PRECHECK_NOT_PROOF",
+      "capacity_check": "READ_ONLY_FILESYSTEM_FREE_BYTE_OBSERVATION",
+      "atomic_publish_capability": "NOT_PROBED_READ_ONLY",
+      "mutation_sentinel": "DIRECTORY_STAT_UNCHANGED_DURING_PREFLIGHT",
+      "file_or_directory_creation": "FORBIDDEN",
+      "write_probe": "FORBIDDEN",
+      "retained_receipt": "FORBIDDEN"
+    }},
+    "activation_effect": {"const": {
+      "resolved_B0.13_blocker": "runtime_capacity_not_preflighted",
+      "replacement_run_bound_blocker": "run_bound_preflight_receipt_not_issued",
+      "remaining_B0.13_blockers_after_B0.17": ["run_bound_preflight_receipt_not_issued", "execution_authorization_not_granted", "result_retention_not_authorized"],
+      "run_bound_receipt_requires_future_exact_run_id_operator_time_output_root_authorization_and_clean_revision_binding": true,
+      "actual_run_preflight_receipt_authorized": false,
+      "development_pilot_result_retention_authorized": false,
+      "execution_ready": false,
+      "execution_command_available": false,
+      "development_split_consumed": false,
+      "reserved_splits_consumed": false
+    }},
+    "authority": {"const": {
+      "execution_authority": "READ_ONLY_RUNTIME_PROVIDER_CAPACITY_OUTPUT_ROOT_PREFLIGHT_CONFORMANCE_ONLY",
+      "allowed_operations": ["validate_preflight_contract_and_bound_receipt_schema", "read_source_repository_origin_branch_head_and_cleanliness_without_optional_locks", "read_runtime_platform_cpu_and_physical_memory_metadata", "verify_exact_provider_git_object_identity_without_executing_provider", "read_existing_external_output_root_metadata_permissions_and_free_bytes", "evaluate_frozen_conservative_admission_guardrails", "emit_one_ephemeral_non_run_bound_preflight_receipt"],
+      "denied_operations": ["create_or_write_output_root", "persist_preflight_receipt", "probe_atomic_publish_with_a_write", "generate_any_development_surface", "read_any_B0.10_feature_or_decoder_value", "execute_metric_provider_or_decoder", "fit_or_score_any_meta_model", "run_complete_12_seed_development_pilot", "write_or_retain_development_pilot_result", "consume_any_split", "issue_clean_revision_or_run_bound_authorization_receipt", "select_threshold_or_compute_significance", "score_calibration_primary_or_replication", "claim_scientific_B1_neuroscience_BCI_clinical_OFS_or_cross_domain_support"]
+    }},
+    "evidence_policy": {"const": {
+      "evidence_class": "E1_READ_ONLY_PREFLIGHT_CONFORMANCE_ONLY",
+      "scientific_claim_authority": "NONE",
+      "claim_ceiling": "READ_ONLY_ENVIRONMENT_IDENTITY_AND_CONSERVATIVE_GUARDRAIL_BEHAVIOR_ONLY_NOT_RUN_READINESS_OR_PILOT_EVIDENCE",
+      "runtime_performance_support": "NOT_BENCHMARKED",
+      "provider_metric_validity_support": "NOT_AUTHORIZED",
+      "primary_incremental_prediction_support": "NOT_EXECUTED",
+      "B1_support": "NOT_AUTHORIZED",
+      "neuroscience_support": "NOT_AUTHORIZED",
+      "OFS_general_support": "NOT_AUTHORIZED",
+      "cross_domain_support": "NOT_AUTHORIZED"
+    }}
+  },
+  "$defs": {
+    "artifactBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    }
+  }
+}

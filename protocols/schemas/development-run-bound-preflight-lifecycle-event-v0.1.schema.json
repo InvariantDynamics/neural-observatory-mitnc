@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-run-bound-preflight-lifecycle-event-v0.1.schema.json",
+  "title": "Development run-bound preflight lifecycle event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_uri", "schema_version", "event_id", "event_class", "fixture_id", "receipt_binding", "event_type", "actor_id", "observed_at_utc", "prior_state", "resulting_state", "atomic_claim_acquired", "duplicate_transition", "effect", "content_sha256"],
+  "properties": {
+    "schema_uri": {"const": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-run-bound-preflight-lifecycle-event-v0.1.schema.json"},
+    "schema_version": {"const": "0.1"},
+    "event_id": {"type": "string", "minLength": 1},
+    "event_class": {"const": "INVENTED_CONFORMANCE_FIXTURE"},
+    "fixture_id": {"type": "string", "minLength": 1},
+    "receipt_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["receipt_id", "receipt_sha256", "run_id"],
+      "properties": {
+        "receipt_id": {"type": "string", "minLength": 1},
+        "receipt_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "run_id": {"type": "string", "minLength": 1}
+      }
+    },
+    "event_type": {"enum": ["CONSUMED", "REVOKED", "EXPIRED"]},
+    "actor_id": {"type": "string", "minLength": 1},
+    "observed_at_utc": {"type": "string", "format": "date-time"},
+    "prior_state": {"const": "ISSUED"},
+    "resulting_state": {"enum": ["CONSUMED", "REVOKED", "EXPIRED"]},
+    "atomic_claim_acquired": {"type": "boolean"},
+    "duplicate_transition": {"const": false},
+    "effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["receipt_token_consumed", "dataset_split_consumed", "activation_request_authorized", "execution_authorized", "retention_authorized", "event_persisted"],
+      "properties": {
+        "receipt_token_consumed": {"type": "boolean"},
+        "dataset_split_consumed": {"const": false},
+        "activation_request_authorized": {"const": false},
+        "execution_authorized": {"const": false},
+        "retention_authorized": {"const": false},
+        "event_persisted": {"const": false}
+      }
+    },
+    "content_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"event_type": {"const": "CONSUMED"}}},
+      "then": {"properties": {"resulting_state": {"const": "CONSUMED"}, "atomic_claim_acquired": {"const": true}, "effect": {"properties": {"receipt_token_consumed": {"const": true}}}}}
+    },
+    {
+      "if": {"properties": {"event_type": {"const": "REVOKED"}}},
+      "then": {"properties": {"resulting_state": {"const": "REVOKED"}, "atomic_claim_acquired": {"const": true}, "effect": {"properties": {"receipt_token_consumed": {"const": false}}}}}
+    },
+    {
+      "if": {"properties": {"event_type": {"const": "EXPIRED"}}},
+      "then": {"properties": {"resulting_state": {"const": "EXPIRED"}, "atomic_claim_acquired": {"const": false}, "effect": {"properties": {"receipt_token_consumed": {"const": false}}}}}
+    }
+  ]
+}

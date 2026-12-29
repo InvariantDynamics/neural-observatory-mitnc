@@ -1,0 +1,146 @@
+{
+  "schema_uri": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-result-package-conformance-v0.1.schema.json",
+  "schema_version": "0.1",
+  "contract_id": "b0-development-result-package-conformance-v0.1",
+  "status": "FROZEN_EXTERNAL_AGGREGATE_RESULT_WRITER_CONFORMANCE_INVENTED_FIXTURE_ONLY",
+  "phase": "B0.15_RESULT_PACKAGE_SCHEMA_AND_ATOMIC_WRITER_CONFORMANCE_ONLY",
+  "bindings": {
+    "execution_plan_contract": {
+      "path": "protocols/b0/development-pilot-execution-plan-v0.1.json",
+      "sha256": "66f5f9b74fa213d290650d0e17806380da1c000ce7aef239a693d371f1936c6b"
+    },
+    "permutation_amendment_contract": {
+      "path": "protocols/b0/development-pilot-permutation-amendment-v0.1.json",
+      "sha256": "bb22ac2ad14f50c80bc64b66cf55c3cdde30d3ef701b62fa8635e0b88df1e330"
+    },
+    "result_package_schema": {
+      "path": "protocols/schemas/development-pilot-result-package-v0.1.schema.json",
+      "sha256": "b02409deb472b24786153c5d6da8bca6a4add3c9ae16ee79656222bd3bae250e"
+    }
+  },
+  "package_schema_policy": {
+    "schema_uri": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-pilot-result-package-v0.1.schema.json",
+    "closed_top_level": true,
+    "allowed_run_classes": [
+      "INVENTED_CONFORMANCE_FIXTURE",
+      "DEVELOPMENT_PILOT_RUN"
+    ],
+    "current_writable_run_class": "INVENTED_CONFORMANCE_FIXTURE",
+    "development_pilot_run_validation_is_not_execution_authority": true,
+    "development_seed_count": 12,
+    "aggregate_row_nominal_count": 528,
+    "fold_manifest_count": 72,
+    "association_break_manifest_count": 72,
+    "fold_result_count": 72,
+    "estimand_count": 6,
+    "numeric_values_must_be_finite": true,
+    "status_value_consistency_required": true,
+    "duplicate_metric_decoder_seed_keys_forbidden": true,
+    "failure_and_counterevidence_arrays_must_be_preserved": true,
+    "B0.13_global_permutation_section_disposition": "SUPERSEDED_BY_72_B0.14_FOLD_LOCAL_ASSOCIATION_BREAK_MANIFESTS"
+  },
+  "required_sections": {
+    "run_identity_and_exact_contract_digests": true,
+    "environment_provider_and_authorization_receipts": true,
+    "twelve_seed_generation_receipts_and_matrix_statuses": true,
+    "aggregate_row_lineage_status_missingness_and_content_digest": true,
+    "seventy_two_fold_manifests_and_training_holdout_digests": true,
+    "seventy_two_fold_local_association_break_and_value_lineage_digests": true,
+    "M0_M1_and_association_break_M1_fold_losses": true,
+    "all_available_seed_level_differences_including_nonpositive_and_abstained": true,
+    "six_development_estimands_and_six_association_break_control_estimands": true,
+    "failures_counterevidence_payload_policy_and_claim_ceiling": true
+  },
+  "invented_fixture": {
+    "fixture_id": "b0-15-invented-aggregate-result-v0.1",
+    "run_id": "b0-15-invented-writer-conformance",
+    "created_at_utc": "2000-01-01T00:00:00Z",
+    "output_filename": "b0-15-invented-development-result-v0.1.json",
+    "source": "DETERMINISTIC_INVENTED_AGGREGATE_VALUES_AND_DIGESTS_ONLY",
+    "development_surfaces_generated": false,
+    "development_values_read": false,
+    "provider_or_decoder_executed": false,
+    "contains_one_injected_primary_M1_abstention": true,
+    "contains_nonpositive_primary_counterevidence": true,
+    "scientific_interpretation": "FORBIDDEN_FIXTURE_ONLY"
+  },
+  "atomic_writer_policy": {
+    "output_root": "CALLER_SUPPLIED_EXISTING_DIRECTORY_OUTSIDE_REPOSITORY",
+    "repository_local_output": "FORBIDDEN",
+    "symlink_output_root": "FORBIDDEN",
+    "filename": "b0-15-invented-development-result-v0.1.json",
+    "encoding": "UTF8_CANONICAL_COMPACT_SORTED_JSON_TRAILING_NEWLINE",
+    "file_mode": "0600",
+    "same_directory_temporary_file": true,
+    "temporary_file_fsync_before_publish": true,
+    "publish_operation": "ATOMIC_HARD_LINK_NO_CLOBBER",
+    "destination_overwrite": "FORBIDDEN",
+    "directory_fsync_after_publish": true,
+    "post_publish_digest_and_byte_count_verification": true,
+    "temporary_file_cleanup_on_success_or_failure": true,
+    "automatic_retry": "FORBIDDEN"
+  },
+  "activation_effect": {
+    "resolved_B0.13_blocker": "result_package_schema_and_writer_not_implemented",
+    "remaining_B0.13_blockers_after_B0.14_and_B0.15": [
+      "multi_seed_runner_not_implemented",
+      "runtime_capacity_not_preflighted",
+      "execution_authorization_not_granted",
+      "result_retention_not_authorized"
+    ],
+    "development_pilot_result_retention_authorized": false,
+    "invented_fixture_external_retention_authorized": true,
+    "execution_ready": false,
+    "execution_command_available": false,
+    "development_split_consumed": false,
+    "reserved_splits_consumed": false
+  },
+  "authority": {
+    "execution_authority": "INVENTED_RESULT_PACKAGE_SCHEMA_AND_EXTERNAL_WRITER_CONFORMANCE_ONLY",
+    "allowed_operations": [
+      "validate_result_package_contract_and_bound_schema",
+      "validate_closed_aggregate_result_package_shape",
+      "build_one_deterministic_invented_full_cardinality_fixture",
+      "write_only_that_fixture_to_existing_external_directory_atomically_without_overwrite",
+      "emit_ephemeral_write_receipt_with_path_digest_and_byte_count"
+    ],
+    "denied_operations": [
+      "generate_any_development_surface",
+      "read_any_B0.10_feature_or_decoder_value",
+      "execute_metric_provider_or_decoder",
+      "fit_or_score_any_meta_model",
+      "compute_any_development_fold_loss_or_estimand_from_development_records",
+      "write_or_retain_a_development_pilot_run",
+      "write_inside_repository",
+      "overwrite_existing_destination",
+      "create_output_root",
+      "consume_any_split",
+      "open_complete_development_pilot_execution",
+      "select_threshold_or_compute_significance",
+      "score_calibration_primary_or_replication",
+      "claim_scientific_B1_neuroscience_BCI_clinical_OFS_or_cross_domain_support"
+    ]
+  },
+  "output_policy": {
+    "current_persistable_artifact": "INVENTED_CONFORMANCE_FIXTURE_ONLY",
+    "location": "EXTERNAL_TO_REPOSITORY_ONLY",
+    "raw_observations_embedded": false,
+    "latent_states_embedded": false,
+    "task_target_samples_embedded": false,
+    "predictions_embedded": false,
+    "model_parameters_embedded": false,
+    "formal_metric_reports_embedded": false,
+    "scientific_claim_ready": false
+  },
+  "evidence_policy": {
+    "evidence_class": "E1_RESULT_SCHEMA_AND_ATOMIC_WRITER_CONFORMANCE_ONLY",
+    "scientific_claim_authority": "NONE",
+    "claim_ceiling": "INVENTED_AGGREGATE_PACKAGE_VALIDATION_AND_EXTERNAL_NO_CLOBBER_WRITE_BEHAVIOR_ONLY",
+    "primary_incremental_prediction_support": "NOT_EXECUTED",
+    "control_incremental_prediction_support": "NOT_EXECUTED",
+    "B1_support": "NOT_AUTHORIZED",
+    "neuroscience_support": "NOT_AUTHORIZED",
+    "OFS_general_support": "NOT_AUTHORIZED",
+    "cross_domain_support": "NOT_AUTHORIZED"
+  }
+}

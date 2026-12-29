@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-pilot-activation-decision-v0.1.schema.json",
+  "title": "Neural Observatory prospective development-pilot authorization and retention decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_uri",
+    "schema_version",
+    "decision_id",
+    "decision_class",
+    "fixture_id",
+    "decision_status",
+    "request_binding",
+    "run_id",
+    "deciding_operator_id",
+    "decided_at_utc",
+    "authentication",
+    "execution_grant",
+    "retention_grant",
+    "blocker_disposition",
+    "claim_ceiling",
+    "decision_persisted",
+    "decision_effective",
+    "content_sha256"
+  ],
+  "properties": {
+    "schema_uri": {"const": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-pilot-activation-decision-v0.1.schema.json"},
+    "schema_version": {"const": "0.1"},
+    "decision_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"},
+    "decision_class": {"enum": ["INVENTED_CONFORMANCE_FIXTURE", "DEVELOPMENT_PILOT_ACTIVATION_DECISION"]},
+    "fixture_id": {"type": ["string", "null"]},
+    "decision_status": {"enum": ["CONFORMANCE_ONLY_NOT_ISSUED", "APPROVED", "DENIED"]},
+    "request_binding": {"$ref": "#/$defs/requestBinding"},
+    "run_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"},
+    "deciding_operator_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._@-]+$"},
+    "decided_at_utc": {"$ref": "#/$defs/utcTimestamp"},
+    "authentication": {"$ref": "#/$defs/authentication"},
+    "execution_grant": {"$ref": "#/$defs/executionGrant"},
+    "retention_grant": {"$ref": "#/$defs/retentionGrant"},
+    "blocker_disposition": {"$ref": "#/$defs/blockerDisposition"},
+    "claim_ceiling": {"$ref": "#/$defs/claimCeiling"},
+    "decision_persisted": {"type": "boolean"},
+    "decision_effective": {"type": "boolean"},
+    "content_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"decision_class": {"const": "INVENTED_CONFORMANCE_FIXTURE"}}},
+      "then": {
+        "properties": {
+          "fixture_id": {"type": "string", "minLength": 1},
+          "decision_status": {"const": "CONFORMANCE_ONLY_NOT_ISSUED"},
+          "authentication": {
+            "properties": {
+              "mechanism": {"const": "NOT_ISSUED_CONFORMANCE_ONLY"},
+              "status": {"const": "NOT_ISSUED"},
+              "exact_request_digest_acknowledged": {"const": false},
+              "approval_token_sha256": {"type": "null"}
+            }
+          },
+          "execution_grant": {"properties": {"authorized": {"const": false}}},
+          "retention_grant": {"properties": {"authorized": {"const": false}}},
+          "decision_persisted": {"const": false},
+          "decision_effective": {"const": false}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision_class": {"const": "DEVELOPMENT_PILOT_ACTIVATION_DECISION"},
+          "decision_status": {"const": "APPROVED"}
+        },
+        "required": ["decision_class", "decision_status"]
+      },
+      "then": {
+        "properties": {
+          "fixture_id": {"type": "null"},
+          "request_binding": {
+            "properties": {
+              "request_class": {"const": "DEVELOPMENT_PILOT_ACTIVATION_REQUEST"},
+              "request_status": {"const": "READY_FOR_AUTHORIZATION_REVIEW"},
+              "request_conformance_validated": {"const": true},
+              "request_effective_for_authorization": {"const": true}
+            }
+          },
+          "authentication": {
+            "properties": {
+              "mechanism": {"const": "EXPLICIT_TASK_LEVEL_AUTHORIZATION_WITH_EXACT_REQUEST_DIGEST"},
+              "status": {"const": "VERIFIED"},
+              "exact_request_digest_acknowledged": {"const": true},
+              "approval_token_sha256": {"$ref": "#/$defs/sha256"}
+            }
+          },
+          "execution_grant": {"properties": {"authorized": {"const": true}}},
+          "retention_grant": {"properties": {"authorized": {"const": true}}},
+          "blocker_disposition": {
+            "properties": {
+              "run_bound_preflight_receipt": {"const": "RESOLVED_BEFORE_DECISION"},
+              "execution_authorization": {"const": "RESOLVED_BY_THIS_DECISION"},
+              "result_retention_authority": {"const": "RESOLVED_BY_THIS_DECISION"}
+            }
+          },
+          "decision_persisted": {"const": true},
+          "decision_effective": {"const": true}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision_class": {"const": "DEVELOPMENT_PILOT_ACTIVATION_DECISION"},
+          "decision_status": {"const": "DENIED"}
+        },
+        "required": ["decision_class", "decision_status"]
+      },
+      "then": {
+        "properties": {
+          "fixture_id": {"type": "null"},
+          "execution_grant": {"properties": {"authorized": {"const": false}}},
+          "retention_grant": {"properties": {"authorized": {"const": false}}},
+          "decision_persisted": {"const": true},
+          "decision_effective": {"const": false}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "nullableSha256": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+    "utcTimestamp": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+    "requestBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["request_schema_uri", "request_id", "request_sha256", "request_class", "request_status", "request_conformance_validated", "request_effective_for_authorization"],
+      "properties": {
+        "request_schema_uri": {"const": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-pilot-activation-request-v0.1.schema.json"},
+        "request_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"},
+        "request_sha256": {"$ref": "#/$defs/sha256"},
+        "request_class": {"enum": ["INVENTED_CONFORMANCE_FIXTURE", "DEVELOPMENT_PILOT_ACTIVATION_REQUEST"]},
+        "request_status": {"enum": ["CONFORMANCE_ONLY_NOT_SUBMITTABLE", "READY_FOR_AUTHORIZATION_REVIEW"]},
+        "request_conformance_validated": {"type": "boolean"},
+        "request_effective_for_authorization": {"type": "boolean"}
+      }
+    },
+    "authentication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mechanism", "status", "exact_request_digest_acknowledged", "approval_token_sha256", "cryptographic_identity_assurance"],
+      "properties": {
+        "mechanism": {"enum": ["NOT_ISSUED_CONFORMANCE_ONLY", "EXPLICIT_TASK_LEVEL_AUTHORIZATION_WITH_EXACT_REQUEST_DIGEST"]},
+        "status": {"enum": ["NOT_ISSUED", "VERIFIED", "FAILED"]},
+        "exact_request_digest_acknowledged": {"type": "boolean"},
+        "approval_token_sha256": {"$ref": "#/$defs/nullableSha256"},
+        "cryptographic_identity_assurance": {"const": "NOT_PROVIDED_BY_THIS_LOCAL_RESEARCH_CONTRACT"}
+      }
+    },
+    "executionGrant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["authorized", "run_id", "request_sha256", "execution_command_id", "valid_from_utc", "valid_until_utc", "single_use", "automatic_retry", "reserved_split_access"],
+      "properties": {
+        "authorized": {"type": "boolean"},
+        "run_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"},
+        "request_sha256": {"$ref": "#/$defs/sha256"},
+        "execution_command_id": {"const": "future-complete-development-pilot-v0.1"},
+        "valid_from_utc": {"$ref": "#/$defs/utcTimestamp"},
+        "valid_until_utc": {"$ref": "#/$defs/utcTimestamp"},
+        "single_use": {"const": true},
+        "automatic_retry": {"const": false},
+        "reserved_split_access": {"const": false}
+      }
+    },
+    "retentionGrant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["authorized", "run_id", "request_sha256", "output_root", "result_run_class", "atomic_no_clobber_required", "aggregate_only_required", "failures_and_counterevidence_required", "retention_disposition", "automatic_deletion"],
+      "properties": {
+        "authorized": {"type": "boolean"},
+        "run_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"},
+        "request_sha256": {"$ref": "#/$defs/sha256"},
+        "output_root": {"type": "string", "pattern": "^/"},
+        "result_run_class": {"const": "DEVELOPMENT_PILOT_RUN"},
+        "atomic_no_clobber_required": {"const": true},
+        "aggregate_only_required": {"const": true},
+        "failures_and_counterevidence_required": {"const": true},
+        "retention_disposition": {"const": "HOLD_FOR_ADJUDICATION_NO_AUTOMATIC_DELETION"},
+        "automatic_deletion": {"const": false}
+      }
+    },
+    "blockerDisposition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["run_bound_preflight_receipt", "execution_authorization", "result_retention_authority"],
+      "properties": {
+        "run_bound_preflight_receipt": {"enum": ["UNRESOLVED", "RESOLVED_BEFORE_DECISION"]},
+        "execution_authorization": {"enum": ["UNRESOLVED", "RESOLVED_BY_THIS_DECISION"]},
+        "result_retention_authority": {"enum": ["UNRESOLVED", "RESOLVED_BY_THIS_DECISION"]}
+      }
+    },
+    "claimCeiling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scientific_claim_ready", "scientific_claim_authority", "authorization_is_scientific_evidence", "B1_support", "neuroscience_support", "BCI_support", "clinical_support", "OFS_general_support", "cross_domain_support"],
+      "properties": {
+        "scientific_claim_ready": {"const": false},
+        "scientific_claim_authority": {"const": "NONE"},
+        "authorization_is_scientific_evidence": {"const": false},
+        "B1_support": {"const": "NOT_AUTHORIZED"},
+        "neuroscience_support": {"const": "NOT_AUTHORIZED"},
+        "BCI_support": {"const": "NOT_AUTHORIZED"},
+        "clinical_support": {"const": "NOT_AUTHORIZED"},
+        "OFS_general_support": {"const": "NOT_AUTHORIZED"},
+        "cross_domain_support": {"const": "NOT_AUTHORIZED"}
+      }
+    }
+  }
+}

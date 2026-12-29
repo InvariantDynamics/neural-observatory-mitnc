@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/observer-surface-protocol-v0.1.schema.json",
+  "title": "Neural Observatory B0.1 Observer-Surface Protocol",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_uri",
+    "schema_version",
+    "protocol_id",
+    "status",
+    "phase",
+    "hypothesis",
+    "synthetic_system",
+    "observer_family",
+    "measurements",
+    "decoder_policy",
+    "decision_rule",
+    "split_manifest",
+    "claim_ceiling",
+    "execution_authority"
+  ],
+  "properties": {
+    "schema_uri": {
+      "const": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/observer-surface-protocol-v0.1.schema.json"
+    },
+    "schema_version": {
+      "const": "0.1"
+    },
+    "protocol_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "const": "FROZEN_CONTRACT"
+    },
+    "phase": {
+      "const": "B0.1_CONTRACT_ONLY"
+    },
+    "hypothesis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary_question", "target_outcome", "direction"],
+      "properties": {
+        "primary_question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_outcome": {
+          "const": "held_out_decoder_score_loss"
+        },
+        "direction": {
+          "const": "higher_structural_fidelity_predicts_lower_decoder_loss"
+        }
+      }
+    },
+    "synthetic_system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "family_id",
+        "state_dimension",
+        "task_dimension",
+        "ground_truth_available",
+        "observation_operators_known",
+        "blind_sets_known"
+      ],
+      "properties": {
+        "family_id": {
+          "const": "controlled_switching_linear_dynamical_system_v0"
+        },
+        "state_dimension": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "task_dimension": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ground_truth_available": {
+          "const": true
+        },
+        "observation_operators_known": {
+          "const": true
+        },
+        "blind_sets_known": {
+          "const": true
+        }
+      }
+    },
+    "observer_family": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["frame_unit", "degradations"],
+      "properties": {
+        "frame_unit": {
+          "const": "synthetic_system_seed_x_observer_configuration"
+        },
+        "degradations": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "$ref": "#/$defs/degradation"
+          }
+        }
+      }
+    },
+    "measurements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "structural_metrics",
+        "measurement_baselines",
+        "decoder_outcome"
+      ],
+      "properties": {
+        "structural_metrics": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "projection_shadow_fidelity",
+              "local_geodesic_distortion",
+              "distinguishability_collapse_rate"
+            ]
+          }
+        },
+        "measurement_baselines": {
+          "type": "array",
+          "minItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "signal_to_noise_ratio",
+              "effective_rank",
+              "random_projection_reconstruction_error"
+            ]
+          }
+        },
+        "decoder_outcome": {
+          "const": "held_out_decoder_score_loss"
+        }
+      }
+    },
+    "decoder_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "baselines",
+        "hyperparameter_selection_split",
+        "threshold_selection_split",
+        "primary_refit"
+      ],
+      "properties": {
+        "baselines": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "enum": ["ridge_linear", "kalman_filter"]
+          }
+        },
+        "hyperparameter_selection_split": {
+          "const": "development"
+        },
+        "threshold_selection_split": {
+          "const": "calibration"
+        },
+        "primary_refit": {
+          "const": false
+        }
+      }
+    },
+    "decision_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "test",
+        "cluster_unit",
+        "multiplicity_control",
+        "familywise_alpha",
+        "success_criterion",
+        "failure_criterion",
+        "abstain_on"
+      ],
+      "properties": {
+        "test": {
+          "const": "clustered_out_of_sample_incremental_prediction"
+        },
+        "cluster_unit": {
+          "const": "synthetic_system_seed"
+        },
+        "multiplicity_control": {
+          "const": "holm_familywise"
+        },
+        "familywise_alpha": {
+          "const": 0.05
+        },
+        "success_criterion": {
+          "const": "adjusted_p_below_alpha_and_cluster_interval_above_zero"
+        },
+        "failure_criterion": {
+          "const": "no_prespecified_structural_metric_adds_predictive_value"
+        },
+        "abstain_on": {
+          "type": "array",
+          "minItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "invalid_observer_frame",
+              "missing_required_baseline",
+              "split_integrity_failure",
+              "nonfinite_measurement"
+            ]
+          }
+        }
+      }
+    },
+    "split_manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {
+          "const": "protocols/b0/split-manifest-v0.1.json"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "claim_ceiling": {
+      "const": "SYNTHETIC_ORACLE_FAMILY_ONLY"
+    },
+    "execution_authority": {
+      "const": "CONTRACT_ONLY_NO_DATA_GENERATION"
+    }
+  },
+  "$defs": {
+    "degradation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "parameter", "levels"],
+      "properties": {
+        "kind": {
+          "enum": [
+            "channel_loss",
+            "additive_noise",
+            "correlated_noise",
+            "temporal_aggregation",
+            "drift"
+          ]
+        },
+        "parameter": {
+          "enum": [
+            "fraction_removed",
+            "noise_standard_deviation",
+            "pairwise_correlation",
+            "window_width",
+            "rotation_radians"
+          ]
+        },
+        "levels": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

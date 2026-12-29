@@ -1,0 +1,59 @@
+{
+  "schema_uri": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-execution-v0.1.schema.json",
+  "schema_version": "0.1",
+  "contract_id": "b0-development-execution-v0.1",
+  "status": "FROZEN_DEVELOPMENT_EXECUTION",
+  "phase": "B0.2_DEVELOPMENT_ONLY",
+  "bindings": {
+    "observer_surface_protocol": {
+      "path": "protocols/b0/observer-surface-protocol-v0.1.json",
+      "sha256": "c4bcffd785d9bc7d19a1f89dee7e6f7ef52c13ce289e52c7235a2bcc0994c4ab"
+    },
+    "split_manifest": {
+      "path": "protocols/b0/split-manifest-v0.1.json",
+      "sha256": "4608bdf36edcda2c968e9db95463d7e6dee3fa4915e98c25209cf9142e57d70d"
+    }
+  },
+  "authority": {
+    "execution_authority": "DEVELOPMENT_SYNTHETIC_GENERATION_ONLY",
+    "allowed_role": "development",
+    "denied_roles": ["calibration", "primary", "replication"],
+    "allowed_operations": [
+      "generate_in_memory",
+      "write_digest_receipt_outside_repository"
+    ]
+  },
+  "generator": {
+    "family_id": "controlled_switching_linear_dynamical_system_v0",
+    "state_dimension": 6,
+    "task_dimension": 2,
+    "observation_channels": 6,
+    "default_steps": 96,
+    "minimum_steps": 16,
+    "maximum_steps": 4096,
+    "regime_period": 12,
+    "process_noise_standard_deviation": 0.01,
+    "correlated_noise_standard_deviation": 0.1
+  },
+  "supported_degradations": [
+    "channel_loss",
+    "additive_noise",
+    "correlated_noise",
+    "temporal_aggregation",
+    "drift"
+  ],
+  "required_controls": [
+    "matched_undegraded",
+    "matched_randomized_observer"
+  ],
+  "payload_policy": {
+    "generation_location": "IN_MEMORY_OR_EXPLICIT_OUTSIDE_REPOSITORY_DIRECTORY",
+    "repository_artifact": "DIGEST_ONLY_METADATA_RECEIPT",
+    "raw_coordinates_in_git": false
+  },
+  "evidence_policy": {
+    "evidence_class": "E1_IMPLEMENTATION_BEHAVIOR_ONLY",
+    "scientific_claim_authority": "NONE",
+    "claim_ceiling": "SYNTHETIC_ORACLE_FAMILY_ONLY"
+  }
+}

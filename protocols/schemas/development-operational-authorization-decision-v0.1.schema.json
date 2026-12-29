@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-operational-authorization-decision-v0.1.schema.json",
+  "$comment": "Schema validity is never execution authority. An approved record requires independent identity, signature, scope, freshness, and revocation verification not implemented by B0.22.",
+  "title": "Neural Observatory prospective development operational authorization decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_uri", "schema_version", "decision_id", "decision_class", "status", "issued_at_utc", "valid_until_utc", "issuer", "revoker", "runner", "approval_evidence_verifier", "scope", "approvals", "failure_policy", "evidence_package", "authority", "claim_ceiling", "content_sha256", "signature_bundle_sha256"],
+  "properties": {
+    "schema_uri": {"const": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-operational-authorization-decision-v0.1.schema.json"},
+    "schema_version": {"const": "0.1"},
+    "decision_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"},
+    "decision_class": {"const": "DEVELOPMENT_OPERATIONAL_AUTHORIZATION_DECISION"},
+    "status": {"enum": ["DRAFT", "APPROVED", "DENIED", "REVOKED"]},
+    "issued_at_utc": {"$ref": "#/$defs/utcTimestamp"},
+    "valid_until_utc": {"$ref": "#/$defs/utcTimestamp"},
+    "issuer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["subject_id", "identity_provider", "assurance_level", "session_id", "authenticated_at_utc", "authentication_event_sha256", "approval_evidence_sha256"],
+      "properties": {
+        "subject_id": {"type": "string", "minLength": 1},
+        "identity_provider": {"type": "string", "minLength": 1},
+        "assurance_level": {"const": "PHISHING_RESISTANT_MFA_FRESH_SESSION"},
+        "session_id": {"type": "string", "minLength": 1},
+        "authenticated_at_utc": {"$ref": "#/$defs/utcTimestamp"},
+        "authentication_event_sha256": {"$ref": "#/$defs/sha256"},
+        "approval_evidence_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "revoker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["subject_id", "identity_provider", "distinct_from_issuer", "revocation_channel_id"],
+      "properties": {
+        "subject_id": {"type": "string", "minLength": 1},
+        "identity_provider": {"type": "string", "minLength": 1},
+        "distinct_from_issuer": {"const": true},
+        "revocation_channel_id": {"type": "string", "minLength": 1}
+      }
+    },
+    "runner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["subject_id", "identity_provider", "execution_identity_must_match"],
+      "properties": {
+        "subject_id": {"type": "string", "minLength": 1},
+        "identity_provider": {"type": "string", "minLength": 1},
+        "execution_identity_must_match": {"const": true}
+      }
+    },
+    "approval_evidence_verifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verifier_id", "verifier_version", "verifier_policy_sha256"],
+      "properties": {
+        "verifier_id": {"type": "string", "minLength": 1},
+        "verifier_version": {"type": "string", "minLength": 1},
+        "verifier_policy_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["run_id", "repository_origin", "repository_commit", "split_manifest_sha256", "split_role", "development_seed_ids", "output_root", "output_root_device", "output_root_inode"],
+      "properties": {
+        "run_id": {"type": "string", "minLength": 1},
+        "repository_origin": {"const": "git@github.com:InvariantDynamics/neural-observatory.git"},
+        "repository_commit": {"$ref": "#/$defs/gitCommit"},
+        "split_manifest_sha256": {"$ref": "#/$defs/sha256"},
+        "split_role": {"const": "development"},
+        "development_seed_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": {"enum": [1101, 1102, 1103, 1104, 1105, 1106, 1107, 1108, 1109, 1110, 1111, 1112]}
+        },
+        "output_root": {"type": "string", "pattern": "^/"},
+        "output_root_device": {"type": "integer", "minimum": 0},
+        "output_root_inode": {"type": "integer", "minimum": 1}
+      }
+    },
+    "approvals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["execution_authorized", "retention_authorized", "retention_policy", "execution_and_retention_decided_separately", "automatic_retry_authorized"],
+      "properties": {
+        "execution_authorized": {"type": "boolean"},
+        "retention_authorized": {"type": "boolean"},
+        "retention_policy": {"enum": ["NOT_RETAINED", "AGGREGATE_RESULT_PACKAGE_ONLY"]},
+        "execution_and_retention_decided_separately": {"const": true},
+        "automatic_retry_authorized": {"const": false},
+        "run_bound_preflight_receipt_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "failure_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["abort_runbook_id", "abort_runbook_sha256", "incident_destination_id", "ambiguous_commit_action", "resume_after_failure"],
+      "properties": {
+        "abort_runbook_id": {"type": "string", "minLength": 1},
+        "abort_runbook_sha256": {"$ref": "#/$defs/sha256"},
+        "incident_destination_id": {"type": "string", "minLength": 1},
+        "ambiguous_commit_action": {"const": "STOP_AND_RECONCILE_NO_RETRY"},
+        "resume_after_failure": {"const": false}
+      }
+    },
+    "evidence_package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["manifest_sha256", "storage_class", "storage_destination_id", "result_schema_sha256", "raw_neural_payload_embedded", "scientific_claim_ready"],
+      "properties": {
+        "manifest_sha256": {"$ref": "#/$defs/sha256"},
+        "storage_class": {"const": "EXTERNAL_CONTROLLED_STORE_OUTSIDE_GIT"},
+        "storage_destination_id": {"type": "string", "minLength": 1},
+        "result_schema_sha256": {"$ref": "#/$defs/sha256"},
+        "raw_neural_payload_embedded": {"const": false},
+        "scientific_claim_ready": {"const": false}
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["actual_identity_verified", "actual_runner_identity_verified", "approval_evidence_verified", "actual_receipt_issued", "decision_effective", "execution_authorized", "retention_authorized", "development_split_consumed", "reserved_splits_consumed"],
+      "properties": {
+        "actual_identity_verified": {"type": "boolean"},
+        "actual_runner_identity_verified": {"type": "boolean"},
+        "approval_evidence_verified": {"type": "boolean"},
+        "actual_receipt_issued": {"type": "boolean"},
+        "decision_effective": {"type": "boolean"},
+        "execution_authorized": {"type": "boolean"},
+        "retention_authorized": {"type": "boolean"},
+        "development_split_consumed": {"const": false},
+        "reserved_splits_consumed": {"const": false}
+      }
+    },
+    "claim_ceiling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scientific_claim_ready", "scientific_claim_authority", "authorization_is_scientific_evidence", "BCI_support", "clinical_support", "OFS_general_support", "cross_domain_support"],
+      "properties": {
+        "scientific_claim_ready": {"const": false},
+        "scientific_claim_authority": {"const": "NONE"},
+        "authorization_is_scientific_evidence": {"const": false},
+        "BCI_support": {"const": "NOT_AUTHORIZED"},
+        "clinical_support": {"const": "NOT_AUTHORIZED"},
+        "OFS_general_support": {"const": "NOT_AUTHORIZED"},
+        "cross_domain_support": {"const": "NOT_AUTHORIZED"}
+      }
+    },
+    "content_sha256": {"$ref": "#/$defs/sha256"},
+    "signature_bundle_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "APPROVED"}}},
+      "then": {
+        "required": ["approvals"],
+        "properties": {
+          "approvals": {"required": ["run_bound_preflight_receipt_sha256"], "properties": {"execution_authorized": {"const": true}}},
+          "authority": {"properties": {"actual_identity_verified": {"const": true}, "actual_runner_identity_verified": {"const": true}, "approval_evidence_verified": {"const": true}, "actual_receipt_issued": {"const": true}, "decision_effective": {"const": true}, "execution_authorized": {"const": true}}}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"status": {"enum": ["DRAFT", "DENIED", "REVOKED"]}}},
+      "then": {
+        "properties": {
+          "approvals": {"properties": {"execution_authorized": {"const": false}, "retention_authorized": {"const": false}}},
+          "authority": {"properties": {"decision_effective": {"const": false}, "execution_authorized": {"const": false}, "retention_authorized": {"const": false}}}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"approvals": {"properties": {"retention_authorized": {"const": true}}}}},
+      "then": {"properties": {"approvals": {"properties": {"retention_policy": {"const": "AGGREGATE_RESULT_PACKAGE_ONLY"}}}, "authority": {"properties": {"retention_authorized": {"const": true}}}}},
+      "else": {"properties": {"approvals": {"properties": {"retention_policy": {"const": "NOT_RETAINED"}}}, "authority": {"properties": {"retention_authorized": {"const": false}}}}}
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "gitCommit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "utcTimestamp": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"}
+  }
+}

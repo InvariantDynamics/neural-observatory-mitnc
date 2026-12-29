@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-execution-v0.1.schema.json",
+  "title": "Neural Observatory B0.2 development execution contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_uri",
+    "schema_version",
+    "contract_id",
+    "status",
+    "phase",
+    "bindings",
+    "authority",
+    "generator",
+    "supported_degradations",
+    "required_controls",
+    "payload_policy",
+    "evidence_policy"
+  ],
+  "properties": {
+    "schema_uri": {"const": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-execution-v0.1.schema.json"},
+    "schema_version": {"const": "0.1"},
+    "contract_id": {"const": "b0-development-execution-v0.1"},
+    "status": {"const": "FROZEN_DEVELOPMENT_EXECUTION"},
+    "phase": {"const": "B0.2_DEVELOPMENT_ONLY"},
+    "bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["observer_surface_protocol", "split_manifest"],
+      "properties": {
+        "observer_surface_protocol": {"$ref": "#/$defs/artifactBinding"},
+        "split_manifest": {"$ref": "#/$defs/artifactBinding"}
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["execution_authority", "allowed_role", "denied_roles", "allowed_operations"],
+      "properties": {
+        "execution_authority": {"const": "DEVELOPMENT_SYNTHETIC_GENERATION_ONLY"},
+        "allowed_role": {"const": "development"},
+        "denied_roles": {
+          "const": ["calibration", "primary", "replication"]
+        },
+        "allowed_operations": {
+          "const": ["generate_in_memory", "write_digest_receipt_outside_repository"]
+        }
+      }
+    },
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "family_id",
+        "state_dimension",
+        "task_dimension",
+        "observation_channels",
+        "default_steps",
+        "minimum_steps",
+        "maximum_steps",
+        "regime_period",
+        "process_noise_standard_deviation",
+        "correlated_noise_standard_deviation"
+      ],
+      "properties": {
+        "family_id": {"const": "controlled_switching_linear_dynamical_system_v0"},
+        "state_dimension": {"const": 6},
+        "task_dimension": {"const": 2},
+        "observation_channels": {"const": 6},
+        "default_steps": {"const": 96},
+        "minimum_steps": {"const": 16},
+        "maximum_steps": {"const": 4096},
+        "regime_period": {"const": 12},
+        "process_noise_standard_deviation": {"const": 0.01},
+        "correlated_noise_standard_deviation": {"const": 0.1}
+      }
+    },
+    "supported_degradations": {
+      "const": ["channel_loss", "additive_noise", "correlated_noise", "temporal_aggregation", "drift"]
+    },
+    "required_controls": {
+      "const": ["matched_undegraded", "matched_randomized_observer"]
+    },
+    "payload_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["generation_location", "repository_artifact", "raw_coordinates_in_git"],
+      "properties": {
+        "generation_location": {"const": "IN_MEMORY_OR_EXPLICIT_OUTSIDE_REPOSITORY_DIRECTORY"},
+        "repository_artifact": {"const": "DIGEST_ONLY_METADATA_RECEIPT"},
+        "raw_coordinates_in_git": {"const": false}
+      }
+    },
+    "evidence_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_class", "scientific_claim_authority", "claim_ceiling"],
+      "properties": {
+        "evidence_class": {"const": "E1_IMPLEMENTATION_BEHAVIOR_ONLY"},
+        "scientific_claim_authority": {"const": "NONE"},
+        "claim_ceiling": {"const": "SYNTHETIC_ORACLE_FAMILY_ONLY"}
+      }
+    }
+  },
+  "$defs": {
+    "artifactBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    }
+  }
+}

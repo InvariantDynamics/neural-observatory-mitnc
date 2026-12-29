@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-authenticated-activation-decision-conformance-v0.1.schema.json",
+  "title": "Neural Observatory B0.20 authenticated activation-decision persistence conformance contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_uri", "schema_version", "contract_id", "status", "phase", "bindings", "invented_fixture", "authentication_policy", "persistence_policy", "lifecycle_policy", "activation_effect", "authority", "output_policy", "evidence_policy"],
+  "properties": {
+    "schema_uri": {"const": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-authenticated-activation-decision-conformance-v0.1.schema.json"},
+    "schema_version": {"const": "0.1"},
+    "contract_id": {"const": "b0-development-authenticated-activation-decision-conformance-v0.1"},
+    "status": {"const": "FROZEN_INVENTED_AUTHENTICATED_DECISION_PERSISTENCE_AND_SINGLE_USE_AUTHORIZATION_CONFORMANCE"},
+    "phase": {"const": "B0.20_AUTHENTICATED_DECISION_PERSISTENCE_NO_ACTUAL_AUTHORITY"},
+    "bindings": {"type": "object", "additionalProperties": {"$ref": "#/$defs/artifactBinding"}, "minProperties": 1},
+    "invented_fixture": {"type": "object"},
+    "authentication_policy": {"type": "object"},
+    "persistence_policy": {"type": "object"},
+    "lifecycle_policy": {"type": "object"},
+    "activation_effect": {"type": "object"},
+    "authority": {"type": "object"},
+    "output_policy": {"type": "object"},
+    "evidence_policy": {"type": "object"}
+  },
+  "$defs": {
+    "artifactBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    }
+  }
+}

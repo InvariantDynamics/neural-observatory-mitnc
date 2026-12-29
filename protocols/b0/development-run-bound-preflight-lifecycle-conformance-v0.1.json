@@ -1,0 +1,190 @@
+{
+  "schema_uri": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-run-bound-preflight-lifecycle-conformance-v0.1.schema.json",
+  "schema_version": "0.1",
+  "contract_id": "b0-development-run-bound-preflight-lifecycle-conformance-v0.1",
+  "status": "FROZEN_INVENTED_RUN_BOUND_PREFLIGHT_ISSUANCE_FRESHNESS_AND_SINGLE_USE_LIFECYCLE_CONFORMANCE",
+  "phase": "B0.19_RUN_BOUND_PREFLIGHT_LIFECYCLE_CONFORMANCE_NO_ACTUAL_ISSUANCE",
+  "bindings": {
+    "execution_plan_contract": {
+      "path": "protocols/b0/development-pilot-execution-plan-v0.1.json",
+      "sha256": "66f5f9b74fa213d290650d0e17806380da1c000ce7aef239a693d371f1936c6b"
+    },
+    "runtime_preflight_contract": {
+      "path": "protocols/b0/development-runtime-preflight-conformance-v0.1.json",
+      "sha256": "5ea163db195ee59e53b07730a8e1bb8e989b771a7542878259ad299a83983660"
+    },
+    "runtime_preflight_receipt_schema": {
+      "path": "protocols/schemas/development-runtime-preflight-receipt-v0.1.schema.json",
+      "sha256": "f2bbc332a73bc84861c99b9c32140ba323707fd74f7904c3b8f7153eb5d570ce"
+    },
+    "activation_conformance_contract": {
+      "path": "protocols/b0/development-pilot-activation-receipt-conformance-v0.1.json",
+      "sha256": "37342196128dfc7f20c93e4f200333d895f6ddaa980373584447935bd4a1ea55"
+    },
+    "activation_request_schema": {
+      "path": "protocols/schemas/development-pilot-activation-request-v0.1.schema.json",
+      "sha256": "096f8b5bef5928906f9108151d1fcc4264d883df09ad8479bc38933e9b3a5f95"
+    },
+    "metric_provider_adapter_contract": {
+      "path": "protocols/b0/metric-provider-adapter-v0.1.json",
+      "sha256": "9fde5699e5351c7d88485438fdbb687bf3e9675dbc41828eec83496201c9438d"
+    },
+    "run_bound_receipt_schema": {
+      "path": "protocols/schemas/development-run-bound-preflight-receipt-v0.1.schema.json",
+      "sha256": "9cc89918bae1d5d237302f9d870f67d376925cfe967ed6994298918f14a7c7b2"
+    },
+    "lifecycle_event_schema": {
+      "path": "protocols/schemas/development-run-bound-preflight-lifecycle-event-v0.1.schema.json",
+      "sha256": "005d9fb395dd150009cd231ac655c2e4839a1153d8d06c5cc3f0866a4a3245d3"
+    }
+  },
+  "invented_fixture": {
+    "fixture_id": "b0-19-invented-run-bound-preflight-lifecycle-v0.1",
+    "receipt_id": "b0-19-invented-run-bound-preflight-receipt",
+    "run_id": "b0-19-invented-run",
+    "operator_id": "invented-b0-19-requesting-operator",
+    "issuer_operator_id": "invented-b0-19-preflight-issuer",
+    "lifecycle_actor_id": "invented-b0-19-lifecycle-actor",
+    "base_preflight_receipt_id": "b0-19-invented-base-preflight",
+    "base_preflight_receipt_sha256": "5bb3e12e9bc5d593cbe3a2cd44a9390b1c2fc77f0c3b383ce715f1484d0f0477",
+    "issued_at_utc": "2000-01-01T00:00:00Z",
+    "valid_from_utc": "2000-01-01T00:00:01Z",
+    "valid_until_utc": "2000-01-01T00:05:01Z",
+    "before_validity_utc": "2000-01-01T00:00:00Z",
+    "fresh_evaluation_utc": "2000-01-01T00:02:00Z",
+    "expired_evaluation_utc": "2000-01-01T00:05:01Z",
+    "source_revision": "0000000000000000000000000000000000000000",
+    "source_tree_clean": false,
+    "output_root": "/b0-19-invented-external-output-root",
+    "output_root_device": 0,
+    "output_root_inode": 0,
+    "receipt_class": "INVENTED_CONFORMANCE_FIXTURE",
+    "initial_lifecycle_state": "ISSUED",
+    "actual_receipt_issued": false,
+    "actual_receipt_persisted": false,
+    "actual_authority_effective": false
+  },
+  "issuance_policy": {
+    "actual_receipt_class": "DEVELOPMENT_RUN_BOUND_PREFLIGHT_RECEIPT",
+    "actual_receipt_requires_clean_exact_source_revision": true,
+    "actual_receipt_requires_exact_run_operator_and_output_root": true,
+    "actual_receipt_requires_exact_provider_and_contract_digests": true,
+    "actual_receipt_requires_validated_passing_base_preflight": true,
+    "actual_receipt_requires_atomic_persistence_before_effective": true,
+    "current_constructible_receipt_class": "INVENTED_CONFORMANCE_FIXTURE",
+    "actual_receipt_construction_authorized": false,
+    "actual_receipt_issuance_authorized": false,
+    "actual_receipt_writer_status": "NOT_IMPLEMENTED",
+    "receipt_validation_is_not_authorization": true,
+    "cryptographic_identity_assurance": "NOT_PROVIDED_BY_THIS_LOCAL_RESEARCH_CONTRACT"
+  },
+  "freshness_policy": {
+    "clock_basis": "UTC",
+    "maximum_validity_seconds": 300,
+    "valid_interval": "VALID_FROM_INCLUSIVE_VALID_UNTIL_EXCLUSIVE",
+    "before_valid_from_state": "NOT_YET_VALID",
+    "within_interval_state": "ISSUED",
+    "at_or_after_valid_until_state": "EXPIRED",
+    "future_actual_use_requires_live_source_reverification": true,
+    "future_actual_use_requires_live_provider_reverification": true,
+    "future_actual_use_requires_live_output_root_reverification": true,
+    "clock_rollback_behavior": "FAIL_CLOSED",
+    "expired_receipt_behavior": "REJECT_WITHOUT_TRANSITION_OR_AUTHORITY"
+  },
+  "lifecycle_policy": {
+    "receipt_states": ["ISSUED", "EXPIRED", "REVOKED", "CONSUMED"],
+    "initial_state": "ISSUED",
+    "allowed_transitions": ["ISSUED_TO_EXPIRED", "ISSUED_TO_REVOKED", "ISSUED_TO_CONSUMED"],
+    "terminal_states": ["EXPIRED", "REVOKED", "CONSUMED"],
+    "atomic_single_use_required": true,
+    "conformance_atomicity_mechanism": "IN_MEMORY_MUTEX_AND_COMPARE_STATE_ONLY",
+    "actual_persistent_atomicity_mechanism": "NOT_IMPLEMENTED",
+    "duplicate_consumption_behavior": "REJECT_FAIL_CLOSED",
+    "consumption_requires_fresh_exact_receipt": true,
+    "consumption_means_receipt_authority_token_only": true,
+    "consumption_does_not_mean_dataset_split_consumption": true,
+    "lifecycle_events_persisted": false,
+    "automatic_retry": false
+  },
+  "binding_policy": {
+    "run_id_exact": true,
+    "source_revision_exact": true,
+    "provider_revision_and_digests_exact": true,
+    "output_root_path_device_and_inode_exact": true,
+    "base_preflight_receipt_digest_exact": true,
+    "contract_and_schema_digests_exact": true,
+    "substitution_or_drift_behavior": "REJECT_FAIL_CLOSED",
+    "mutable_aliases_authorized": false
+  },
+  "activation_effect": {
+    "resolved_implementation_prerequisite": "prospective_run_bound_preflight_receipt_lifecycle_conformance_not_implemented",
+    "remaining_B0.13_blockers_after_B0.19": [
+      "run_bound_preflight_receipt_not_issued",
+      "execution_authorization_not_granted",
+      "result_retention_not_authorized"
+    ],
+    "actual_run_bound_receipt_present": false,
+    "actual_activation_request_present": false,
+    "actual_activation_decision_present": false,
+    "actual_retention_grant_present": false,
+    "execution_ready": false,
+    "execution_command_available": false,
+    "development_split_consumed": false,
+    "reserved_splits_consumed": false
+  },
+  "authority": {
+    "execution_authority": "INVENTED_RUN_BOUND_PREFLIGHT_RECEIPT_LIFECYCLE_CONFORMANCE_ONLY",
+    "allowed_operations": [
+      "validate_B0_19_contract_and_bound_schemas",
+      "build_one_deterministic_invented_run_bound_receipt",
+      "validate_invented_receipt_shape_lineage_digests_and_time_bounds",
+      "evaluate_not_yet_valid_fresh_and_expired_states_at_fixed_times",
+      "exercise_in_memory_atomic_single_use_receipt_token_consumption",
+      "exercise_in_memory_receipt_revocation",
+      "emit_one_ephemeral_aggregate_only_lifecycle_conformance_result"
+    ],
+    "denied_operations": [
+      "construct_issue_or_persist_actual_run_bound_preflight_receipt",
+      "authenticate_or_impersonate_actual_operator",
+      "submit_actual_development_pilot_activation_request",
+      "issue_approve_deny_or_persist_actual_activation_decision",
+      "grant_execution_or_result_retention_authority",
+      "create_write_or_probe_output_root",
+      "persist_invented_receipt_event_or_conformance_result",
+      "generate_any_development_surface",
+      "execute_metric_provider_or_decoder",
+      "run_complete_12_seed_development_pilot",
+      "write_or_retain_development_pilot_result",
+      "consume_any_dataset_split",
+      "select_threshold_or_compute_significance",
+      "score_calibration_primary_or_replication",
+      "claim_scientific_B1_neuroscience_BCI_clinical_OFS_or_cross_domain_support"
+    ]
+  },
+  "output_policy": {
+    "location": "IN_MEMORY_ONLY",
+    "invented_receipt_embedded_in_conformance_result": false,
+    "invented_lifecycle_events_embedded_in_conformance_result": false,
+    "aggregate_fixture_digests_embedded": true,
+    "actual_authorization_receipt_embedded": false,
+    "raw_observations_embedded": false,
+    "latent_states_embedded": false,
+    "task_target_samples_embedded": false,
+    "features_predictions_or_model_parameters_embedded": false,
+    "scientific_claim_ready": false
+  },
+  "evidence_policy": {
+    "evidence_class": "E1_INVENTED_RUN_BOUND_PREFLIGHT_RECEIPT_LIFECYCLE_CONFORMANCE_ONLY",
+    "scientific_claim_authority": "NONE",
+    "claim_ceiling": "INVENTED_RECEIPT_SHAPE_FRESHNESS_BINDING_AND_IN_MEMORY_SINGLE_USE_LIFECYCLE_ONLY_NO_ACTUAL_ISSUANCE_AUTHORIZATION_RETENTION_OR_PILOT_EVIDENCE",
+    "authorization_is_scientific_evidence": false,
+    "runtime_performance_support": "NOT_BENCHMARKED",
+    "primary_incremental_prediction_support": "NOT_EXECUTED",
+    "B1_support": "NOT_AUTHORIZED",
+    "neuroscience_support": "NOT_AUTHORIZED",
+    "BCI_support": "NOT_AUTHORIZED",
+    "clinical_support": "NOT_AUTHORIZED",
+    "OFS_general_support": "NOT_AUTHORIZED",
+    "cross_domain_support": "NOT_AUTHORIZED"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-authenticated-activation-decision-lifecycle-event-v0.1.schema.json",
+  "title": "Neural Observatory B0.20 invented authenticated decision lifecycle event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_uri", "schema_version", "event_id", "event_class", "fixture_id", "envelope_binding", "event_type", "actor_id", "observed_at_utc", "prior_state", "resulting_state", "atomic_claim_acquired", "effect", "content_sha256"],
+  "properties": {
+    "schema_uri": {"const": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-authenticated-activation-decision-lifecycle-event-v0.1.schema.json"},
+    "schema_version": {"const": "0.1"},
+    "event_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"},
+    "event_class": {"const": "INVENTED_AUTHENTICATED_DECISION_LIFECYCLE_CONFORMANCE_FIXTURE"},
+    "fixture_id": {"type": "string", "minLength": 1},
+    "envelope_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["envelope_id", "envelope_sha256", "token_id", "run_id"],
+      "properties": {
+        "envelope_id": {"type": "string", "minLength": 1},
+        "envelope_sha256": {"$ref": "#/$defs/sha256"},
+        "token_id": {"type": "string", "minLength": 1},
+        "run_id": {"type": "string", "minLength": 1}
+      }
+    },
+    "event_type": {"enum": ["CONSUMED", "REVOKED"]},
+    "actor_id": {"type": "string", "minLength": 1},
+    "observed_at_utc": {"$ref": "#/$defs/utcTimestamp"},
+    "prior_state": {"const": "PERSISTED_UNUSED"},
+    "resulting_state": {"enum": ["CONSUMED", "REVOKED"]},
+    "atomic_claim_acquired": {"const": true},
+    "effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["conformance_token_consumed", "conformance_token_revoked", "event_persisted", "dataset_split_consumed", "activation_request_authorized", "execution_authorized", "retention_authorized"],
+      "properties": {
+        "conformance_token_consumed": {"type": "boolean"},
+        "conformance_token_revoked": {"type": "boolean"},
+        "event_persisted": {"const": true},
+        "dataset_split_consumed": {"const": false},
+        "activation_request_authorized": {"const": false},
+        "execution_authorized": {"const": false},
+        "retention_authorized": {"const": false}
+      }
+    },
+    "content_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"event_type": {"const": "CONSUMED"}}},
+      "then": {"properties": {"resulting_state": {"const": "CONSUMED"}, "effect": {"properties": {"conformance_token_consumed": {"const": true}, "conformance_token_revoked": {"const": false}}}}}
+    },
+    {
+      "if": {"properties": {"event_type": {"const": "REVOKED"}}},
+      "then": {"properties": {"resulting_state": {"const": "REVOKED"}, "effect": {"properties": {"conformance_token_consumed": {"const": false}, "conformance_token_revoked": {"const": true}}}}}
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "utcTimestamp": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"}
+  }
+}

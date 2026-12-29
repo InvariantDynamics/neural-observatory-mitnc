@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-harness-conformance-v0.1.schema.json",
+  "title": "Neural Observatory B0.7 single-artifact harness conformance",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_uri",
+    "schema_version",
+    "contract_id",
+    "status",
+    "phase",
+    "bindings",
+    "sentinel_scope",
+    "temporal_partition",
+    "implementation",
+    "authority",
+    "output_policy",
+    "evidence_policy"
+  ],
+  "properties": {
+    "schema_uri": {"const": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-harness-conformance-v0.1.schema.json"},
+    "schema_version": {"const": "0.1"},
+    "contract_id": {"const": "b0-development-harness-conformance-v0.1"},
+    "status": {"const": "FROZEN_HARNESS_CONFORMANCE_CONTRACT"},
+    "phase": {"const": "B0.7_SINGLE_ARTIFACT_HARNESS_CONFORMANCE_ONLY"},
+    "bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pilot_preregistration",
+        "development_execution_contract",
+        "distinguishability_collapse_contract",
+        "measurement_baseline_contract"
+      ],
+      "properties": {
+        "pilot_preregistration": {"$ref": "#/$defs/artifactBinding"},
+        "development_execution_contract": {"$ref": "#/$defs/artifactBinding"},
+        "distinguishability_collapse_contract": {"$ref": "#/$defs/artifactBinding"},
+        "measurement_baseline_contract": {"$ref": "#/$defs/artifactBinding"}
+      }
+    },
+    "sentinel_scope": {
+      "const": {
+        "role": "development",
+        "seed": 1101,
+        "surface_steps": 96,
+        "artifact_kind": "channel_loss",
+        "artifact_level": 0.5,
+        "one_artifact_per_invocation": true,
+        "complete_pilot": false,
+        "provider_metrics": "REQUIRED_ABSTENTION_PROVIDER_EXECUTION_NOT_AUTHORIZED"
+      }
+    },
+    "temporal_partition": {
+      "const": {
+        "feature_indices": "[0,48)",
+        "decoder_train_indices": "[0,48)",
+        "train_validation_purge_indices": "[48,56)",
+        "decoder_validation_indices": "[56,72)",
+        "validation_test_purge_indices": "[72,80)",
+        "decoder_test_indices": "[80,96)",
+        "purged_samples_used": false,
+        "maximum_observation_window_steps": 8,
+        "purge_width_steps": 8,
+        "purge_rule": "each_purge_width_not_less_than_maximum_observation_window_steps"
+      }
+    },
+    "implementation": {
+      "const": {
+        "baseline_adapter": "slice_exact_training_observations_then_apply_unchanged_B0.5_estimators",
+        "block_digest": "canonical_sha256_of_source_artifact_digest_indices_and_observations",
+        "distinguishability": "unchanged_B0.4_static_operator_estimator",
+        "ridge_linear": {
+          "centering_and_scaling": "training_statistics_only",
+          "constant_feature_scale": 1.0,
+          "regularization_grid": [0.000001, 0.0001, 0.01, 1.0, 100.0],
+          "normal_equation_solver": "gaussian_elimination_with_partial_pivoting",
+          "pivot_tolerance": 1e-12,
+          "tie_break": "smallest_regularization"
+        },
+        "kalman_filter": {
+          "target_and_measurement_scaling": "training_statistics_only",
+          "dynamics_fit": "ridge_normal_equations_alpha_0.000001",
+          "measurement_fit": "ridge_normal_equations_alpha_0.000001",
+          "covariance_floor_grid": [0.000001, 0.0001, 0.01],
+          "block_initialization": "zero_state_identity_covariance",
+          "decode": "causal_predict_then_update_without_smoothing",
+          "innovation_solver": "gaussian_elimination_with_partial_pivoting",
+          "pivot_tolerance": 1e-12,
+          "tie_break": "largest_covariance_floor"
+        },
+        "score": "test_normalized_squared_error_against_training_target_mean",
+        "decoder_loss": "artifact_score_minus_matched_undegraded_score",
+        "target_shift_control": "circular_rotate_training_targets_forward_by_17_with_wrap_confined_to_[0,48)_while_observations_remain_fixed",
+        "target_shift_evaluation": "select_on_unshifted_validation_targets_and_score_unshifted_test_targets",
+        "nonfinite_or_singular_behavior": "ABSTAIN_WITHOUT_VALUE"
+      }
+    },
+    "authority": {
+      "const": {
+        "execution_authority": "SINGLE_DEVELOPMENT_ARTIFACT_CONFORMANCE_SENTINEL_ONLY",
+        "allowed_operations": [
+          "validate_harness_contract",
+          "generate_exact_in_memory_sentinel_surface",
+          "measure_exact_training_block_baselines",
+          "compute_eligible_B0.4_sentinel",
+          "fit_and_score_two_decoder_sentinels",
+          "run_target_shift_and_randomized_observer_controls",
+          "emit_ephemeral_aggregate_sentinel"
+        ],
+        "denied_operations": [
+          "execute_metric_provider",
+          "adapt_provider_result_as_pilot_evidence",
+          "run_any_other_seed_or_artifact",
+          "run_complete_development_pilot",
+          "fit_incremental_prediction_meta_model",
+          "select_threshold",
+          "score_calibration",
+          "score_primary",
+          "score_replication",
+          "persist_sentinel_or_result",
+          "claim_scientific_support"
+        ]
+      }
+    },
+    "output_policy": {
+      "const": {
+        "location": "IN_MEMORY_ONLY",
+        "payload": "AGGREGATE_VALUES_STATUSES_AND_DIGESTS_ONLY",
+        "raw_observations_embedded": false,
+        "task_targets_embedded": false,
+        "predictions_embedded": false,
+        "model_parameters_embedded": false,
+        "scientific_claim_ready": false
+      }
+    },
+    "evidence_policy": {
+      "const": {
+        "evidence_class": "E1_HARNESS_IMPLEMENTATION_BEHAVIOR_ONLY",
+        "scientific_claim_authority": "NONE",
+        "claim_ceiling": "ONE_EPHEMERAL_DEVELOPMENT_SENTINEL_NOT_PILOT_EVIDENCE",
+        "B1_support": "NOT_AUTHORIZED"
+      }
+    }
+  },
+  "$defs": {
+    "artifactBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    }
+  }
+}

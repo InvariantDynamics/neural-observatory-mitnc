@@ -1,0 +1,586 @@
+{
+  "all_authorization_flags_false": true,
+  "bindings": {
+    "b0_22_decision_schema": {
+      "file_sha256": "72adc3e06c94fd604411c1be68fdebe8f8e3f4d5a397140db592d4c619b311e2",
+      "path": "protocols/schemas/development-operational-authorization-decision-v0.1.schema.json"
+    },
+    "b0_22_design": {
+      "canonical_sha256": "f70848b3b2f76900103f2b5367659023c604a8292dfab47af8f2756b4363505e",
+      "contract_id": "b0-development-operational-authorization-workflow-design-v0.1",
+      "file_sha256": "090a6e7513160b31591288d2345272c3dc717f751996b737f27baffdcc04cb27",
+      "path": "protocols/b0/development-operational-authorization-workflow-design-v0.1.json",
+      "status": "FROZEN_WORKFLOW_DESIGN_DECISION_REQUIRED"
+    },
+    "b0_22_design_contract_id": "b0-development-operational-authorization-workflow-design-v0.1",
+    "b0_22_design_schema": {
+      "file_sha256": "afd55feb02f4f0ad97b0aa63c3892f44c45e4f9a71ff66f37c481d6191c8bbf3",
+      "path": "protocols/schemas/development-operational-authorization-workflow-design-v0.1.schema.json"
+    },
+    "b0_22_design_status": "FROZEN_WORKFLOW_DESIGN_DECISION_REQUIRED",
+    "bci_dataset_manifest": {
+      "file_sha256": "1dde13cfd9f3def9618736b198bbd29c294f590db4eef5c30d7e9f6fb55e1984",
+      "path": "protocols/b0/bci-dataset-manifest-v0.1.json"
+    }
+  },
+  "checklist_id": "b0-22-mc-maze-small-ten-decision-sign-off-checklist-v0.1",
+  "claim_ceiling": "TYPED_DECISION_SURFACE_AND_READINESS_GAPS_ONLY_NO_IDENTITY_RECEIPT_AUTHORITY_EXECUTION_RETENTION_DATA_OR_SCIENTIFIC_EVIDENCE",
+  "content_sha256": "a92d0a6d74302b0a48126e211e2b353b46636944bbad9badd687a524350de1f7",
+  "content_sha256_algorithm": "sha256 over canonical JSON (sort_keys=True, separators=(',', ':')) of this object excluding content_sha256",
+  "current_gate": {
+    "actual_identity_verified": false,
+    "approval_policy_execution_authorized": false,
+    "approval_policy_retention_authorized": false,
+    "approved_development_seed_ids": [],
+    "authorization_flags": {
+      "actual_identity_verified": false,
+      "approved_decision_present": false,
+      "atlas_admission_authorized": false,
+      "evidence_package_policy_approved": false,
+      "execution_authorized": false,
+      "explicit_one_shot_authorization_present": false,
+      "failure_policy_approved": false,
+      "identity_adapter_implemented": false,
+      "localization_measurement_authorized": false,
+      "model_load_authorized": false,
+      "product_promotion_authorized": false,
+      "record_generation_authorized": false,
+      "replication_authorized": false,
+      "resonance_episode_evaluation_authorized": false,
+      "retention_authorized": false,
+      "role_assignments_effective": false,
+      "scope_approved": false,
+      "shortcut_refit_authorized": false,
+      "task_level_authorization_recorded": false
+    },
+    "development_split_consumed": false,
+    "execution_ready": false,
+    "identity_adapter_implemented": false,
+    "operational_blockers": [
+      "run_bound_preflight_receipt_not_issued",
+      "execution_authorization_not_granted",
+      "result_retention_not_authorized"
+    ],
+    "output_root": "UNRESOLVED_EXTERNAL_ABSOLUTE_PATH",
+    "readiness_status": "DECISION_REQUIRED",
+    "reserved_splits_consumed": false,
+    "retention_ready": false,
+    "role_assignments_effective": false,
+    "task_level_authorization_recorded": false,
+    "unresolved_decision_count": 10,
+    "unresolved_decisions": [
+      "issuer_subject_not_designated",
+      "revoker_subject_not_designated",
+      "runner_subject_not_designated",
+      "identity_provider_not_selected",
+      "approval_evidence_verifier_not_implemented",
+      "development_seed_scope_not_approved",
+      "external_output_root_not_designated",
+      "abort_runbook_not_approved",
+      "incident_destination_not_designated",
+      "evidence_package_destination_not_designated"
+    ]
+  },
+  "dataset_split_consumed": false,
+  "decisions": [
+    {
+      "blocking_consequence": "Readiness stays DECISION_REQUIRED; approved_decision_present=false; task_level_authorization_recorded=false; execution_ready=false; no development pilot command exists and no dataset split can be consumed.",
+      "decision_id": "D1",
+      "decision_key": "issuer_subject",
+      "options_fields": [
+        "role_policy.issuer_subject (currently UNRESOLVED_NAMED_HUMAN_REQUIRED)",
+        "decision.issuer.subject_id (non-empty string; named human; service accounts forbidden)",
+        "decision.issuer.identity_provider (non-empty string; must match D4)",
+        "decision.issuer.assurance_level = PHISHING_RESISTANT_MFA_FRESH_SESSION (const)",
+        "decision.issuer.session_id, authenticated_at_utc, authentication_event_sha256, approval_evidence_sha256"
+      ],
+      "question": "Who is the named human issuer authorized to issue the prospective B0.22 development operational-authorization decision for the MC_Maze_Small development path?",
+      "recommended_default": "UNRESOLVED_NAMED_HUMAN_REQUIRED \u2014 keep blocked and do not substitute a service account or shared identity; the owner must name a specific human issuer in the external controlled store before any decision record can be approved.",
+      "recorded_in": {
+        "b0_22_contract_fields": [
+          "role_policy.issuer_subject",
+          "role_policy.issuer_and_revoker_must_be_distinct",
+          "role_policy.self_approval_authorized",
+          "role_policy.service_account_may_self_authorize",
+          "current_gate.unresolved_decisions[0]"
+        ],
+        "b0_22_contract_path": "protocols/b0/development-operational-authorization-workflow-design-v0.1.json#role_policy.issuer_subject",
+        "b0_22_design_schema_path": "protocols/schemas/development-operational-authorization-workflow-design-v0.1.schema.json#/properties/role_policy",
+        "prospective_decision_schema_path": "protocols/schemas/development-operational-authorization-decision-v0.1.schema.json#/properties/issuer"
+      },
+      "unresolved_decision_id": "issuer_subject_not_designated"
+    },
+    {
+      "blocking_consequence": "Readiness stays DECISION_REQUIRED; decision_effective=false; revocation_channel_required remains unsatisfied; no execution or retention authority can be granted.",
+      "decision_id": "D2",
+      "decision_key": "revoker_subject",
+      "options_fields": [
+        "role_policy.revoker_subject (currently UNRESOLVED_NAMED_HUMAN_REQUIRED)",
+        "decision.revoker.subject_id (non-empty string; named human)",
+        "decision.revoker.identity_provider (non-empty string; must match D4)",
+        "decision.revoker.distinct_from_issuer = true (const)",
+        "decision.revoker.revocation_channel_id (non-empty string; required by approval_policy.revocation_channel_required=true)"
+      ],
+      "question": "Who is the named human revoker, distinct from the issuer, authorized to revoke the MC_Maze_Small development operational-authorization decision?",
+      "recommended_default": "UNRESOLVED_NAMED_HUMAN_REQUIRED \u2014 keep blocked; the revoker must be a second named human distinct from D1 with an explicit revocation channel.",
+      "recorded_in": {
+        "b0_22_contract_fields": [
+          "role_policy.revoker_subject",
+          "role_policy.issuer_and_revoker_must_be_distinct",
+          "approval_policy.revocation_channel_required",
+          "current_gate.unresolved_decisions[1]"
+        ],
+        "b0_22_contract_path": "protocols/b0/development-operational-authorization-workflow-design-v0.1.json#role_policy.revoker_subject",
+        "b0_22_design_schema_path": "protocols/schemas/development-operational-authorization-workflow-design-v0.1.schema.json#/properties/role_policy",
+        "prospective_decision_schema_path": "protocols/schemas/development-operational-authorization-decision-v0.1.schema.json#/properties/revoker"
+      },
+      "unresolved_decision_id": "revoker_subject_not_designated"
+    },
+    {
+      "blocking_consequence": "Readiness stays DECISION_REQUIRED; no runner identity is frozen; execution_ready=false; no run-bound preflight receipt can be issued or checked against a runner.",
+      "decision_id": "D3",
+      "decision_key": "runner_subject",
+      "options_fields": [
+        "role_policy.runner_subject (currently UNRESOLVED_NAMED_HUMAN_REQUIRED)",
+        "decision.runner.subject_id (non-empty string)",
+        "decision.runner.identity_provider (non-empty string; must match D4)",
+        "decision.runner.execution_identity_must_match = true (const)"
+      ],
+      "question": "Who is the exact named runner identity that a later execution gate must authenticate and match before any MC_Maze_Small development pilot could run?",
+      "recommended_default": "UNRESOLVED_NAMED_HUMAN_REQUIRED \u2014 keep blocked; designate the exact running human identity, not a CI bot or shared account.",
+      "recorded_in": {
+        "b0_22_contract_fields": [
+          "role_policy.runner_subject",
+          "role_policy.role_assignments_effective",
+          "current_gate.unresolved_decisions[2]"
+        ],
+        "b0_22_contract_path": "protocols/b0/development-operational-authorization-workflow-design-v0.1.json#role_policy.runner_subject",
+        "b0_22_design_schema_path": "protocols/schemas/development-operational-authorization-workflow-design-v0.1.schema.json#/properties/role_policy",
+        "prospective_decision_schema_path": "protocols/schemas/development-operational-authorization-decision-v0.1.schema.json#/properties/runner"
+      },
+      "unresolved_decision_id": "runner_subject_not_designated"
+    },
+    {
+      "blocking_consequence": "Readiness stays DECISION_REQUIRED; identity_adapter_implemented=false and actual_identity_verified=false; the decision schema's phishing-resistant assurance cannot be satisfied; execution_ready=false.",
+      "decision_id": "D4",
+      "decision_key": "identity_provider",
+      "options_fields": [
+        "identity_policy.identity_provider (currently UNRESOLVED)",
+        "identity_policy.minimum_assurance = PHISHING_RESISTANT_MFA_FRESH_SESSION",
+        "identity_policy.maximum_authentication_age_seconds = 900",
+        "identity_policy.authentication_event_digest_required = true; session_identifier_required = true; approval_evidence_digest_required = true",
+        "identity_policy.credential_material_allowed_in_git = false",
+        "decision.{issuer,revoker,runner}.identity_provider and decision.issuer.assurance_level/session_id/authenticated_at_utc/authentication_event_sha256"
+      ],
+      "question": "Which identity provider and authentication mechanism will supply phishing-resistant MFA evidence no older than 900 seconds for issuer, revoker, and runner?",
+      "recommended_default": "UNRESOLVED \u2014 keep blocked and do not select a provider in-repository; if the owner chooses to proceed, select an existing phishing-resistant IdP whose fresh-session assertion can be independently verified outside Git.",
+      "recorded_in": {
+        "b0_22_contract_fields": [
+          "identity_policy.identity_provider",
+          "identity_policy.minimum_assurance",
+          "identity_policy.maximum_authentication_age_seconds",
+          "identity_policy.authentication_event_digest_required",
+          "identity_policy.session_identifier_required",
+          "identity_policy.approval_evidence_digest_required",
+          "identity_policy.credential_material_allowed_in_git",
+          "identity_policy.identity_adapter_implemented",
+          "identity_policy.actual_identity_verified",
+          "current_gate.unresolved_decisions[3]"
+        ],
+        "b0_22_contract_path": "protocols/b0/development-operational-authorization-workflow-design-v0.1.json#identity_policy.identity_provider",
+        "b0_22_design_schema_path": "protocols/schemas/development-operational-authorization-workflow-design-v0.1.schema.json#/properties/identity_policy",
+        "prospective_decision_schema_path": "protocols/schemas/development-operational-authorization-decision-v0.1.schema.json#/properties/issuer/properties/identity_provider"
+      },
+      "unresolved_decision_id": "identity_provider_not_selected"
+    },
+    {
+      "blocking_consequence": "Readiness stays DECISION_REQUIRED; approval evidence cannot be verified; authority.approval_evidence_verified must remain false and no APPROVED decision can be effective.",
+      "decision_id": "D5",
+      "decision_key": "approval_evidence_verifier",
+      "options_fields": [
+        "current_gate.unresolved_decisions[4] = approval_evidence_verifier_not_implemented",
+        "decision.approval_evidence_verifier.verifier_id (non-empty string)",
+        "decision.approval_evidence_verifier.verifier_version (non-empty string)",
+        "decision.approval_evidence_verifier.verifier_policy_sha256 (64 lowercase hex)",
+        "identity_policy.approval_evidence_digest_required = true; identity_policy.identity_adapter_implemented = false"
+      ],
+      "question": "Which approval-evidence verifier identity, version, and policy digest will verify the issuer's approval evidence before any operational effect?",
+      "recommended_default": "UNRESOLVED \u2014 keep blocked; no verifier is implemented, and schema validity must never be treated as approval-evidence verification.",
+      "recorded_in": {
+        "b0_22_contract_fields": [
+          "identity_policy.approval_evidence_digest_required",
+          "identity_policy.identity_adapter_implemented",
+          "current_gate.unresolved_decisions[4]"
+        ],
+        "b0_22_contract_path": "protocols/b0/development-operational-authorization-workflow-design-v0.1.json#current_gate.unresolved_decisions[4]",
+        "b0_22_design_schema_path": "protocols/schemas/development-operational-authorization-workflow-design-v0.1.schema.json#/properties/identity_policy",
+        "prospective_decision_schema_path": "protocols/schemas/development-operational-authorization-decision-v0.1.schema.json#/properties/approval_evidence_verifier"
+      },
+      "unresolved_decision_id": "approval_evidence_verifier_not_implemented"
+    },
+    {
+      "blocking_consequence": "Readiness stays DECISION_REQUIRED; approved_development_seed_ids stays empty; development split remains unconsumed; no MC_Maze_Small pilot command exists.",
+      "decision_id": "D6",
+      "decision_key": "development_seed_scope",
+      "options_fields": [
+        "scope_policy.allowed_development_seed_ids = [1101, 1102, 1103, 1104, 1105, 1106, 1107, 1108, 1109, 1110, 1111, 1112]",
+        "scope_policy.approved_development_seed_ids (currently []; decision requires minItems 1, maxItems 12, unique items from 1101..1112)",
+        "scope_policy.candidate_split_role = development",
+        "scope_policy.calibration_access_authorized = false; primary_access_authorized = false; replication_access_authorized = false",
+        "scope_policy.scope_approved (currently false)",
+        "decision.scope.split_role = development (const); decision.scope.development_seed_ids"
+      ],
+      "question": "Which subset of the frozen development seed family 1101..1112 is approved for the MC_Maze_Small development path?",
+      "recommended_default": "Keep approved_development_seed_ids = [] until a separate frozen MC_Maze_Small preregistration exists; if the owner chooses to proceed, the minimal recommended first scope is [1101] only, never calibration/primary/replication.",
+      "recorded_in": {
+        "b0_22_contract_fields": [
+          "scope_policy.candidate_split_role",
+          "scope_policy.allowed_development_seed_ids",
+          "scope_policy.approved_development_seed_ids",
+          "scope_policy.scope_approved",
+          "current_gate.unresolved_decisions[5]"
+        ],
+        "b0_22_contract_path": "protocols/b0/development-operational-authorization-workflow-design-v0.1.json#scope_policy.approved_development_seed_ids",
+        "b0_22_design_schema_path": "protocols/schemas/development-operational-authorization-workflow-design-v0.1.schema.json#/properties/scope_policy",
+        "prospective_decision_schema_path": "protocols/schemas/development-operational-authorization-decision-v0.1.schema.json#/properties/scope/properties/development_seed_ids"
+      },
+      "unresolved_decision_id": "development_seed_scope_not_approved"
+    },
+    {
+      "blocking_consequence": "Readiness stays DECISION_REQUIRED; output_root_designated=false; no run-bound preflight receipt or result package can target a valid external destination; development split remains unconsumed.",
+      "decision_id": "D7",
+      "decision_key": "external_output_root",
+      "options_fields": [
+        "scope_policy.output_root (currently UNRESOLVED_EXTERNAL_ABSOLUTE_PATH)",
+        "scope_policy.output_root_identity_required = true",
+        "scope_policy.run_id (currently UNRESOLVED)",
+        "decision.scope.output_root (pattern ^/; absolute path outside Git)",
+        "decision.scope.output_root_device (integer >= 0)",
+        "decision.scope.output_root_inode (integer >= 1)"
+      ],
+      "question": "Which existing external absolute output root (outside Git) will receive MC_Maze_Small development artifacts, and what are its device/inode identity values?",
+      "recommended_default": "UNRESOLVED_EXTERNAL_ABSOLUTE_PATH \u2014 keep blocked; if the owner proceeds, designate a dedicated absolute directory outside every repository (e.g. under the neural-observatory lab root), record its device/inode, and never use a repository-local path.",
+      "recorded_in": {
+        "b0_22_contract_fields": [
+          "scope_policy.output_root",
+          "scope_policy.output_root_identity_required",
+          "scope_policy.run_id",
+          "current_gate.unresolved_decisions[6]"
+        ],
+        "b0_22_contract_path": "protocols/b0/development-operational-authorization-workflow-design-v0.1.json#scope_policy.output_root",
+        "b0_22_design_schema_path": "protocols/schemas/development-operational-authorization-workflow-design-v0.1.schema.json#/properties/scope_policy",
+        "prospective_decision_schema_path": "protocols/schemas/development-operational-authorization-decision-v0.1.schema.json#/properties/scope"
+      },
+      "unresolved_decision_id": "external_output_root_not_designated"
+    },
+    {
+      "blocking_consequence": "Readiness stays DECISION_REQUIRED; failure_policy_approved=false; ambiguous-commit handling cannot be exercised and no execution is authorized.",
+      "decision_id": "D8",
+      "decision_key": "abort_runbook",
+      "options_fields": [
+        "failure_policy.abort_runbook_id (currently UNRESOLVED)",
+        "failure_policy.abort_runbook_digest_required = true",
+        "failure_policy.ambiguous_commit_action = STOP_AND_RECONCILE_NO_RETRY (const)",
+        "failure_policy.resume_after_failure = false (const)",
+        "decision.failure_policy.abort_runbook_id (non-empty string)",
+        "decision.failure_policy.abort_runbook_sha256 (64 lowercase hex)"
+      ],
+      "question": "Which abort runbook (id and content digest) governs stopping and reconciling an MC_Maze_Small development run?",
+      "recommended_default": "UNRESOLVED \u2014 keep blocked; if the owner proceeds, name a reviewed abort runbook and bind its SHA-256; never enable automatic retry or partial-result promotion.",
+      "recorded_in": {
+        "b0_22_contract_fields": [
+          "failure_policy.abort_runbook_id",
+          "failure_policy.abort_runbook_digest_required",
+          "failure_policy.ambiguous_commit_action",
+          "failure_policy.resume_after_failure",
+          "failure_policy.failure_policy_approved",
+          "current_gate.unresolved_decisions[7]"
+        ],
+        "b0_22_contract_path": "protocols/b0/development-operational-authorization-workflow-design-v0.1.json#failure_policy.abort_runbook_id",
+        "b0_22_design_schema_path": "protocols/schemas/development-operational-authorization-workflow-design-v0.1.schema.json#/properties/failure_policy",
+        "prospective_decision_schema_path": "protocols/schemas/development-operational-authorization-decision-v0.1.schema.json#/properties/failure_policy/properties/abort_runbook_id"
+      },
+      "unresolved_decision_id": "abort_runbook_not_approved"
+    },
+    {
+      "blocking_consequence": "Readiness stays DECISION_REQUIRED; failure_policy_approved=false; no incident path exists and no execution is authorized.",
+      "decision_id": "D9",
+      "decision_key": "incident_destination",
+      "options_fields": [
+        "failure_policy.incident_destination_id (currently UNRESOLVED)",
+        "failure_policy.ambiguous_commit_action = STOP_AND_RECONCILE_NO_RETRY",
+        "decision.failure_policy.incident_destination_id (non-empty string)"
+      ],
+      "question": "Which controlled incident destination will receive MC_Maze_Small development incident reports if a run must stop or be reconciled?",
+      "recommended_default": "UNRESOLVED \u2014 keep blocked; if the owner proceeds, name a specific controlled incident destination outside the repository, not a personal inbox or unlogged channel.",
+      "recorded_in": {
+        "b0_22_contract_fields": [
+          "failure_policy.incident_destination_id",
+          "failure_policy.ambiguous_commit_action",
+          "failure_policy.failure_policy_approved",
+          "current_gate.unresolved_decisions[8]"
+        ],
+        "b0_22_contract_path": "protocols/b0/development-operational-authorization-workflow-design-v0.1.json#failure_policy.incident_destination_id",
+        "b0_22_design_schema_path": "protocols/schemas/development-operational-authorization-workflow-design-v0.1.schema.json#/properties/failure_policy",
+        "prospective_decision_schema_path": "protocols/schemas/development-operational-authorization-decision-v0.1.schema.json#/properties/failure_policy/properties/incident_destination_id"
+      },
+      "unresolved_decision_id": "incident_destination_not_designated"
+    },
+    {
+      "blocking_consequence": "Readiness stays DECISION_REQUIRED; evidence_package_policy_approved=false; retention_authorized=false; result_retention_not_authorized remains an operational blocker.",
+      "decision_id": "D10",
+      "decision_key": "evidence_package_destination",
+      "options_fields": [
+        "evidence_package_policy.storage_destination (currently UNRESOLVED)",
+        "evidence_package_policy.storage_class = EXTERNAL_CONTROLLED_STORE_OUTSIDE_GIT",
+        "evidence_package_policy.raw_neural_payload_embedded = false; authorization_is_scientific_evidence = false; scientific_claim_ready = false",
+        "evidence_package_policy.required_records = [SOURCE_AND_CONTRACT_DIGEST_MANIFEST, AUTHENTICATION_AND_APPROVAL_EVIDENCE_DIGESTS, RUN_BOUND_PREFLIGHT_RECEIPT_DIGEST, EXECUTION_EVENT_JOURNAL, FAILURE_AND_COUNTEREVIDENCE_RECORDS, RESULT_RETENTION_DISPOSITION, DATASET_SPLIT_CONSUMPTION_READBACK]",
+        "decision.evidence_package.manifest_sha256; result_schema_sha256; storage_class = EXTERNAL_CONTROLLED_STORE_OUTSIDE_GIT (const); storage_destination_id (non-empty string); raw_neural_payload_embedded = false (const); scientific_claim_ready = false (const)"
+      ],
+      "question": "Which external controlled evidence-package destination and manifest identity will retain the aggregate metadata-only MC_Maze_Small development evidence after sign-off?",
+      "recommended_default": "UNRESOLVED \u2014 keep blocked; if the owner proceeds, designate a controlled external store outside Git that can preserve the seven required records; never embed raw neural payloads and never treat the evidence package as a scientific claim.",
+      "recorded_in": {
+        "b0_22_contract_fields": [
+          "evidence_package_policy.storage_destination",
+          "evidence_package_policy.storage_class",
+          "evidence_package_policy.required_records",
+          "evidence_package_policy.evidence_package_policy_approved",
+          "current_gate.unresolved_decisions[9]"
+        ],
+        "b0_22_contract_path": "protocols/b0/development-operational-authorization-workflow-design-v0.1.json#evidence_package_policy.storage_destination",
+        "b0_22_design_schema_path": "protocols/schemas/development-operational-authorization-workflow-design-v0.1.schema.json#/properties/evidence_package_policy",
+        "prospective_decision_schema_path": "protocols/schemas/development-operational-authorization-decision-v0.1.schema.json#/properties/evidence_package"
+      },
+      "unresolved_decision_id": "evidence_package_destination_not_designated"
+    }
+  ],
+  "decisions_required_count": 10,
+  "evidence_class": "E0_OPERATIONAL_AUTHORIZATION_WORKFLOW_DESIGN_ONLY",
+  "evidence_stage": "E0",
+  "execution_authority": "WORKFLOW_DESIGN_ONLY_NO_OPERATIONAL_AUTHORITY",
+  "flow_contract": {
+    "authority_state": "NO_AUTHORITY",
+    "ceiling": "E1",
+    "invariantcomputer_bundle": {
+      "authority_state": "NO_AUTHORITY",
+      "execution_authorized": false,
+      "forbidden_raw_payload_markers": [
+        "prompt_text",
+        ".safetensors",
+        "raw_hidden_states",
+        "raw_logits",
+        "model_weights"
+      ],
+      "maximum_bundle_bytes": 1048576,
+      "raw_payloads_included": false,
+      "receipt_count_maximum": 16,
+      "receipt_fields": [
+        {
+          "constraints": "non-empty; unique within bundle",
+          "json_type": "string",
+          "meaning": "Unique receipt identifier within the neural-atlas-bundle.v1 neuralReceipts array; duplicates are rejected by InvariantComputer.",
+          "name": "receiptId",
+          "required": true
+        },
+        {
+          "constraints": "enum includes OSTERTomographyReceipt; ceiling E1",
+          "json_type": "string",
+          "meaning": "OFS/Neural Geometry record type; must be OSTERTomographyReceipt for this flow.",
+          "name": "recordType",
+          "required": true
+        },
+        {
+          "constraints": "non-empty text",
+          "json_type": "string",
+          "meaning": "Repository that produced the receipt (neural-observatory for biological summaries).",
+          "name": "sourceRepository",
+          "required": true
+        },
+        {
+          "constraints": "non-empty text",
+          "json_type": "string",
+          "meaning": "Commit/revision of the producing repository or pinned upstream binding.",
+          "name": "sourceRevision",
+          "required": true
+        },
+        {
+          "constraints": "64 lowercase hex characters",
+          "json_type": "string",
+          "meaning": "SHA-256 digest of the metadata-only receipt content.",
+          "name": "receiptSha256",
+          "required": true
+        },
+        {
+          "constraints": "E0, E1, or E2; OSTERTomographyReceipt <= E1",
+          "json_type": "string",
+          "meaning": "Claim rung asserted by this receipt; cannot exceed evidenceStageCeiling or the per-record-type ceiling.",
+          "name": "evidenceStage",
+          "required": true
+        },
+        {
+          "constraints": "E1",
+          "json_type": "string",
+          "meaning": "Maximum permitted claim rung for this record; E1 for OSTERTomographyReceipt.",
+          "name": "evidenceStageCeiling",
+          "required": true
+        },
+        {
+          "constraints": "one of confirmatory_pass, diagnostic_hold, eligible_for_next_surrogate_ablation, hold_mfkan_as_diagnostic_runner, abstain, valid_but_blocked",
+          "json_type": "string",
+          "meaning": "Typed verdict carried by the receipt.",
+          "name": "gateVerdict",
+          "required": true
+        },
+        {
+          "constraints": "non-empty; scanned for forbidden raw-payload markers",
+          "json_type": "string",
+          "meaning": "Bounded metadata-only human-readable summary; no prompt text, raw activations, hidden states, logits, or weights.",
+          "name": "summary",
+          "required": true
+        }
+      ],
+      "record_type": "OSTERTomographyReceipt",
+      "record_type_ceiling": "E1",
+      "repository": "invariantcomputer",
+      "schema_version": "neural-atlas-bundle.v1"
+    },
+    "notes": [
+      "Once the ten B0.22 decisions are signed off and a separate execution prerequisite is satisfied, neural-observatory biological OSTERTomographyReceipt metadata summaries can flow through observer-frame-system into InvariantComputer's neural-atlas-bundle.v1 without schema changes.",
+      "OSTERTomographyReceipt is capped at evidence stage E1 by both the OFS adapter claim-rung table and InvariantComputer's recordTypeCeilings.",
+      "InvariantComputer import accepts no execution authority: authorityState must be NO_AUTHORITY, executionAuthorized must be false, and rawPayloadsIncluded must be false.",
+      "No biological receipt has been produced or imported; all dataset payloads remain unopened and every split remains unconsumed."
+    ],
+    "ofs_adapter": {
+      "authority_state": "NO_AUTHORITY",
+      "contract_state": "SOURCE_CONTRACT_PINNED",
+      "family_id": "neural-geometry-oster-cyclic",
+      "module": "observer_frame_system.adapters.neural_geometry",
+      "record_contract_uri": "git+ssh://git@github.com/InvariantDynamics/neural-geometry.git@527988bbcecae67f0cc7b91b7432671527083cef#artifact_contracts.py",
+      "record_type": "OSTERTomographyReceipt",
+      "repository": "observer-frame-system",
+      "schema_digest": null,
+      "schema_uri": null,
+      "target_role": "OBSERVATION_ARTIFACT"
+    },
+    "ofs_claim_rung_ceiling": "E1",
+    "ofs_record_type": "OSTERTomographyReceipt",
+    "ofs_target_role": "OBSERVATION_ARTIFACT",
+    "path": [
+      {
+        "output": "biological OSTERTomographyReceipt metadata summary",
+        "raw_payload_allowed": false,
+        "repository": "neural-observatory",
+        "scientific_claim_ready": false,
+        "stage": "producer"
+      },
+      {
+        "authority_state": "NO_AUTHORITY",
+        "claim_rung_ceiling": "E1",
+        "record_type": "OSTERTomographyReceipt",
+        "repository": "observer-frame-system",
+        "stage": "governance_bridge",
+        "target_role": "OBSERVATION_ARTIFACT"
+      },
+      {
+        "authority_state": "NO_AUTHORITY",
+        "bundle_schema": "neural-atlas-bundle.v1",
+        "execution_authorized": false,
+        "raw_payloads_included": false,
+        "repository": "invariantcomputer",
+        "stage": "consumer"
+      }
+    ],
+    "raw_neural_payload_embedded": false,
+    "schema_changes_required": false,
+    "scientific_claim_ready": false,
+    "status": "FUTURE_AFTER_OWNER_SIGN_OFF_ONLY_NOT_IMPLEMENTED_BY_THIS_PACKET"
+  },
+  "mc_maze_small": {
+    "access": "OPEN",
+    "analysis_state": "BLOCKED_PENDING_SEPARATE_PREREGISTRATION_AND_AUTHORIZATION",
+    "channel_roster": {
+      "channel_ids": [],
+      "status": "UNINSPECTED_REQUIRED_BEFORE_ANALYSIS",
+      "unit": "neural_units_or_electrodes_as_source_declares"
+    },
+    "dataset_id": "nlb-mc-maze-small",
+    "development_calibration_asset": {
+      "acquisition_path": "payloads/dandi/000140/0.220113.0408/sub-Jenkins/sub-Jenkins_ses-small_desc-train_behavior+ecephys.nwb",
+      "analysis_authorized": false,
+      "digest": "dcaf3a524e2b2f65f163ee3b07789b8474bdfc6ca66098bc542ab93dff489884",
+      "digest_algorithm": "sha256",
+      "payload_opened": false,
+      "size_bytes": 29207528,
+      "source_path": "sub-Jenkins/sub-Jenkins_ses-small_desc-train_behavior+ecephys.nwb",
+      "split_role": "development_calibration"
+    },
+    "development_split_consumed": false,
+    "doi": "10.48324/dandi.000140/0.220113.0408",
+    "intended_stage": "B2_SCALING_CANDIDATE",
+    "intended_use": "future sample-size sensitivity analysis under a separate frozen authorization",
+    "license": "CC-BY-4.0",
+    "modality": [
+      "sorted_unit_spiking",
+      "behavioral_kinematics",
+      "NWB"
+    ],
+    "preprocessing": {
+      "description": "Source-distributed representation; no payload was parsed during intake.",
+      "payload_parsed": false,
+      "status": "SOURCE_PROVIDED_UNINSPECTED"
+    },
+    "read_only_probe_module": "src/neural_observatory/mc_maze_small.py",
+    "reserved_splits_consumed": false,
+    "reserved_test_asset": {
+      "acquisition_path": "payloads/dandi/000140/0.220113.0408/sub-Jenkins/sub-Jenkins_ses-small_desc-test_ecephys.nwb",
+      "analysis_authorized": false,
+      "digest": "ca8a0bef5f189eafb9db1961d617e065cb461360718fde1c16a538922a6fa5fe",
+      "digest_algorithm": "sha256",
+      "firewall": "permanently blocked; never opened by mc_maze_small.py",
+      "payload_opened": false,
+      "size_bytes": 689312,
+      "source_path": "sub-Jenkins/sub-Jenkins_ses-small_desc-test_ecephys.nwb",
+      "split_role": "reserved_test_no_analysis"
+    },
+    "session_structure": {
+      "cross_session_role": "NONE_SINGLE_SESSION",
+      "declared_count": 1,
+      "identifiers": [
+        "small"
+      ]
+    },
+    "source_identifier": "DANDI:000140",
+    "species": "Macaca mulatta",
+    "subject_structure": {
+      "count": 1,
+      "identifier_policy": "PUBLIC_NONHUMAN_SOURCE_PSEUDONYM",
+      "identifiers": [
+        "Jenkins"
+      ]
+    },
+    "task": "delayed_center_out_reaching_with_maze_barriers",
+    "title": "MC_Maze_Small: macaque primary motor and dorsal premotor cortex spiking activity during delayed reaching",
+    "version": "0.220113.0408"
+  },
+  "operational_blockers_after_decisions": [
+    "run_bound_preflight_receipt_not_issued",
+    "execution_authorization_not_granted",
+    "result_retention_not_authorized"
+  ],
+  "schema_version": "0.1",
+  "scientific_claim_authority": "NONE",
+  "status": "DECISION_REQUIRED",
+  "status_statement": {
+    "all_authorization_flags_false": true,
+    "any_authorization_granted": false,
+    "approved_decision_present": false,
+    "dataset_split_consumed": false,
+    "evidence_stage_only": "E0",
+    "execution_ready": false,
+    "readiness_status": "DECISION_REQUIRED",
+    "reserved_splits_consumed": false,
+    "retention_ready": false,
+    "task_level_authorization_recorded": false
+  },
+  "title": "B0.22 / MC_Maze_Small ten-decision owner sign-off checklist"
+}

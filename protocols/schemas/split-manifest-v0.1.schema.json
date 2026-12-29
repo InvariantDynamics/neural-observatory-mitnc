@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/split-manifest-v0.1.schema.json",
+  "title": "Neural Observatory B0.1 Split Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_uri",
+    "schema_version",
+    "manifest_id",
+    "status",
+    "unit",
+    "splits",
+    "execution_state"
+  ],
+  "properties": {
+    "schema_uri": {
+      "const": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/split-manifest-v0.1.schema.json"
+    },
+    "schema_version": {
+      "const": "0.1"
+    },
+    "manifest_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "const": "FROZEN_CONTRACT"
+    },
+    "unit": {
+      "const": "synthetic_system_seed"
+    },
+    "splits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "development",
+        "calibration",
+        "primary",
+        "replication"
+      ],
+      "properties": {
+        "development": {
+          "$ref": "#/$defs/splitPartition"
+        },
+        "calibration": {
+          "$ref": "#/$defs/splitPartition"
+        },
+        "primary": {
+          "$ref": "#/$defs/splitPartition"
+        },
+        "replication": {
+          "$ref": "#/$defs/splitPartition"
+        }
+      }
+    },
+    "execution_state": {
+      "const": "UNCONSUMED_CONTRACT_ONLY"
+    }
+  },
+  "$defs": {
+    "splitPartition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seeds",
+        "allowed_operations",
+        "requires_explicit_authorization",
+        "consumed"
+      ],
+      "properties": {
+        "seeds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "allowed_operations": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "fit",
+              "debug",
+              "select_model_family",
+              "select_threshold",
+              "freeze_decision_rule",
+              "score_once",
+              "score_once_after_primary"
+            ]
+          }
+        },
+        "requires_explicit_authorization": {
+          "type": "boolean"
+        },
+        "consumed": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

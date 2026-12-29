@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-run-bound-preflight-receipt-v0.1.schema.json",
+  "title": "Development run-bound preflight receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_uri",
+    "schema_version",
+    "receipt_id",
+    "receipt_class",
+    "fixture_id",
+    "run_binding",
+    "source_binding",
+    "provider_binding",
+    "contract_digests",
+    "base_preflight_binding",
+    "issuance",
+    "usage",
+    "authority",
+    "claim_ceiling",
+    "content_sha256"
+  ],
+  "properties": {
+    "schema_uri": {"const": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-run-bound-preflight-receipt-v0.1.schema.json"},
+    "schema_version": {"const": "0.1"},
+    "receipt_id": {"type": "string", "minLength": 1},
+    "receipt_class": {"enum": ["INVENTED_CONFORMANCE_FIXTURE", "DEVELOPMENT_RUN_BOUND_PREFLIGHT_RECEIPT"]},
+    "fixture_id": {"type": ["string", "null"]},
+    "run_binding": {"$ref": "#/$defs/runBinding"},
+    "source_binding": {"$ref": "#/$defs/sourceBinding"},
+    "provider_binding": {"$ref": "#/$defs/providerBinding"},
+    "contract_digests": {"$ref": "#/$defs/contractDigests"},
+    "base_preflight_binding": {"$ref": "#/$defs/basePreflightBinding"},
+    "issuance": {"$ref": "#/$defs/issuance"},
+    "usage": {"$ref": "#/$defs/usage"},
+    "authority": {"$ref": "#/$defs/authority"},
+    "claim_ceiling": {"$ref": "#/$defs/claimCeiling"},
+    "content_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"receipt_class": {"const": "INVENTED_CONFORMANCE_FIXTURE"}}},
+      "then": {
+        "properties": {
+          "fixture_id": {"type": "string", "minLength": 1},
+          "source_binding": {
+            "properties": {
+              "repository_commit": {"const": "0000000000000000000000000000000000000000"},
+              "source_tree_clean": {"const": false}
+            }
+          },
+          "issuance": {"properties": {"receipt_persisted": {"const": false}}},
+          "authority": {
+            "properties": {
+              "actual_receipt_issued": {"const": false},
+              "actual_receipt_effective": {"const": false},
+              "activation_request_authorized": {"const": false},
+              "execution_authorized": {"const": false},
+              "retention_authorized": {"const": false}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"receipt_class": {"const": "DEVELOPMENT_RUN_BOUND_PREFLIGHT_RECEIPT"}}},
+      "then": {
+        "properties": {
+          "fixture_id": {"type": "null"},
+          "source_binding": {"properties": {"source_tree_clean": {"const": true}}},
+          "issuance": {"properties": {"receipt_persisted": {"const": true}}}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "runBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["run_id", "operator_id", "output_root", "output_root_device", "output_root_inode", "execution_command_id", "single_use", "reserved_split_access"],
+      "properties": {
+        "run_id": {"type": "string", "minLength": 1},
+        "operator_id": {"type": "string", "minLength": 1},
+        "output_root": {"type": "string", "pattern": "^/"},
+        "output_root_device": {"type": "integer", "minimum": 0},
+        "output_root_inode": {"type": "integer", "minimum": 0},
+        "execution_command_id": {"const": "future-complete-development-pilot-v0.1"},
+        "single_use": {"const": true},
+        "reserved_split_access": {"const": false}
+      }
+    },
+    "sourceBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository_origin", "repository_branch", "repository_commit", "source_tree_clean"],
+      "properties": {
+        "repository_origin": {"const": "git@github.com:InvariantDynamics/neural-observatory.git"},
+        "repository_branch": {"const": "main"},
+        "repository_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "source_tree_clean": {"type": "boolean"}
+      }
+    },
+    "providerBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner_repository", "reference_revision", "implementation_sha256", "protocol_file_sha256", "protocol_canonical_sha256", "exact_revision_verified"],
+      "properties": {
+        "owner_repository": {"type": "string", "minLength": 1},
+        "reference_revision": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "implementation_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "protocol_file_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "protocol_canonical_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "exact_revision_verified": {"type": "boolean"}
+      }
+    },
+    "contractDigests": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["execution_plan_contract", "runtime_preflight_contract", "runtime_preflight_receipt_schema", "activation_conformance_contract", "activation_request_schema", "run_bound_receipt_schema"],
+      "properties": {
+        "execution_plan_contract": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "runtime_preflight_contract": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "runtime_preflight_receipt_schema": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "activation_conformance_contract": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "activation_request_schema": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "run_bound_receipt_schema": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "basePreflightBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["receipt_schema_uri", "receipt_id", "receipt_sha256", "receipt_status", "receipt_validated", "all_checks_passed", "run_binding_matches", "source_binding_matches", "provider_binding_matches", "output_root_matches"],
+      "properties": {
+        "receipt_schema_uri": {"const": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-runtime-preflight-receipt-v0.1.schema.json"},
+        "receipt_id": {"type": "string", "minLength": 1},
+        "receipt_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "receipt_status": {"enum": ["INVENTED_PREFLIGHT_PASS_CONFORMANCE_ONLY", "PREFLIGHT_CONFORMANCE_PASS_RUN_NOT_AUTHORIZED"]},
+        "receipt_validated": {"type": "boolean"},
+        "all_checks_passed": {"type": "boolean"},
+        "run_binding_matches": {"type": "boolean"},
+        "source_binding_matches": {"type": "boolean"},
+        "provider_binding_matches": {"type": "boolean"},
+        "output_root_matches": {"type": "boolean"}
+      }
+    },
+    "issuance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["issuer_operator_id", "issued_at_utc", "valid_from_utc", "valid_until_utc", "maximum_validity_seconds", "clock_basis", "receipt_persisted"],
+      "properties": {
+        "issuer_operator_id": {"type": "string", "minLength": 1},
+        "issued_at_utc": {"type": "string", "format": "date-time"},
+        "valid_from_utc": {"type": "string", "format": "date-time"},
+        "valid_until_utc": {"type": "string", "format": "date-time"},
+        "maximum_validity_seconds": {"const": 300},
+        "clock_basis": {"enum": ["INVENTED_FIXED_UTC_CONFORMANCE_ONLY", "SYSTEM_UTC"]},
+        "receipt_persisted": {"type": "boolean"}
+      }
+    },
+    "usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lifecycle_state", "single_use", "consumption_event_id", "consumed_at_utc", "revocation_event_id", "revoked_at_utc"],
+      "properties": {
+        "lifecycle_state": {"enum": ["ISSUED", "EXPIRED", "REVOKED", "CONSUMED"]},
+        "single_use": {"const": true},
+        "consumption_event_id": {"type": ["string", "null"]},
+        "consumed_at_utc": {"type": ["string", "null"], "format": "date-time"},
+        "revocation_event_id": {"type": ["string", "null"]},
+        "revoked_at_utc": {"type": ["string", "null"], "format": "date-time"}
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["actual_receipt_issued", "actual_receipt_effective", "activation_request_authorized", "execution_authorized", "retention_authorized", "development_split_consumed", "reserved_splits_consumed"],
+      "properties": {
+        "actual_receipt_issued": {"type": "boolean"},
+        "actual_receipt_effective": {"type": "boolean"},
+        "activation_request_authorized": {"type": "boolean"},
+        "execution_authorized": {"type": "boolean"},
+        "retention_authorized": {"type": "boolean"},
+        "development_split_consumed": {"const": false},
+        "reserved_splits_consumed": {"const": false}
+      }
+    },
+    "claimCeiling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scientific_claim_ready", "scientific_claim_authority", "authorization_is_scientific_evidence", "B1_support", "neuroscience_support", "BCI_support", "clinical_support", "OFS_general_support", "cross_domain_support"],
+      "properties": {
+        "scientific_claim_ready": {"const": false},
+        "scientific_claim_authority": {"const": "NONE"},
+        "authorization_is_scientific_evidence": {"const": false},
+        "B1_support": {"const": "NOT_AUTHORIZED"},
+        "neuroscience_support": {"const": "NOT_AUTHORIZED"},
+        "BCI_support": {"const": "NOT_AUTHORIZED"},
+        "clinical_support": {"const": "NOT_AUTHORIZED"},
+        "OFS_general_support": {"const": "NOT_AUTHORIZED"},
+        "cross_domain_support": {"const": "NOT_AUTHORIZED"}
+      }
+    }
+  }
+}

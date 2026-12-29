@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-numeric-operator-conformance-v0.1.schema.json",
+  "title": "Neural Observatory B0.12 invented-fixture numeric operator conformance contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_uri", "schema_version", "contract_id", "status", "phase", "bindings", "fixture_scope", "numeric_policy", "fixtures", "reference_oracle", "validation", "authority", "output_policy", "evidence_policy"],
+  "properties": {
+    "schema_uri": {"const": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-numeric-operator-conformance-v0.1.schema.json"},
+    "schema_version": {"const": "0.1"},
+    "contract_id": {"const": "b0-development-numeric-operator-conformance-v0.1"},
+    "status": {"const": "FROZEN_FIXTURE_NUMERIC_OPERATOR_CONFORMANCE_CONTRACT"},
+    "phase": {"const": "B0.12_NUMERIC_OPERATOR_FIXTURE_CONFORMANCE_ONLY"},
+    "bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pilot_preregistration", "seed_fold_contract"],
+      "properties": {
+        "pilot_preregistration": {"$ref": "#/$defs/artifactBinding"},
+        "seed_fold_contract": {"$ref": "#/$defs/artifactBinding"}
+      }
+    },
+    "fixture_scope": {"type": "object", "additionalProperties": true},
+    "numeric_policy": {"type": "object", "additionalProperties": true},
+    "fixtures": {"type": "object", "additionalProperties": true},
+    "reference_oracle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "absolute_tolerance", "maximum_observed_parameter_or_prediction_delta", "cases"],
+      "properties": {
+        "source": {"const": "numpy.linalg.solve_v2.3.5_contract_freeze_cross_check_only"},
+        "absolute_tolerance": {"const": 0.0000000001},
+        "maximum_observed_parameter_or_prediction_delta": {"type": "number", "minimum": 0, "maximum": 0.0000000001},
+        "cases": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["projection_shadow_fidelity_x_ridge_linear", "projection_shadow_fidelity_x_kalman_filter", "local_geodesic_distortion_x_ridge_linear", "local_geodesic_distortion_x_kalman_filter", "distinguishability_collapse_rate_x_ridge_linear", "distinguishability_collapse_rate_x_kalman_filter"],
+          "properties": {
+            "projection_shadow_fidelity_x_ridge_linear": {"$ref": "#/$defs/referenceCase"},
+            "projection_shadow_fidelity_x_kalman_filter": {"$ref": "#/$defs/referenceCase"},
+            "local_geodesic_distortion_x_ridge_linear": {"$ref": "#/$defs/referenceCase"},
+            "local_geodesic_distortion_x_kalman_filter": {"$ref": "#/$defs/referenceCase"},
+            "distinguishability_collapse_rate_x_ridge_linear": {"$ref": "#/$defs/referenceCase"},
+            "distinguishability_collapse_rate_x_kalman_filter": {"$ref": "#/$defs/referenceCase"}
+          }
+        }
+      }
+    },
+    "validation": {"type": "object", "additionalProperties": true},
+    "authority": {"type": "object", "additionalProperties": true},
+    "output_policy": {"type": "object", "additionalProperties": true},
+    "evidence_policy": {"type": "object", "additionalProperties": true}
+  },
+  "$defs": {
+    "artifactBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "referenceCase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["M0_parameters", "M0_probe_predictions", "M1_parameters", "M1_probe_predictions"],
+      "properties": {
+        "M0_parameters": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+        "M0_probe_predictions": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
+        "M1_parameters": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"type": "number"}},
+        "M1_probe_predictions": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}
+      }
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "schema_uri": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/distinguishability-collapse-v0.1.schema.json",
+  "schema_version": "0.1",
+  "contract_id": "b0-distinguishability-collapse-v0.1",
+  "status": "FROZEN_METRIC_CONTRACT",
+  "phase": "B0.4_BCI_METRIC_CONFORMANCE_ONLY",
+  "bindings": {
+    "observer_surface_protocol": {
+      "path": "protocols/b0/observer-surface-protocol-v0.1.json",
+      "sha256": "c4bcffd785d9bc7d19a1f89dee7e6f7ef52c13ce289e52c7235a2bcc0994c4ab"
+    },
+    "development_execution_contract": {
+      "path": "protocols/b0/development-execution-v0.1.json",
+      "sha256": "7c8460109d291f8eeee8a1573e6daf48b346eaee1d5e325dd3e95eba3ad0c313"
+    },
+    "metric_provider_adapter_contract": {
+      "path": "protocols/b0/metric-provider-adapter-v0.1.json",
+      "sha256": "9fde5699e5351c7d88485438fdbb687bf3e9675dbc41828eec83496201c9438d"
+    }
+  },
+  "metric": {
+    "metric_id": "distinguishability_collapse_rate",
+    "estimator_id": "task_blind_subspace_energy_ratio_v0.1",
+    "measurement_object": "normalized_squared_task_sensitivity_in_observer_blind_subspace",
+    "formula": "frobenius_sq(Q_times_B_transpose)/frobenius_sq(Q)",
+    "task_projection_symbol": "Q",
+    "blind_basis_symbol": "B",
+    "value_range": [0.0, 1.0],
+    "direction": "higher_is_worse",
+    "unit": "dimensionless_task_sensitivity_fraction",
+    "interpretation": "fraction_of_squared_task_projection_sensitivity_lost_in_the_declared_observer_kernel",
+    "non_interpretation": "not_a_pair_frequency_probability_decoder_loss_or_neural_ground_truth_claim"
+  },
+  "applicability": {
+    "system_family_id": "controlled_switching_linear_dynamical_system_v0",
+    "observation_model": "static_linear_noiseless_with_complete_orthonormal_kernel_basis",
+    "required_inputs": [
+      "validated_b0_2_development_surface",
+      "task_projection_matrix",
+      "surface_member_observation_artifact",
+      "complete_orthonormal_blind_set_basis"
+    ],
+    "abstain_on": [
+      "invalid_or_non_development_surface",
+      "artifact_not_in_surface",
+      "binding_or_dimension_mismatch",
+      "nonfinite_matrix_value",
+      "nonorthonormal_observer_rows",
+      "incomplete_or_nonorthonormal_blind_basis",
+      "blind_basis_not_in_observer_kernel",
+      "nonzero_observation_noise",
+      "temporal_window_not_one",
+      "time_varying_observer",
+      "zero_task_projection_energy"
+    ]
+  },
+  "authority": {
+    "execution_authority": "DEVELOPMENT_METRIC_CONFORMANCE_ONLY",
+    "allowed_role": "development",
+    "allowed_operations": [
+      "validate_metric_contract",
+      "compute_in_memory_development_sentinel"
+    ],
+    "denied_operations": [
+      "fit_metric",
+      "select_threshold",
+      "score_calibration",
+      "score_primary",
+      "score_replication",
+      "fit_decoder",
+      "claim_decoder_prediction"
+    ]
+  },
+  "result_policy": {
+    "output_payload": "AGGREGATE_SCALARS_STATUS_AND_DIGESTS_ONLY",
+    "raw_states_or_observations_embedded": false,
+    "task_or_operator_matrices_embedded": false,
+    "invalid_input_behavior": "ABSTAIN_WITHOUT_VALUE",
+    "scientific_claim_ready": false
+  },
+  "evidence_policy": {
+    "evidence_class": "E1_METRIC_CONFORMANCE_ONLY",
+    "scientific_claim_authority": "NONE",
+    "claim_ceiling": "SYNTHETIC_ORACLE_FAMILY_ONLY"
+  }
+}

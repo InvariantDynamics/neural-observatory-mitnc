@@ -1,0 +1,117 @@
+{
+  "schema_uri": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-provider-bridge-v0.1.schema.json",
+  "schema_version": "0.1",
+  "contract_id": "b0-development-provider-bridge-v0.1",
+  "status": "FROZEN_PROVIDER_BRIDGE_CONFORMANCE_CONTRACT",
+  "phase": "B0.8_TRAINING_BLOCK_PROVIDER_BRIDGE_CONFORMANCE_ONLY",
+  "bindings": {
+    "metric_provider_adapter_contract": {
+      "path": "protocols/b0/metric-provider-adapter-v0.1.json",
+      "sha256": "9fde5699e5351c7d88485438fdbb687bf3e9675dbc41828eec83496201c9438d"
+    },
+    "pilot_preregistration": {
+      "path": "protocols/b0/development-pilot-preregistration-v0.1.json",
+      "sha256": "a64c05ad2fce11441acab7cc89480c4491f2afed48f516ef764ab63247a9026e"
+    },
+    "harness_conformance_contract": {
+      "path": "protocols/b0/development-harness-conformance-v0.1.json",
+      "sha256": "9f8328d460e08fb31ddb63e1b569a43b5512e087d6e1f096918651beaa8146dd"
+    }
+  },
+  "sentinel_scope": {
+    "role": "development",
+    "seed": 1101,
+    "surface_steps": 96,
+    "artifact_kind": "channel_loss",
+    "artifact_level": 0.5,
+    "one_artifact_per_invocation": true,
+    "complete_pilot": false
+  },
+  "training_support": {
+    "start_index": 0,
+    "end_index_exclusive": 48,
+    "sample_count": 48,
+    "pair_support": "all_unordered_sample_pairs",
+    "pair_count": 1128,
+    "future_indices_read": false,
+    "calibration_support_used": false,
+    "held_out_support_used": false
+  },
+  "provider_execution": {
+    "repository_identity": "exact_origin_url_from_B0.3_provider_identity",
+    "revision_identity": "exact_commit_from_B0.3_provider_identity",
+    "implementation_identity": "exact_git_object_bytes_and_sha256_from_B0.3_provider_identity",
+    "protocol_identity": "exact_git_object_bytes_file_and_canonical_sha256_from_B0.3_provider_identity",
+    "working_tree_code_used": false,
+    "execution_isolation": "temporary_minimal_python_package_from_verified_git_objects",
+    "provider_build_function": "build_formal_sno_metrics",
+    "provider_validation_function": "validate_formal_sno_metrics",
+    "provider_report_location": "IN_MEMORY_ONLY"
+  },
+  "formal_metric_inputs": {
+    "expected_distance_reference": "euclidean_distance_between_synthetic_oracle_states_on_exact_training_pairs",
+    "observed_distance_reference": "euclidean_distance_between_channel_loss_observations_on_same_exact_training_pairs",
+    "distance_units": "commensurate_synthetic_state_unit",
+    "scale_policy": "commensurate_units_alpha_one_no_calibration",
+    "local_radius": "median_positive_expected_distance_on_exact_training_pair_support",
+    "coverage": "observer_spatial_rank_over_six_dimensional_declared_state",
+    "stability_control": "first_observed_coordinate_sign_flip_preserving_euclidean_distance",
+    "topology_input": "explicit_false_no_topology_claim_control_bound_by_result_sha256",
+    "guidance_input": "two_identical_fixed_unit_vectors_for_provider_conformance_only",
+    "guidance_scientific_interpretation": "NONE"
+  },
+  "adaptation": {
+    "adapter": "unchanged_B0.3_metric_provider_adapter",
+    "projection_shadow_fidelity": "PS_v1",
+    "local_geodesic_distortion": "LGD_v1",
+    "distinguishability_collapse_rate": "REQUIRED_ABSTENTION_NO_CANONICAL_PROVIDER_MAPPING",
+    "block_binding": "evaluation_support_id_contains_exact_B0.7_training_block_payload_sha256",
+    "invalid_provider_behavior": "ABSTAIN_WITHOUT_METRIC_VALUES"
+  },
+  "authority": {
+    "execution_authority": "SINGLE_TRAINING_BLOCK_PROVIDER_BRIDGE_CONFORMANCE_SENTINEL_ONLY",
+    "allowed_operations": [
+      "validate_provider_bridge_contract",
+      "read_exact_provider_git_objects",
+      "verify_provider_remote_revision_and_hashes",
+      "construct_exact_training_block_formal_metric_inputs",
+      "execute_exact_provider_build_and_validation",
+      "adapt_two_provider_metrics_through_B0.3",
+      "emit_ephemeral_aggregate_bridge_sentinel"
+    ],
+    "denied_operations": [
+      "use_provider_working_tree_code",
+      "read_future_or_held_out_blocks_for_provider_inputs",
+      "run_any_other_seed_or_artifact",
+      "run_complete_development_pilot",
+      "fit_incremental_prediction_meta_model",
+      "select_threshold",
+      "score_calibration",
+      "score_primary",
+      "score_replication",
+      "persist_formal_report_or_calculation_inputs",
+      "persist_sentinel_or_result",
+      "claim_scientific_support",
+      "claim_topology_recovery",
+      "claim_clinical_or_medical_validity"
+    ]
+  },
+  "output_policy": {
+    "location": "IN_MEMORY_ONLY",
+    "payload": "AGGREGATE_ADAPTED_VALUES_STATUSES_AND_DIGESTS_ONLY",
+    "raw_observations_embedded": false,
+    "latent_states_embedded": false,
+    "calculation_inputs_embedded": false,
+    "formal_report_embedded": false,
+    "model_parameters_embedded": false,
+    "scientific_claim_ready": false
+  },
+  "evidence_policy": {
+    "evidence_class": "E1_PROVIDER_BRIDGE_IMPLEMENTATION_BEHAVIOR_ONLY",
+    "scientific_claim_authority": "NONE",
+    "claim_ceiling": "ONE_EPHEMERAL_SYNTHETIC_TRAINING_BLOCK_CONFORMANCE_SENTINEL_NOT_PILOT_EVIDENCE",
+    "B1_support": "NOT_AUTHORIZED",
+    "neuroscience_support": "NOT_AUTHORIZED",
+    "OFS_general_support": "NOT_AUTHORIZED"
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "created_on": "2026-08-07",
+  "source_roots": {
+    "originating_task": {
+      "path": "<local-task-outputs>",
+      "revision": null,
+      "note": "Local task outputs; not a Git repository"
+    },
+    "observer_frame_system": {
+      "path": "../observer-frame-system",
+      "remote": "git@github.com:InvariantDynamics/ofs.git",
+      "revision": null,
+      "note": "No commits existed at import time"
+    },
+    "neural_geometry": {
+      "path": "../neural-geometry-mitnc",
+      "remote": "https://github.com/InvariantDynamics/neural-geometry-mitnc.git",
+      "revision": "603b236552482479463f246892e0b538be06afd1",
+      "note": "Every selected source was tracked and unchanged at import time"
+    },
+    "structural_observability_algorithms": {
+      "path": "../structural-observability-algorithms-mitnc",
+      "remote": "https://github.com/InvariantDynamics/structural-observability-algorithms-mitnc.git",
+      "revision": "698c8f8632f4b57a1898d4ea5040028b77663734",
+      "note": "Selected source was tracked and unchanged at import time"
+    },
+    "structural_observability_experiments": {
+      "path": "../structural-observability-experiments",
+      "revision": null,
+      "note": "No Git root was present at import time"
+    },
+    "knowledge_replicable_geometry": {
+      "path": "../Knowledge-Replicable-Geometry-Theory",
+      "remote": "git@github.com:InvariantDynamics/knowledge-replicable-geometry.git",
+      "revision": "2845bf1ea66902e5f6678423e62696935cd5a4dd",
+      "note": "Selected source was tracked and unchanged at import time"
+    }
+  },
+  "entries": [
+    {
+      "snapshot_path": "research/bci/from-neural-shadows-to-trusted-control-bci-theory-and-research-program-v0.2.md",
+      "source_repository": "originating_task",
+      "source_path": "outputs/from-neural-shadows-to-trusted-control-bci-theory-and-research-program-v0.2.md",
+      "authority": "canonical_bci",
+      "sha256": "31f4a95359c1c4c9a2bfd12d6a7e3a6ec8f75980efe12e7e6c554308fb733ce8"
+    },
+    {
+      "snapshot_path": "research/bci/bci-theory-reconciliation-and-major-deviations-v0.2.md",
+      "source_repository": "originating_task",
+      "source_path": "outputs/bci-theory-reconciliation-and-major-deviations-v0.2.md",
+      "authority": "canonical_bci",
+      "sha256": "1fd1e6a9e60770e15644dd6d9e9fc360a9d55474ed50d539d4fdc7bd39827287"
+    },
+    {
+      "snapshot_path": "research/archive/neural-structural-observability-bci-research-program-v0.1.md",
+      "source_repository": "originating_task",
+      "source_path": "outputs/neural-structural-observability-bci-research-program-v0.1.md",
+      "authority": "superseded",
+      "sha256": "13b6a8f8e0ec6d82bcdb307fc0b7b85a7470f6ef03b04f7e888e8d1840436729"
+    },
+    {
+      "snapshot_path": "research/dependencies/ofs/0009-bci-first-domain-proving-ground.md",
+      "source_repository": "observer_frame_system",
+      "source_path": "docs/adr/0009-bci-first-domain-proving-ground.md",
+      "authority": "dependency_snapshot",
+      "sha256": "95e69dbadc860817da861b3633097bab4b7f3fd429c1aaad657e68261552f6dc"
+    },
+    {
+      "snapshot_path": "research/foundations/structural-observability/structural_observability_formal_definitions_v0_2.md",
+      "source_repository": "structural_observability_algorithms",
+      "source_revision": "698c8f8632f4b57a1898d4ea5040028b77663734",
+      "source_path": "structural_observability_v0_2_package/structural_observability_formal_definitions_v0_2.md",
+      "authority": "method_foundation",
+      "sha256": "8a683a1a16ef7b418a03814dfc961b1ea8a84b8db321e9cb8b94e57b445bd494"
+    },
+    {
+      "snapshot_path": "research/foundations/structural-observability/structural-observability-neural-geometry-unification.md",
+      "source_repository": "structural_observability_experiments",
+      "source_path": "research/STRUCTURAL_OBSERVABILITY_NEURAL_GEOMETRY_UNIFICATION.md",
+      "authority": "method_foundation",
+      "sha256": "f90c474503043e4d4d2092a82306ec78c8104bee945797a2140e88587bfd1faa"
+    },
+    {
+      "snapshot_path": "research/foundations/geometry-of-knowledge/neural-tomography-measurement-draft-1.md",
+      "source_repository": "knowledge_replicable_geometry",
+      "source_revision": "2845bf1ea66902e5f6678423e62696935cd5a4dd",
+      "source_path": "writing/sections/05_neural_tomography_measurement_draft_1.md",
+      "authority": "method_foundation",
+      "sha256": "7bf667bbec6a63bb9b98ea308a5f2ee9080939242d0fad234d1908002235356d"
+    },
+    {
+      "snapshot_path": "research/foundations/neural-geometry/research-charter.md",
+      "source_repository": "neural_geometry",
+      "source_revision": "603b236552482479463f246892e0b538be06afd1",
+      "source_path": "docs/research-charter.md",
+      "authority": "method_foundation",
+      "sha256": "82e386dee3fcf7065bbf4fe3fd89887f9643a48f3d24b4064f701aa5d3cdda5f"
+    },
+    {
+      "snapshot_path": "research/foundations/neural-geometry/research-overview-map.md",
+      "source_repository": "neural_geometry",
+      "source_revision": "603b236552482479463f246892e0b538be06afd1",
+      "source_path": "docs/research-overview-map.md",
+      "authority": "method_foundation",
+      "sha256": "e98b89e6711c86490270e031efa4bcf92182c862799b10a35055dc4ca7d82622"
+    },
+    {
+      "snapshot_path": "research/foundations/neural-geometry/experiment-plan.md",
+      "source_repository": "neural_geometry",
+      "source_revision": "603b236552482479463f246892e0b538be06afd1",
+      "source_path": "docs/experiment-plan.md",
+      "authority": "method_foundation",
+      "sha256": "9779fd480059d74b4c165482c4a90616864508531581ea9dab66ef654a5e57bc"
+    },
+    {
+      "snapshot_path": "research/foundations/neural-geometry/research-engineering-plan.md",
+      "source_repository": "neural_geometry",
+      "source_revision": "603b236552482479463f246892e0b538be06afd1",
+      "source_path": "docs/plans/research-engineering-plan.md",
+      "authority": "method_foundation",
+      "sha256": "b5a3573b99cc26dd02f13112152cc93baf951e3592b533432313d99ac90439fd"
+    },
+    {
+      "snapshot_path": "research/foundations/neural-geometry/neural-geometry-tomology-research-arc.md",
+      "source_repository": "neural_geometry",
+      "source_revision": "603b236552482479463f246892e0b538be06afd1",
+      "source_path": "docs/plans/neural-geometry-tomology-research-arc.md",
+      "authority": "method_foundation",
+      "sha256": "9c067cd7f50a1ad7ee3f13bcd5749da60b14507473656cb8a59bdced9429f9e7"
+    },
+    {
+      "snapshot_path": "research/foundations/neural-geometry/Neural_Geometry_v1_3_Monograph.md",
+      "source_repository": "neural_geometry",
+      "source_revision": "603b236552482479463f246892e0b538be06afd1",
+      "source_path": "writing/Neural_Geometry_v1_3_Monograph.md",
+      "authority": "method_foundation",
+      "sha256": "4c4deb72ccd32c881ced6945476a827fe58c7a21de53a6a9192160f1541481c2"
+    },
+    {
+      "snapshot_path": "research/foundations/neural-geometry/neural-geometry-deep-research.md",
+      "source_repository": "neural_geometry",
+      "source_revision": "603b236552482479463f246892e0b538be06afd1",
+      "source_path": "writing/neural-geometry-deep-research.md",
+      "authority": "method_foundation",
+      "sha256": "da0f198f2f4b4d24594ae9e279674fe936d8d1061e1483736af0dd9d77a75283"
+    },
+    {
+      "snapshot_path": "research/foundations/neural-geometry/004_essay_projection_shadows_draft2.md",
+      "source_repository": "neural_geometry",
+      "source_revision": "603b236552482479463f246892e0b538be06afd1",
+      "source_path": "writing/neural_geometry_second_drafts/004_essay_projection_shadows_draft2.md",
+      "authority": "method_foundation",
+      "sha256": "189a9370c80599cc7a5d4e5f74a0ed73518767bbb18ca597bab0de26646a8bcc"
+    },
+    {
+      "snapshot_path": "research/foundations/neural-geometry/005_essay_structural_observability_draft2.md",
+      "source_repository": "neural_geometry",
+      "source_revision": "603b236552482479463f246892e0b538be06afd1",
+      "source_path": "writing/neural_geometry_second_drafts/005_essay_structural_observability_draft2.md",
+      "authority": "method_foundation",
+      "sha256": "cbb0e19a9bf389a02079d0a5398e5b96e2acf3180617ce7ba2605c11bf5dcdad"
+    },
+    {
+      "snapshot_path": "research/foundations/neural-geometry/010_essay_notes_neural_geometry_tomography_scientific_harness.md",
+      "source_repository": "neural_geometry",
+      "source_revision": "603b236552482479463f246892e0b538be06afd1",
+      "source_path": "writing/neural_geometry_second_drafts/010_essay_notes_neural_geometry_tomography_scientific_harness.md",
+      "authority": "method_foundation",
+      "sha256": "59ca0a25fe530d85d3e4c017848a23590c702fd8f8d9285181aadd315f8e5fdd"
+    }
+  ]
+}

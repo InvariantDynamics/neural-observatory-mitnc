@@ -1,0 +1,89 @@
+{
+  "schema_uri": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/observer-surface-protocol-v0.1.schema.json",
+  "schema_version": "0.1",
+  "protocol_id": "b0-observer-surface-protocol-v0.1",
+  "status": "FROZEN_CONTRACT",
+  "phase": "B0.1_CONTRACT_ONLY",
+  "hypothesis": {
+    "primary_question": "Do prespecified structural-observability measurements predict task-relevant decodability loss under controlled observer degradation better than simple measurement baselines?",
+    "target_outcome": "held_out_decoder_score_loss",
+    "direction": "higher_structural_fidelity_predicts_lower_decoder_loss"
+  },
+  "synthetic_system": {
+    "family_id": "controlled_switching_linear_dynamical_system_v0",
+    "state_dimension": 6,
+    "task_dimension": 2,
+    "ground_truth_available": true,
+    "observation_operators_known": true,
+    "blind_sets_known": true
+  },
+  "observer_family": {
+    "frame_unit": "synthetic_system_seed_x_observer_configuration",
+    "degradations": [
+      {
+        "kind": "channel_loss",
+        "parameter": "fraction_removed",
+        "levels": [0.0, 0.1, 0.25, 0.5, 0.75]
+      },
+      {
+        "kind": "additive_noise",
+        "parameter": "noise_standard_deviation",
+        "levels": [0.0, 0.05, 0.1, 0.2, 0.4]
+      },
+      {
+        "kind": "correlated_noise",
+        "parameter": "pairwise_correlation",
+        "levels": [0.0, 0.25, 0.5, 0.75]
+      },
+      {
+        "kind": "temporal_aggregation",
+        "parameter": "window_width",
+        "levels": [1, 2, 4, 8]
+      },
+      {
+        "kind": "drift",
+        "parameter": "rotation_radians",
+        "levels": [0.0, 0.1, 0.25, 0.5]
+      }
+    ]
+  },
+  "measurements": {
+    "structural_metrics": [
+      "projection_shadow_fidelity",
+      "local_geodesic_distortion",
+      "distinguishability_collapse_rate"
+    ],
+    "measurement_baselines": [
+      "signal_to_noise_ratio",
+      "effective_rank",
+      "random_projection_reconstruction_error"
+    ],
+    "decoder_outcome": "held_out_decoder_score_loss"
+  },
+  "decoder_policy": {
+    "baselines": ["ridge_linear", "kalman_filter"],
+    "hyperparameter_selection_split": "development",
+    "threshold_selection_split": "calibration",
+    "primary_refit": false
+  },
+  "decision_rule": {
+    "test": "clustered_out_of_sample_incremental_prediction",
+    "cluster_unit": "synthetic_system_seed",
+    "multiplicity_control": "holm_familywise",
+    "familywise_alpha": 0.05,
+    "success_criterion": "adjusted_p_below_alpha_and_cluster_interval_above_zero",
+    "failure_criterion": "no_prespecified_structural_metric_adds_predictive_value",
+    "abstain_on": [
+      "invalid_observer_frame",
+      "missing_required_baseline",
+      "split_integrity_failure",
+      "nonfinite_measurement"
+    ]
+  },
+  "split_manifest": {
+    "path": "protocols/b0/split-manifest-v0.1.json",
+    "sha256": "4608bdf36edcda2c968e9db95463d7e6dee3fa4915e98c25209cf9142e57d70d"
+  },
+  "claim_ceiling": "SYNTHETIC_ORACLE_FAMILY_ONLY",
+  "execution_authority": "CONTRACT_ONLY_NO_DATA_GENERATION"
+}

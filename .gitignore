@@ -1,0 +1,28 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Neural and model payloads stay outside Git.
+data/raw/
+data/private/
+artifacts/
+runs/
+models/
+checkpoints/
+wandb/
+
+# Local credentials and human-subject exports.
+credentials/
+secrets/
+human-subject-data/
+phi/

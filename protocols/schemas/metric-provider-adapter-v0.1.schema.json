@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/metric-provider-adapter-v0.1.schema.json",
+  "title": "Neural Observatory B0.3 formal metric provider adapter",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_uri",
+    "schema_version",
+    "adapter_id",
+    "status",
+    "phase",
+    "bindings",
+    "provider",
+    "bci_metric_mappings",
+    "authority",
+    "report_policy",
+    "evidence_policy"
+  ],
+  "properties": {
+    "schema_uri": {"const": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/metric-provider-adapter-v0.1.schema.json"},
+    "schema_version": {"const": "0.1"},
+    "adapter_id": {"const": "b0-metric-provider-adapter-v0.1"},
+    "status": {"const": "FROZEN_ADAPTER_CONTRACT"},
+    "phase": {"const": "B0.3_PROVIDER_CONFORMANCE_ONLY"},
+    "bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["development_execution_contract"],
+      "properties": {
+        "development_execution_contract": {"$ref": "#/$defs/artifactBinding"}
+      }
+    },
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "owner_repository",
+        "reference_revision",
+        "implementation_path",
+        "implementation_sha256",
+        "protocol_path",
+        "protocol_file_sha256",
+        "protocol_canonical_sha256",
+        "protocol_id",
+        "metric_schema_version",
+        "metric_ids"
+      ],
+      "properties": {
+        "owner_repository": {"const": "git@github.com:InvariantDynamics/neural-geometry.git"},
+        "reference_revision": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "implementation_path": {"const": "src/neural_geometry/formal_metrics.py"},
+        "implementation_sha256": {"$ref": "#/$defs/sha256"},
+        "protocol_path": {"const": "protocols/metric_contracts/sno_formal_metrics_v1.json"},
+        "protocol_file_sha256": {"$ref": "#/$defs/sha256"},
+        "protocol_canonical_sha256": {"$ref": "#/$defs/sha256"},
+        "protocol_id": {"const": "sno_formal_metrics_v1_reference_contract"},
+        "metric_schema_version": {"const": "sno.formal_metrics.v1"},
+        "metric_ids": {"const": ["PSE_v1", "PS_v1", "SO_v1", "LGD_v1", "LGDisc_v1"]}
+      }
+    },
+    "bci_metric_mappings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["projection_shadow_fidelity", "local_geodesic_distortion", "distinguishability_collapse_rate"],
+      "properties": {
+        "projection_shadow_fidelity": {"$ref": "#/$defs/mapping"},
+        "local_geodesic_distortion": {"$ref": "#/$defs/mapping"},
+        "distinguishability_collapse_rate": {"$ref": "#/$defs/mapping"}
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "execution_authority",
+        "allowed_role",
+        "allowed_operations",
+        "denied_operations"
+      ],
+      "properties": {
+        "execution_authority": {"const": "DEVELOPMENT_PROVIDER_ADAPTER_CONFORMANCE_ONLY"},
+        "allowed_role": {"const": "development"},
+        "allowed_operations": {
+          "const": [
+            "validate_provider_identity",
+            "adapt_externally_validated_in_memory_report"
+          ]
+        },
+        "denied_operations": {
+          "const": [
+            "execute_provider",
+            "fit_metric",
+            "select_threshold",
+            "score_calibration",
+            "score_primary",
+            "score_replication"
+          ]
+        }
+      }
+    },
+    "report_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider_validation_required",
+        "input_location",
+        "output_payload",
+        "raw_calculation_inputs_in_output",
+        "scientific_claim_ready",
+        "invalid_or_mismatched_provider_behavior"
+      ],
+      "properties": {
+        "provider_validation_required": {"const": true},
+        "input_location": {"const": "IN_MEMORY_ONLY"},
+        "output_payload": {"const": "AGGREGATE_SCALARS_STATUS_AND_DIGESTS_ONLY"},
+        "raw_calculation_inputs_in_output": {"const": false},
+        "scientific_claim_ready": {"const": false},
+        "invalid_or_mismatched_provider_behavior": {"const": "ABSTAIN_ALL_BCI_METRICS"}
+      }
+    },
+    "evidence_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_class",
+        "scientific_claim_authority",
+        "claim_ceiling"
+      ],
+      "properties": {
+        "evidence_class": {"const": "E1_ADAPTER_CONFORMANCE_ONLY"},
+        "scientific_claim_authority": {"const": "NONE"},
+        "claim_ceiling": {"const": "SYNTHETIC_ORACLE_FAMILY_ONLY"}
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "artifactBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "provider_metric_id", "direction", "unit"],
+      "properties": {
+        "status": {"type": "string", "minLength": 1},
+        "provider_metric_id": {"type": ["string", "null"]},
+        "direction": {"type": "string", "minLength": 1},
+        "unit": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

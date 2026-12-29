@@ -1,0 +1,229 @@
+{
+  "schema_uri": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-pilot-execution-plan-v0.1.schema.json",
+  "schema_version": "0.1",
+  "contract_id": "b0-development-pilot-execution-plan-v0.1",
+  "status": "FROZEN_COMPLETE_DEVELOPMENT_EXECUTION_PLAN_NO_RUN_AUTHORITY",
+  "phase": "B0.13_COMPLETE_DEVELOPMENT_EXECUTION_PLAN_FREEZE_ONLY",
+  "bindings": {
+    "split_manifest": {
+      "path": "protocols/b0/split-manifest-v0.1.json",
+      "sha256": "4608bdf36edcda2c968e9db95463d7e6dee3fa4915e98c25209cf9142e57d70d"
+    },
+    "pilot_preregistration": {
+      "path": "protocols/b0/development-pilot-preregistration-v0.1.json",
+      "sha256": "a64c05ad2fce11441acab7cc89480c4491f2afed48f516ef764ab63247a9026e"
+    },
+    "degradation_matrix_contract": {
+      "path": "protocols/b0/development-degradation-matrix-v0.1.json",
+      "sha256": "57d24ce9805efa9069496964f15f08750ccfbd14396384c2a484e2d5dafe4b94"
+    },
+    "seed_fold_contract": {
+      "path": "protocols/b0/development-seed-fold-conformance-v0.1.json",
+      "sha256": "44479e0f3cea47d44147f5266ded5c49a4a7b55fb01a1ce46c0a8d7b5417ba5b"
+    },
+    "numeric_operator_contract": {
+      "path": "protocols/b0/development-numeric-operator-conformance-v0.1.json",
+      "sha256": "eee715c9a635b97fc6d7ef1f37f338c37d0925cfe9783c2e4d2b93d21c40fa83"
+    }
+  },
+  "plan_scope": {
+    "role": "development",
+    "development_seeds": [1101, 1102, 1103, 1104, 1105, 1106, 1107, 1108, 1109, 1110, 1111, 1112],
+    "surface_steps": 96,
+    "analysis_artifacts": "degradation_artifacts_only",
+    "artifact_count_per_seed": 22,
+    "decoder_families": ["ridge_linear", "kalman_filter"],
+    "structural_metrics": [
+      "projection_shadow_fidelity",
+      "local_geodesic_distortion",
+      "distinguishability_collapse_rate"
+    ],
+    "measurement_baselines": [
+      "signal_to_noise_ratio",
+      "effective_rank",
+      "random_projection_reconstruction_error"
+    ],
+    "nominal_record_count_per_seed": 44,
+    "nominal_total_record_count": 528,
+    "metric_decoder_comparison_count": 6,
+    "fold_count_per_comparison": 12,
+    "nominal_total_fold_count": 72,
+    "complete_development_pilot_planned": true,
+    "execution_started": false,
+    "development_split_consumed": false,
+    "reserved_splits_consumed": false
+  },
+  "execution_graph": {
+    "ordered_stages": [
+      "validate_exact_contract_provider_repository_runtime_and_output_bindings_without_data_generation",
+      "generate_one_canonical_96_step_surface_per_development_seed_in_memory",
+      "compose_one_B0.10_equivalent_22_artifact_44_row_matrix_per_seed",
+      "atomically_join_seed_matrices_in_sorted_seed_then_artifact_then_decoder_order",
+      "derive_metric_specific_complete_case_rows_and_12_leave_one_seed_out_folds",
+      "validate_fold_safe_seed_permutation_semantics_or_abstain_before_materializing_values",
+      "fit_training_seed_only_M0_M1_and_permuted_M1_models_per_fold",
+      "compute_held_out_seed_fold_losses_and_seed_level_differences",
+      "compute_six_macro_mean_development_estimands_and_permutation_controls",
+      "assemble_one_external_aggregate_only_result_package_for_adjudication"
+    ],
+    "seed_order": "ascending_frozen_development_seed_id",
+    "artifact_order": "exact_B0.10_manifest_then_level_order",
+    "decoder_order": "ridge_linear_then_kalman_filter",
+    "parallel_execution": "per_seed_parallelism_permitted_only_if_canonical_output_order_and_digests_are_identical",
+    "partial_seed_matrix_use": "FORBIDDEN_FOR_ESTIMAND",
+    "stage_failure_behavior": "stop_preserve_failure_and_abstain_without_partial_estimand",
+    "retry_policy": "no_automatic_retry_or_threshold_relaxation",
+    "checkpoint_policy": "requires_separate_external_result_schema_and_execution_authorization",
+    "repository_local_generated_payloads": "FORBIDDEN"
+  },
+  "row_and_eligibility_plan": {
+    "record_unit": "synthetic_system_seed_x_degradation_artifact_x_decoder_family",
+    "join_keys": [
+      "source_seed",
+      "source_generation_payload_sha256",
+      "observer_artifact_id",
+      "decoder_family"
+    ],
+    "M0_M1_row_identity": "exact_metric_decoder_complete_case_join_keys",
+    "nominal_metric_rows_all_decoders": {
+      "projection_shadow_fidelity": 528,
+      "local_geodesic_distortion": 528,
+      "distinguishability_collapse_rate": 192
+    },
+    "nominal_rows_per_metric_decoder_comparison": {
+      "projection_shadow_fidelity": 264,
+      "local_geodesic_distortion": 264,
+      "distinguishability_collapse_rate": 96
+    },
+    "nominal_fold_rows_per_metric_decoder": {
+      "projection_shadow_fidelity": {"training": 242, "holdout": 22},
+      "local_geodesic_distortion": {"training": 242, "holdout": 22},
+      "distinguishability_collapse_rate": {"training": 88, "holdout": 8}
+    },
+    "eligible_seed_requirement": "all_12_development_seeds_have_at_least_one_eligible_record_per_comparison",
+    "fold_training_requirement": "all_11_nonheldout_development_seeds_have_eligible_records",
+    "structural_abstention": "exclude_only_that_metric_analysis_without_imputation",
+    "post_outcome_eligibility_change": "FORBIDDEN",
+    "combined_structural_model": "NOT_PREREGISTERED"
+  },
+  "meta_model_plan": {
+    "comparison_unit": "one_structural_metric_x_one_decoder_family",
+    "M0": "decoder_loss_from_three_standardized_measurement_baselines",
+    "M1": "M0_plus_one_standardized_structural_metric",
+    "estimator": "ridge_regression_with_unpenalized_intercept_and_fixed_alpha_0.000001",
+    "feature_scaling": "training_seeds_only_within_each_fold_population_standard_deviation_ddof_0",
+    "zero_feature_scale": "use_scale_one_and_retain_constant_feature",
+    "cross_validation": "leave_one_synthetic_system_seed_out",
+    "fold_loss": "mean_squared_prediction_error_over_eligible_held_out_seed_records",
+    "seed_level_difference": "M0_fold_loss_minus_M1_fold_loss",
+    "estimand": "macro_mean_over_12_seeds_of_seed_level_difference",
+    "direction": "higher_is_better",
+    "uncertainty": "report_all_seed_level_differences_without_development_significance_claim",
+    "multiplicity": "no_hypothesis_promotion_or_thresholding_in_development",
+    "nonpositive_result": "PRESERVE",
+    "abstained_result": "PRESERVE"
+  },
+  "control_plan": {
+    "baseline_ablation": "M0",
+    "seed_permutation_case_count": 6,
+    "seed_permutation_mapping": "exact_six_B0.11_nonidentity_bijections_over_12_development_seeds",
+    "seed_permutation_value_scope": "within_metric_decoder_and_artifact_condition_preserving_nonseed_lineage_fields",
+    "permuted_model": "BLOCKED_PENDING_FOLD_SAFE_PERMUTATION_RECONCILIATION",
+    "permuted_estimand": "NOT_EXECUTABLE_UNTIL_FOLD_SAFE_PERMUTATION_POLICY_IS_FROZEN",
+    "cross_fold_leakage_status": "UNRESOLVED_FULL_ROSTER_BIJECTION_CAN_SOURCE_HELDOUT_FEATURE_IN_TRAINING_ROWS",
+    "target_shift_control": "unchanged_B0.6_and_B0.10_training_target_shift_loss_per_record",
+    "randomized_observer_control": "unchanged_B0.6_and_B0.10_matched_randomized_observer_loss_per_record",
+    "duplicate_join_key_rejection": "ATOMIC",
+    "metric_direction_and_unit_validation": "REQUIRED_BEFORE_FOLD_CONSTRUCTION",
+    "canonical_surface_regeneration": "REQUIRED_BEFORE_MEASUREMENT",
+    "seed_permuted_values_materialized": false
+  },
+  "future_result_package": {
+    "current_retention_authority": "NONE",
+    "future_location": "EXTERNAL_TO_GIT_ONLY",
+    "required_sections": [
+      "run_identity_and_exact_contract_digests",
+      "environment_provider_and_authorization_receipts",
+      "twelve_seed_generation_receipts_and_matrix_statuses",
+      "aggregate_row_lineage_status_missingness_and_content_digest",
+      "seventy_two_fold_manifests_and_training_holdout_digests",
+      "six_seed_permutation_mappings_and_value_lineage_digests",
+      "M0_M1_and_permuted_M1_fold_losses",
+      "all_seed_level_differences_including_nonpositive_and_abstained",
+      "six_development_estimands_and_six_permutation_control_estimands",
+      "failures_counterevidence_and_claim_ceiling"
+    ],
+    "raw_observations_embedded": false,
+    "latent_states_embedded": false,
+    "task_target_samples_embedded": false,
+    "predictions_embedded": false,
+    "model_parameters_embedded": false,
+    "formal_metric_reports_embedded": false,
+    "development_significance_claim": false,
+    "threshold_selected": false,
+    "scientific_claim_ready": false,
+    "result_schema_status": "NOT_YET_FROZEN",
+    "result_written": false
+  },
+  "activation_gate": {
+    "status": "CLOSED_NO_EXECUTION_AUTHORITY",
+    "required_before_execution": [
+      "generalized_all_development_seed_matrix_runner_with_exact_B0.10_equivalence_tests",
+      "closed_external_aggregate_result_package_schema_and_atomic_writer",
+      "read_only_runtime_provider_capacity_and_output_root_preflight_receipt",
+      "digest_bound_execution_authorization_naming_operator_run_id_time_and_external_output_root",
+      "clean_repository_revision_and_exact_dependency_revision_receipt",
+      "explicit_abort_resume_and_no_automatic_retry_policy",
+      "frozen_reconciliation_of_B0.6_full_roster_permutation_with_heldout_seed_leakage_prohibition"
+    ],
+    "current_blockers": [
+      "multi_seed_runner_not_implemented",
+      "result_package_schema_and_writer_not_implemented",
+      "runtime_capacity_not_preflighted",
+      "execution_authorization_not_granted",
+      "result_retention_not_authorized",
+      "seed_permutation_fold_leakage_reconciliation_not_frozen"
+    ],
+    "authorization_receipt_present": false,
+    "execution_ready": false,
+    "execution_command_available": false
+  },
+  "authority": {
+    "execution_authority": "COMPLETE_DEVELOPMENT_EXECUTION_PLAN_VALIDATION_ONLY",
+    "allowed_operations": [
+      "validate_execution_plan_contract",
+      "inspect_frozen_execution_graph",
+      "derive_static_nominal_counts_and_fold_topology",
+      "inspect_activation_blockers"
+    ],
+    "denied_operations": [
+      "generate_any_development_surface",
+      "execute_metric_provider",
+      "measure_feature_values",
+      "fit_or_score_decoder",
+      "compute_decoder_or_control_outcome",
+      "materialize_seed_permuted_feature_values",
+      "fit_incremental_prediction_meta_model",
+      "compute_fold_loss",
+      "estimate_incremental_predictive_value",
+      "run_complete_12_seed_development_pilot",
+      "consume_development_split",
+      "persist_checkpoint_or_result_package",
+      "compute_significance_or_confidence_claim",
+      "select_threshold",
+      "score_calibration",
+      "score_primary",
+      "score_replication",
+      "claim_scientific_B1_neuroscience_BCI_clinical_OFS_or_cross_domain_support"
+    ]
+  },
+  "evidence_policy": {
+    "evidence_class": "E1_COMPLETE_DEVELOPMENT_EXECUTION_PLAN_CONFORMANCE_ONLY",
+    "scientific_claim_authority": "NONE",
+    "claim_ceiling": "PLAN_AND_STATIC_TOPOLOGY_ONLY_NO_PILOT_EXECUTION_OR_RESULT",
+    "incremental_prediction_support": "NOT_EXECUTED",
+    "B1_support": "NOT_AUTHORIZED",
+    "neuroscience_support": "NOT_AUTHORIZED",
+    "OFS_general_support": "NOT_AUTHORIZED"
+  }
+}

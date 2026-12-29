@@ -1,0 +1,157 @@
+{
+  "schema_uri": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-activation-transaction-coordinator-conformance-v0.1.schema.json",
+  "schema_version": "0.1",
+  "contract_id": "b0-development-activation-transaction-coordinator-conformance-v0.1",
+  "status": "FROZEN_INVENTED_ACTIVATION_TRANSACTION_FAILURE_PATH_CONFORMANCE",
+  "phase": "B0.21_ACTIVATION_TRANSACTION_COORDINATION_NO_ACTUAL_EXECUTION",
+  "bindings": {
+    "run_bound_preflight_contract": {
+      "path": "protocols/b0/development-run-bound-preflight-lifecycle-conformance-v0.1.json",
+      "sha256": "237edbb460ce6e3277843f414a94c0bd5322445bfabfbd2869cb80b8e584adeb"
+    },
+    "run_bound_preflight_receipt_schema": {
+      "path": "protocols/schemas/development-run-bound-preflight-receipt-v0.1.schema.json",
+      "sha256": "9cc89918bae1d5d237302f9d870f67d376925cfe967ed6994298918f14a7c7b2"
+    },
+    "authenticated_activation_contract": {
+      "path": "protocols/b0/development-authenticated-activation-decision-conformance-v0.1.json",
+      "sha256": "67782ce9f5f30f771afa297b15e219a765dae1eacdb2257358adf701cb37b237"
+    },
+    "authenticated_activation_envelope_schema": {
+      "path": "protocols/schemas/development-authenticated-activation-decision-envelope-v0.1.schema.json",
+      "sha256": "d673b332e024e5bcc0fe38b5674be8a16c9ce79f0a5c7fc52343b902b43f8de9"
+    },
+    "result_package_schema": {
+      "path": "protocols/schemas/development-pilot-result-package-v0.1.schema.json",
+      "sha256": "b02409deb472b24786153c5d6da8bca6a4add3c9ae16ee79656222bd3bae250e"
+    },
+    "transaction_coordinator_contract_schema": {
+      "path": "protocols/schemas/development-activation-transaction-coordinator-conformance-v0.1.schema.json",
+      "sha256": "7a4b78e1718d887033fd5cabb32de0188fec08bdd48e67a761795ad52d91ecd2"
+    },
+    "transaction_schema": {
+      "path": "protocols/schemas/development-activation-transaction-v0.1.schema.json",
+      "sha256": "55000fb927aa15ca39d92837da81902ecc6d18338b056abb194c0a61cf021aa6"
+    },
+    "transaction_event_schema": {
+      "path": "protocols/schemas/development-activation-transaction-event-v0.1.schema.json",
+      "sha256": "b3cda48228237d9fa38c2935bd63ab71b1bf6cd72afb693f5fd42f19a8060896"
+    }
+  },
+  "invented_fixture": {
+    "fixture_id": "b0-21-invented-activation-transaction-v0.1",
+    "transaction_id": "b0-21-invented-activation-transaction",
+    "run_id": "b0-19-invented-run",
+    "receipt_id": "b0-19-invented-run-bound-preflight-receipt",
+    "receipt_sha256": "ca7d1cc0d01e1529546ea0918ff81d5ab4560bb492dcd5b0c28917c1b2b55232",
+    "envelope_id": "b0-20-invented-authenticated-decision-envelope",
+    "envelope_sha256": "d4b0506d59c47eaee4cf0fcfabf96750e6cc343625ceb33d2969cfcf822929a6",
+    "token_id": "b0-20-invented-single-use-conformance-token",
+    "actor_id": "invented-b0-21-transaction-actor",
+    "start_event_id": "b0-21-invented-start-recorded",
+    "failure_event_id": "b0-21-invented-failure-recorded",
+    "disposition_event_id": "b0-21-invented-retention-disposition-recorded",
+    "start_at_utc": "2000-01-01T00:03:00Z",
+    "failure_at_utc": "2000-01-01T00:03:10Z",
+    "disposition_at_utc": "2000-01-01T00:03:20Z",
+    "transaction_filename": "b0-21-invented-activation-transaction.json",
+    "start_event_filename": "b0-21-invented-activation-transaction.start.json",
+    "failure_event_filename": "b0-21-invented-activation-transaction.failure.json",
+    "disposition_event_filename": "b0-21-invented-activation-transaction.disposition.json",
+    "failure_code": "AUTHORITY_BLOCKED_BEFORE_EXECUTION",
+    "retention_disposition": "NO_RESULT_NOT_RETAINED"
+  },
+  "transaction_policy": {
+    "initial_state": "PREPARED",
+    "allowed_path": ["PREPARED", "START_RECORDED", "FAILURE_RECORDED", "RETENTION_DISPOSITION_RECORDED"],
+    "single_atomic_start_claim": true,
+    "start_claim_combines": ["INVENTED_RECEIPT_CONFORMANCE_CONSUMPTION_RECORD", "INVENTED_AUTHENTICATED_DECISION_TOKEN_CONSUMPTION_RECORD", "EXECUTION_START_RECORD_NO_EXECUTION"],
+    "actual_receipt_consumed": false,
+    "actual_authorization_token_consumed": false,
+    "actual_execution_started": false,
+    "failure_path_only": true,
+    "failure_must_precede_retention_disposition": true,
+    "automatic_retry": false,
+    "resume_after_failure": false
+  },
+  "persistence_policy": {
+    "allowed_store": "CALLER_SUPPLIED_EXISTING_EXTERNAL_TEMPORARY_DIRECTORY_OUTSIDE_REPOSITORY",
+    "repository_internal_writes_authorized": false,
+    "symbolic_link_store_authorized": false,
+    "destination_mode_octal": "0600",
+    "atomic_publication": "SAME_DIRECTORY_TEMPORARY_FILE_FSYNC_HARD_LINK_NO_CLOBBER_DIRECTORY_FSYNC_POST_VERIFY",
+    "overwrite_authorized": false,
+    "ordered_fixed_filenames": true,
+    "post_publish_byte_and_digest_verification_required": true,
+    "unverified_publish_cleanup_required": true,
+    "actual_result_persisted": false
+  },
+  "activation_effect": {
+    "resolved_implementation_prerequisite": "prospective_activation_transaction_coordinator_conformance_not_implemented",
+    "remaining_B0_13_blockers_after_B0_21": [
+      "run_bound_preflight_receipt_not_issued",
+      "execution_authorization_not_granted",
+      "result_retention_not_authorized"
+    ],
+    "actual_run_bound_receipt_present": false,
+    "actual_identity_verified": false,
+    "actual_activation_decision_present": false,
+    "actual_retention_grant_present": false,
+    "execution_ready": false,
+    "execution_command_available": false,
+    "actual_execution_started": false,
+    "actual_result_present": false,
+    "development_split_consumed": false,
+    "reserved_splits_consumed": false
+  },
+  "authority": {
+    "execution_authority": "INVENTED_ACTIVATION_TRANSACTION_FAILURE_PATH_CONFORMANCE_ONLY",
+    "allowed_operations": [
+      "validate_B0_21_contract_and_bound_schemas",
+      "build_one_deterministic_invented_activation_transaction",
+      "atomically_persist_exact_invented_transaction_in_external_temporary_store",
+      "atomically_record_one_combined_invented_start_claim",
+      "record_authority_blocked_before_execution_failure",
+      "record_no_result_not_retained_disposition",
+      "exercise_ordering_tamper_actor_no_clobber_concurrency_and_crash_controls",
+      "emit_one_ephemeral_aggregate_only_conformance_result"
+    ],
+    "denied_operations": [
+      "issue_or_consume_actual_run_bound_preflight_receipt",
+      "authenticate_actual_operator_or_consume_actual_authorization_token",
+      "grant_execution_or_result_retention_authority",
+      "expose_or_run_complete_development_pilot_command",
+      "generate_any_development_surface",
+      "execute_metric_provider_decoder_fold_or_meta_model",
+      "write_or_retain_development_pilot_result",
+      "consume_any_dataset_split",
+      "retry_or_resume_failed_execution",
+      "score_calibration_primary_or_replication",
+      "claim_scientific_B1_neuroscience_BCI_clinical_OFS_or_cross_domain_support"
+    ]
+  },
+  "output_policy": {
+    "persistent_conformance_outputs": ["EXACT_INVENTED_TRANSACTION", "EXACT_INVENTED_START_EVENT", "EXACT_INVENTED_FAILURE_EVENT", "EXACT_INVENTED_RETENTION_DISPOSITION_EVENT"],
+    "persistent_output_location": "EXTERNAL_TEMPORARY_STORE_ONLY",
+    "conformance_result_location": "IN_MEMORY_ONLY",
+    "actual_authorization_receipt_embedded": false,
+    "actual_result_embedded": false,
+    "raw_observations_embedded": false,
+    "features_predictions_or_model_parameters_embedded": false,
+    "scientific_claim_ready": false
+  },
+  "evidence_policy": {
+    "evidence_class": "E1_INVENTED_ACTIVATION_TRANSACTION_FAILURE_PATH_CONFORMANCE_ONLY",
+    "scientific_claim_authority": "NONE",
+    "claim_ceiling": "INVENTED_ATOMIC_COORDINATION_ORDERING_FAILURE_AND_NO_RETENTION_DISPOSITION_ONLY_NO_IDENTITY_AUTHORITY_EXECUTION_RESULT_OR_SCIENTIFIC_EVIDENCE",
+    "authorization_is_scientific_evidence": false,
+    "runtime_performance_support": "NOT_BENCHMARKED",
+    "primary_incremental_prediction_support": "NOT_EXECUTED",
+    "B1_support": "NOT_AUTHORIZED",
+    "neuroscience_support": "NOT_AUTHORIZED",
+    "BCI_support": "NOT_AUTHORIZED",
+    "clinical_support": "NOT_AUTHORIZED",
+    "OFS_general_support": "NOT_AUTHORIZED",
+    "cross_domain_support": "NOT_AUTHORIZED"
+  }
+}

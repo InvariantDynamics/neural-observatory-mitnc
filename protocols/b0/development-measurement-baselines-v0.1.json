@@ -1,0 +1,80 @@
+{
+  "schema_uri": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-measurement-baselines-v0.1.schema.json",
+  "schema_version": "0.1",
+  "contract_id": "b0-development-measurement-baselines-v0.1",
+  "status": "FROZEN_DEVELOPMENT_BASELINE_CONTRACT",
+  "phase": "B0.5_DEVELOPMENT_MEASUREMENT_BASELINES_ONLY",
+  "bindings": {
+    "observer_surface_protocol": {
+      "path": "protocols/b0/observer-surface-protocol-v0.1.json",
+      "sha256": "c4bcffd785d9bc7d19a1f89dee7e6f7ef52c13ce289e52c7235a2bcc0994c4ab"
+    },
+    "development_execution_contract": {
+      "path": "protocols/b0/development-execution-v0.1.json",
+      "sha256": "7c8460109d291f8eeee8a1573e6daf48b346eaee1d5e325dd3e95eba3ad0c313"
+    }
+  },
+  "baseline_definitions": {
+    "signal_to_noise_ratio": {
+      "estimator": "declared_noise_signal_fraction",
+      "equation": "max(centered_observation_power-declared_noise_variance,0)/(max(centered_observation_power-declared_noise_variance,0)+declared_noise_variance)",
+      "direction": "higher_is_better",
+      "unit": "dimensionless_bounded_signal_fraction",
+      "range": "[0,1]",
+      "zero_energy_policy": "ABSTAIN"
+    },
+    "effective_rank": {
+      "estimator": "spectral_entropy_of_population_covariance",
+      "equation": "exp(-sum(p_i*log(p_i)))_over_positive_covariance_eigenvalues",
+      "direction": "higher_is_better",
+      "unit": "effective_dimensions",
+      "range": "[1,channel_count]",
+      "eigenvalue_tolerance": "max_eigenvalue_times_1e-12",
+      "zero_energy_policy": "ABSTAIN"
+    },
+    "random_projection_reconstruction_error": {
+      "estimator": "deterministic_random_orthogonal_subspace_residual",
+      "equation": "sum_squared_centered_residual/sum_squared_centered_observation",
+      "direction": "lower_is_better",
+      "unit": "dimensionless_normalized_squared_error",
+      "range": "[0,1]",
+      "projection_dimension": "max(1,floor(channel_count/2))",
+      "basis_seed": "contract_id_x_source_seed_x_channel_count",
+      "channel_order": "lexicographic_channel_id",
+      "zero_energy_policy": "ABSTAIN"
+    }
+  },
+  "authority": {
+    "execution_authority": "DEVELOPMENT_MEASUREMENT_BASELINES_ONLY",
+    "allowed_role": "development",
+    "allowed_operations": [
+      "measure_complete_surface_in_memory",
+      "emit_aggregate_digest_bound_result"
+    ],
+    "denied_operations": [
+      "use_latent_states",
+      "use_task_targets",
+      "use_decoder_outcomes",
+      "use_structural_metrics",
+      "fit_baseline",
+      "select_threshold",
+      "score_calibration",
+      "score_primary",
+      "score_replication"
+    ]
+  },
+  "output_policy": {
+    "location": "IN_MEMORY_ONLY",
+    "payload": "AGGREGATE_VALUES_STATUS_SUPPORT_AND_DIGESTS_ONLY",
+    "raw_observations_embedded": false,
+    "latent_states_embedded": false,
+    "task_targets_embedded": false,
+    "decoder_outcomes_embedded": false,
+    "structural_metrics_embedded": false
+  },
+  "evidence_policy": {
+    "evidence_class": "E1_BASELINE_IMPLEMENTATION_BEHAVIOR_ONLY",
+    "scientific_claim_authority": "NONE",
+    "claim_ceiling": "SYNTHETIC_ORACLE_FAMILY_ONLY"
+  }
+}

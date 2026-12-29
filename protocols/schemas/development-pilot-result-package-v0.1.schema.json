@@ -1,0 +1,450 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-pilot-result-package-v0.1.schema.json",
+  "title": "Neural Observatory development-pilot aggregate result package",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_uri",
+    "schema_version",
+    "package_id",
+    "run_class",
+    "fixture_id",
+    "run_identity",
+    "receipts",
+    "seed_results",
+    "aggregate_rows",
+    "fold_manifests",
+    "association_break_manifests",
+    "fold_results",
+    "estimands",
+    "failures",
+    "counterevidence",
+    "payload_policy",
+    "claim_ceiling"
+  ],
+  "properties": {
+    "schema_uri": {
+      "const": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-pilot-result-package-v0.1.schema.json"
+    },
+    "schema_version": {"const": "0.1"},
+    "package_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"},
+    "run_class": {
+      "enum": ["INVENTED_CONFORMANCE_FIXTURE", "DEVELOPMENT_PILOT_RUN"]
+    },
+    "fixture_id": {"type": ["string", "null"]},
+    "run_identity": {"$ref": "#/$defs/runIdentity"},
+    "receipts": {"$ref": "#/$defs/receipts"},
+    "seed_results": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {"$ref": "#/$defs/seedResult"}
+    },
+    "aggregate_rows": {"$ref": "#/$defs/aggregateRows"},
+    "fold_manifests": {
+      "type": "array",
+      "minItems": 72,
+      "maxItems": 72,
+      "items": {"$ref": "#/$defs/foldManifest"}
+    },
+    "association_break_manifests": {
+      "type": "array",
+      "minItems": 72,
+      "maxItems": 72,
+      "items": {"$ref": "#/$defs/associationBreakManifest"}
+    },
+    "fold_results": {
+      "type": "array",
+      "minItems": 72,
+      "maxItems": 72,
+      "items": {"$ref": "#/$defs/foldResult"}
+    },
+    "estimands": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {"$ref": "#/$defs/estimand"}
+    },
+    "failures": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/failure"}
+    },
+    "counterevidence": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/counterevidence"}
+    },
+    "payload_policy": {"$ref": "#/$defs/payloadPolicy"},
+    "claim_ceiling": {"$ref": "#/$defs/claimCeiling"}
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "run_class": {"const": "INVENTED_CONFORMANCE_FIXTURE"}
+        }
+      },
+      "then": {
+        "properties": {
+          "fixture_id": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "run_class": {"const": "DEVELOPMENT_PILOT_RUN"}
+        }
+      },
+      "then": {
+        "properties": {
+          "fixture_id": {"type": "null"}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "nullableSha256": {
+      "oneOf": [
+        {"$ref": "#/$defs/sha256"},
+        {"type": "null"}
+      ]
+    },
+    "metricId": {
+      "enum": [
+        "projection_shadow_fidelity",
+        "local_geodesic_distortion",
+        "distinguishability_collapse_rate"
+      ]
+    },
+    "decoderFamily": {"enum": ["ridge_linear", "kalman_filter"]},
+    "developmentSeed": {
+      "enum": [1101, 1102, 1103, 1104, 1105, 1106, 1107, 1108, 1109, 1110, 1111, 1112]
+    },
+    "status": {"enum": ["COMPLETE", "ABSTAINED", "FAILED"]},
+    "contractDigests": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "execution_plan_contract",
+        "permutation_amendment_contract",
+        "result_package_contract",
+        "result_package_schema"
+      ],
+      "properties": {
+        "execution_plan_contract": {"$ref": "#/$defs/sha256"},
+        "permutation_amendment_contract": {"$ref": "#/$defs/sha256"},
+        "result_package_contract": {"$ref": "#/$defs/sha256"},
+        "result_package_schema": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "runIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "created_at_utc",
+        "repository_commit",
+        "source_tree_clean",
+        "contract_digests",
+        "development_split_consumed",
+        "reserved_splits_consumed"
+      ],
+      "properties": {
+        "run_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"},
+        "created_at_utc": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "repository_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "source_tree_clean": {"type": "boolean"},
+        "contract_digests": {"$ref": "#/$defs/contractDigests"},
+        "development_split_consumed": {"type": "boolean"},
+        "reserved_splits_consumed": {"const": false}
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "receipt_sha256", "details_sha256"],
+      "properties": {
+        "status": {
+          "enum": ["NOT_APPLICABLE_FIXTURE", "VALIDATED", "FAILED"]
+        },
+        "receipt_sha256": {"$ref": "#/$defs/nullableSha256"},
+        "details_sha256": {"$ref": "#/$defs/nullableSha256"}
+      }
+    },
+    "receipts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["environment", "provider", "authorization"],
+      "properties": {
+        "environment": {"$ref": "#/$defs/receipt"},
+        "provider": {"$ref": "#/$defs/receipt"},
+        "authorization": {"$ref": "#/$defs/receipt"}
+      }
+    },
+    "seedResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seed",
+        "generation_receipt_sha256",
+        "matrix_status",
+        "matrix_content_sha256",
+        "reason_codes"
+      ],
+      "properties": {
+        "seed": {"$ref": "#/$defs/developmentSeed"},
+        "generation_receipt_sha256": {"$ref": "#/$defs/nullableSha256"},
+        "matrix_status": {"$ref": "#/$defs/status"},
+        "matrix_content_sha256": {"$ref": "#/$defs/nullableSha256"},
+        "reason_codes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "statusCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["complete", "abstained", "failed"],
+      "properties": {
+        "complete": {"type": "integer", "minimum": 0, "maximum": 528},
+        "abstained": {"type": "integer", "minimum": 0, "maximum": 528},
+        "failed": {"type": "integer", "minimum": 0, "maximum": 528}
+      }
+    },
+    "metricMissingness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "projection_shadow_fidelity",
+        "local_geodesic_distortion",
+        "distinguishability_collapse_rate"
+      ],
+      "properties": {
+        "projection_shadow_fidelity": {"type": "integer", "minimum": 0, "maximum": 528},
+        "local_geodesic_distortion": {"type": "integer", "minimum": 0, "maximum": 528},
+        "distinguishability_collapse_rate": {"type": "integer", "minimum": 0, "maximum": 528}
+      }
+    },
+    "aggregateRows": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nominal_count",
+        "observed_count",
+        "status_counts",
+        "structural_missingness_counts",
+        "lineage_manifest_sha256",
+        "content_sha256"
+      ],
+      "properties": {
+        "nominal_count": {"const": 528},
+        "observed_count": {"type": "integer", "minimum": 0, "maximum": 528},
+        "status_counts": {"$ref": "#/$defs/statusCounts"},
+        "structural_missingness_counts": {"$ref": "#/$defs/metricMissingness"},
+        "lineage_manifest_sha256": {"$ref": "#/$defs/sha256"},
+        "content_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "foldManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric_id",
+        "decoder_family",
+        "heldout_seed",
+        "training_row_count",
+        "holdout_row_count",
+        "training_rows_sha256",
+        "holdout_rows_sha256",
+        "status"
+      ],
+      "properties": {
+        "metric_id": {"$ref": "#/$defs/metricId"},
+        "decoder_family": {"$ref": "#/$defs/decoderFamily"},
+        "heldout_seed": {"$ref": "#/$defs/developmentSeed"},
+        "training_row_count": {"type": "integer", "minimum": 0, "maximum": 242},
+        "holdout_row_count": {"type": "integer", "minimum": 0, "maximum": 22},
+        "training_rows_sha256": {"$ref": "#/$defs/sha256"},
+        "holdout_rows_sha256": {"$ref": "#/$defs/sha256"},
+        "status": {"$ref": "#/$defs/status"}
+      }
+    },
+    "associationBreakManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric_id",
+        "decoder_family",
+        "heldout_seed",
+        "mapping_sha256",
+        "value_lineage_sha256",
+        "heldout_seed_used_as_source",
+        "status"
+      ],
+      "properties": {
+        "metric_id": {"$ref": "#/$defs/metricId"},
+        "decoder_family": {"$ref": "#/$defs/decoderFamily"},
+        "heldout_seed": {"$ref": "#/$defs/developmentSeed"},
+        "mapping_sha256": {"$ref": "#/$defs/sha256"},
+        "value_lineage_sha256": {"$ref": "#/$defs/nullableSha256"},
+        "heldout_seed_used_as_source": {"const": false},
+        "status": {"$ref": "#/$defs/status"}
+      }
+    },
+    "modelLoss": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "loss"],
+      "properties": {
+        "status": {"$ref": "#/$defs/status"},
+        "loss": {"type": ["number", "null"]}
+      }
+    },
+    "foldResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric_id",
+        "decoder_family",
+        "heldout_seed",
+        "fold_manifest_sha256",
+        "association_break_manifest_sha256",
+        "M0",
+        "M1",
+        "association_break_M1",
+        "primary_difference",
+        "control_difference",
+        "comparison_status",
+        "reason_codes"
+      ],
+      "properties": {
+        "metric_id": {"$ref": "#/$defs/metricId"},
+        "decoder_family": {"$ref": "#/$defs/decoderFamily"},
+        "heldout_seed": {"$ref": "#/$defs/developmentSeed"},
+        "fold_manifest_sha256": {"$ref": "#/$defs/sha256"},
+        "association_break_manifest_sha256": {"$ref": "#/$defs/sha256"},
+        "M0": {"$ref": "#/$defs/modelLoss"},
+        "M1": {"$ref": "#/$defs/modelLoss"},
+        "association_break_M1": {"$ref": "#/$defs/modelLoss"},
+        "primary_difference": {"type": ["number", "null"]},
+        "control_difference": {"type": ["number", "null"]},
+        "comparison_status": {"$ref": "#/$defs/status"},
+        "reason_codes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "estimand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric_id",
+        "decoder_family",
+        "primary_status",
+        "primary_complete_seed_count",
+        "primary_macro_mean",
+        "control_status",
+        "control_complete_seed_count",
+        "control_macro_mean",
+        "interpretation_status"
+      ],
+      "properties": {
+        "metric_id": {"$ref": "#/$defs/metricId"},
+        "decoder_family": {"$ref": "#/$defs/decoderFamily"},
+        "primary_status": {"$ref": "#/$defs/status"},
+        "primary_complete_seed_count": {"type": "integer", "minimum": 0, "maximum": 12},
+        "primary_macro_mean": {"type": ["number", "null"]},
+        "control_status": {"$ref": "#/$defs/status"},
+        "control_complete_seed_count": {"type": "integer", "minimum": 0, "maximum": 12},
+        "control_macro_mean": {"type": ["number", "null"]},
+        "interpretation_status": {"const": "NOT_ADJUDICATED_DEVELOPMENT_ONLY"}
+      }
+    },
+    "failure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "subject_id", "code", "disposition"],
+      "properties": {
+        "scope": {"enum": ["run", "seed", "fold", "estimand"]},
+        "subject_id": {"type": "string", "minLength": 1},
+        "code": {"type": "string", "minLength": 1},
+        "disposition": {
+          "enum": ["PRESERVED_NO_IMPUTATION", "ABORTED", "EXCLUDED_BY_PREREGISTRATION"]
+        }
+      }
+    },
+    "counterevidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric_id",
+        "decoder_family",
+        "heldout_seed",
+        "kind",
+        "value",
+        "interpretation"
+      ],
+      "properties": {
+        "metric_id": {"$ref": "#/$defs/metricId"},
+        "decoder_family": {"$ref": "#/$defs/decoderFamily"},
+        "heldout_seed": {"$ref": "#/$defs/developmentSeed"},
+        "kind": {"enum": ["NONPOSITIVE_PRIMARY_DIFFERENCE", "CONTROL_MATCHED_OR_EXCEEDED_PRIMARY"]},
+        "value": {"type": "number"},
+        "interpretation": {"const": "PRESERVED_NOT_OVERRIDDEN"}
+      }
+    },
+    "payloadPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "raw_observations_embedded",
+        "latent_states_embedded",
+        "task_target_samples_embedded",
+        "predictions_embedded",
+        "model_parameters_embedded",
+        "formal_metric_reports_embedded"
+      ],
+      "properties": {
+        "raw_observations_embedded": {"const": false},
+        "latent_states_embedded": {"const": false},
+        "task_target_samples_embedded": {"const": false},
+        "predictions_embedded": {"const": false},
+        "model_parameters_embedded": {"const": false},
+        "formal_metric_reports_embedded": {"const": false}
+      }
+    },
+    "claimCeiling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "development_significance_claim",
+        "threshold_selected",
+        "scientific_claim_ready",
+        "scientific_claim_authority",
+        "BCI_support",
+        "clinical_support",
+        "OFS_general_support",
+        "cross_domain_support"
+      ],
+      "properties": {
+        "development_significance_claim": {"const": false},
+        "threshold_selected": {"const": false},
+        "scientific_claim_ready": {"const": false},
+        "scientific_claim_authority": {"const": "NONE"},
+        "BCI_support": {"const": "NOT_AUTHORIZED"},
+        "clinical_support": {"const": "NOT_AUTHORIZED"},
+        "OFS_general_support": {"const": "NOT_AUTHORIZED"},
+        "cross_domain_support": {"const": "NOT_AUTHORIZED"}
+      }
+    }
+  }
+}

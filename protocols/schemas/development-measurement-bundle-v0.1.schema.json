@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-measurement-bundle-v0.1.schema.json",
+  "title": "Neural Observatory B0.9 single-artifact measurement bundle conformance contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_uri",
+    "schema_version",
+    "contract_id",
+    "status",
+    "phase",
+    "bindings",
+    "sentinel_scope",
+    "join_contract",
+    "feature_contract",
+    "outcome_and_controls",
+    "composition_policy",
+    "authority",
+    "output_policy",
+    "evidence_policy"
+  ],
+  "properties": {
+    "schema_uri": {"const": "https://schemas.invariantdynamics.io/neural-observatory/v0.1/development-measurement-bundle-v0.1.schema.json"},
+    "schema_version": {"const": "0.1"},
+    "contract_id": {"const": "b0-development-measurement-bundle-v0.1"},
+    "status": {"const": "FROZEN_MEASUREMENT_BUNDLE_CONFORMANCE_CONTRACT"},
+    "phase": {"const": "B0.9_SINGLE_ARTIFACT_MEASUREMENT_BUNDLE_CONFORMANCE_ONLY"},
+    "bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "distinguishability_collapse_contract",
+        "measurement_baseline_contract",
+        "pilot_preregistration",
+        "harness_conformance_contract",
+        "provider_bridge_contract"
+      ],
+      "properties": {
+        "distinguishability_collapse_contract": {"$ref": "#/$defs/artifactBinding"},
+        "measurement_baseline_contract": {"$ref": "#/$defs/artifactBinding"},
+        "pilot_preregistration": {"$ref": "#/$defs/artifactBinding"},
+        "harness_conformance_contract": {"$ref": "#/$defs/artifactBinding"},
+        "provider_bridge_contract": {"$ref": "#/$defs/artifactBinding"}
+      }
+    },
+    "sentinel_scope": {"const": {
+      "role": "development",
+      "seed": 1101,
+      "surface_steps": 96,
+      "artifact_kind": "channel_loss",
+      "artifact_level": 0.5,
+      "decoder_families": ["ridge_linear", "kalman_filter"],
+      "record_count": 2,
+      "one_artifact_per_invocation": true,
+      "complete_pilot": false
+    }},
+    "join_contract": {"const": {
+      "record_unit": "synthetic_system_seed_x_degradation_artifact_x_decoder_family",
+      "join_keys": ["source_seed", "source_generation_payload_sha256", "observer_artifact_id", "decoder_family"],
+      "shared_lineage": ["observer_artifact_sha256", "training_block_payload_sha256"],
+      "component_binding": "canonical_sha256_of_aggregate_B0.7_and_B0.8_result_mappings",
+      "duplicate_join_key_behavior": "ABSTAIN_ENTIRE_BUNDLE_WITHOUT_RECORDS",
+      "lineage_mismatch_behavior": "ABSTAIN_ENTIRE_BUNDLE_WITHOUT_RECORDS"
+    }},
+    "feature_contract": {"const": {
+      "structural_features": {
+        "projection_shadow_fidelity": {"source": "B0.8_adapted_PS_v1", "required_status": "ADAPTED_PROVIDER_METRIC", "direction": "higher_is_better", "unit": "dimensionless_bounded_preservation_score"},
+        "local_geodesic_distortion": {"source": "B0.8_adapted_LGD_v1", "required_status": "ADAPTED_PROVIDER_METRIC", "direction": "lower_is_better", "unit": "dimensionless_mean_relative_local_geodesic_error"},
+        "distinguishability_collapse_rate": {"source": "B0.7_embedded_B0.4_result", "required_status": "MEASURED_DEVELOPMENT_SENTINEL", "direction": "higher_is_worse", "unit": "dimensionless_task_sensitivity_fraction"}
+      },
+      "baseline_features": {
+        "signal_to_noise_ratio": {"source": "B0.7_training_block_B0.5_adapter", "required_status": "MEASURED", "direction": "higher_is_better", "unit": "dimensionless_bounded_signal_fraction"},
+        "effective_rank": {"source": "B0.7_training_block_B0.5_adapter", "required_status": "MEASURED", "direction": "higher_is_better", "unit": "effective_dimensions"},
+        "random_projection_reconstruction_error": {"source": "B0.7_training_block_B0.5_adapter", "required_status": "MEASURED", "direction": "lower_is_better", "unit": "dimensionless_normalized_squared_error"}
+      },
+      "feature_order": ["signal_to_noise_ratio", "effective_rank", "random_projection_reconstruction_error", "projection_shadow_fidelity", "local_geodesic_distortion", "distinguishability_collapse_rate"],
+      "normalization": "NONE",
+      "imputation": "FORBIDDEN"
+    }},
+    "outcome_and_controls": {"const": {
+      "outcome": {"id": "held_out_decoder_score_loss", "source": "B0.7_decoder_losses", "required_status": "MEASURED_CONFORMANCE_SENTINEL", "direction": "higher_is_worse", "unit": "normalized_squared_error_difference"},
+      "target_shift_control": {"id": "training_target_circular_shift_loss", "source": "B0.7_target_shift_controls", "required_status": "MEASURED_CONFORMANCE_SENTINEL", "direction": "higher_is_worse", "unit": "normalized_squared_error_difference"},
+      "randomized_observer_control": {"id": "matched_randomized_observer_loss", "source": "B0.7_randomized_observer_controls", "required_status": "MEASURED_CONFORMANCE_SENTINEL", "direction": "higher_is_worse", "unit": "normalized_squared_error_difference"}
+    }},
+    "composition_policy": {"const": {
+      "recompute_component_values": false,
+      "read_raw_states_observations_targets_or_predictions": false,
+      "fit_feature_or_decoder_model": false,
+      "fit_meta_model": false,
+      "iterate_other_seeds_or_artifacts": false,
+      "component_abstention_or_invalid_value": "ABSTAIN_ENTIRE_BUNDLE_WITHOUT_RECORDS",
+      "status_direction_or_unit_mismatch": "ABSTAIN_ENTIRE_BUNDLE_WITHOUT_RECORDS",
+      "nonfinite_value": "ABSTAIN_ENTIRE_BUNDLE_WITHOUT_RECORDS"
+    }},
+    "authority": {"const": {
+      "execution_authority": "SINGLE_ARTIFACT_MEASUREMENT_BUNDLE_CONFORMANCE_SENTINEL_ONLY",
+      "allowed_operations": ["validate_measurement_bundle_contract", "execute_exact_B0.7_harness_sentinel", "execute_exact_B0.8_provider_bridge_sentinel", "validate_component_status_units_and_lineage", "compose_two_decoder_family_aggregate_records", "emit_ephemeral_aggregate_bundle_sentinel"],
+      "denied_operations": ["run_any_other_seed_or_artifact", "run_complete_development_pilot", "fit_incremental_prediction_meta_model", "permute_structural_features_across_seeds", "estimate_incremental_predictive_value", "select_threshold", "score_calibration", "score_primary", "score_replication", "persist_component_or_bundle_result", "claim_scientific_support", "claim_neuroscience_BCI_OFS_or_cross_domain_validity"]
+    }},
+    "output_policy": {"const": {
+      "location": "IN_MEMORY_ONLY",
+      "payload": "TWO_AGGREGATE_RECORDS_STATUSES_AND_DIGESTS_ONLY",
+      "raw_observations_embedded": false,
+      "latent_states_embedded": false,
+      "task_targets_embedded": false,
+      "predictions_embedded": false,
+      "model_parameters_embedded": false,
+      "formal_report_embedded": false,
+      "scientific_claim_ready": false
+    }},
+    "evidence_policy": {"const": {
+      "evidence_class": "E1_MEASUREMENT_BUNDLE_COMPOSITION_BEHAVIOR_ONLY",
+      "scientific_claim_authority": "NONE",
+      "claim_ceiling": "ONE_EPHEMERAL_SYNTHETIC_ARTIFACT_COMPOSITION_SENTINEL_NOT_PILOT_EVIDENCE",
+      "incremental_prediction_support": "NOT_AUTHORIZED",
+      "B1_support": "NOT_AUTHORIZED",
+      "neuroscience_support": "NOT_AUTHORIZED",
+      "OFS_general_support": "NOT_AUTHORIZED"
+    }}
+  },
+  "$defs": {
+    "artifactBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    }
+  }
+}
