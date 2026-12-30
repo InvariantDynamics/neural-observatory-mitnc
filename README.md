@@ -233,7 +233,7 @@ disposition is recorded in
 
 ## Relationship to OFS
 
-[Observer Frame System](https://github.com/InvariantDynamics/ofs) is the
+`Observer Frame System` (private upstream repository) is the
 domain-independent contract and epistemic-provenance substrate. Neural
 Observatory owns the BCI hypotheses, synthetic or neural observer contracts,
 dataset adapters, perturbations, baselines, controls, split discipline,
